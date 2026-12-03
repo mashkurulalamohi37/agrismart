@@ -1,0 +1,840 @@
+District,Crop Name,Season,Area,Actual_Production,Predicted_Production,Abs_Error,Actual_AP_Ratio,Predicted_AP_Ratio
+Jashore,Pumpkin,Rabi,1652,10139.0,7958.18,2180.82,6.1374,4.8173
+Khagrachari,Kakrol,Kharif 1,1098,2408.0,2610.16,202.16,2.1931,2.3772
+Sylhet,Patal,Kharif 2,26,41.0,66.32,25.32,1.5769,2.5507
+Natore,Cucumber,Kharif 2,284,708.0,773.51,65.51,2.493,2.7236
+Lalmonirhat,Garlic,Kharif 2,623,1183.0,1338.19,155.19,1.8989,2.148
+Bogura,Maize 1,Kharif 1,1142,3150.0,2617.5,532.5,2.7583,2.292
+Lalmonirhat,Palong Shak,Kharif 2,250,603.0,496.91,106.09,2.412,1.9877
+Narail,Groundnut,Rabi,976,907.0,588.63,318.37,0.9293,0.6031
+Mymensingh,Palong Shak,Kharif 2,593,2323.0,1781.01,541.99,3.9174,3.0034
+Munshiganj,Palong Shak,Kharif 2,469,624.0,985.43,361.43,1.3305,2.1011
+Lakshmipur,Jute,Kharif 1,484,1859.0,1414.13,444.87,3.8409,2.9218
+Gopalganj,Gram,Kharif 2,103,20.0,46.24,26.24,0.1942,0.4489
+Narsingdi,Groundnut,Rabi,566,301.0,412.76,111.76,0.5318,0.7293
+Chandpur,Cauliflower,Kharif 2,287,1030.0,1009.08,20.92,3.5889,3.516
+Shariatpur,Sugarcane,Kharif 2,1052,15977.0,7312.05,8664.95,15.1873,6.9506
+Natore,Malta,Kharif 1,30,107.0,93.28,13.72,3.5667,3.1092
+Jhenaidah,Lady’s Finger,Kharif 1,533,1507.0,1135.34,371.66,2.8274,2.1301
+Sunamganj,Kolmi Shak,Kharif 1,32,62.0,41.17,20.83,1.9375,1.2864
+Kushtia,Oal Kachu,Kharif 2,258,1203.0,1027.38,175.62,4.6628,3.9821
+Netrokona,Barbati,Kharif 2,125,192.0,181.09,10.91,1.536,1.4487
+Rajshahi,Barbati,Kharif 2,245,804.0,432.01,371.99,3.2816,1.7633
+Gazipur,Mashkalai,Kharif 2,632,159.0,277.74,118.74,0.2516,0.4395
+Narsingdi,Ginger,Rabi,205,271.0,542.2,271.2,1.322,2.6449
+Barguna,Banana,Rabi,305,1397.0,2608.01,1211.01,4.5803,8.5508
+Kurigram,Green Coconut,Kharif 1,90,535.0,1232.59,697.59,5.9444,13.6954
+Sylhet,Wheat,Rabi,590,437.0,612.09,175.09,0.7407,1.0374
+Madaripur,Green Coconut,Kharif 1,940,11783.0,6692.74,5090.26,12.5351,7.1199
+Natore,Radish,Kharif 2,804,3090.0,3346.69,256.69,3.8433,4.1626
+Bagerhat,Danta Shak,Rabi,164,138.0,289.29,151.29,0.8415,1.764
+Natore,Lemon,Rabi,240,1292.0,691.85,600.15,5.3833,2.8827
+Kurigram,Groundnut,Rabi,2274,1530.0,1621.16,91.16,0.6728,0.7129
+Jhenaidah,Radish,Kharif 2,1313,6630.0,7187.83,557.83,5.0495,5.4744
+Feni,Guava,Kharif 1,189,683.0,1296.64,613.64,3.6138,6.8606
+Kishoreganj,Barbati,Kharif 2,160,265.0,271.48,6.48,1.6562,1.6967
+Noakhali,Mug,Kharif 2,7793,2566.0,2909.45,343.45,0.3293,0.3733
+Gopalganj,Cucumber,Kharif 2,190,391.0,701.6,310.6,2.0579,3.6926
+Munshiganj,Maize 1,Kharif 1,10584,23219.0,28256.98,5037.98,2.1938,2.6698
+Khulna,Gram,Kharif 2,3,1.0,1.18,0.18,0.3333,0.3946
+Lalmonirhat,Aus,Kharif 1,27851,28204.0,26570.6,1633.4,1.0127,0.954
+Moulvibazar,Cabbage,Kharif 2,435,2433.0,2382.77,50.23,5.5931,5.4776
+Rajbari,Guava,Kharif 1,300,1755.0,1516.36,238.64,5.85,5.0545
+Rajshahi,Danta Shak,Rabi,125,355.0,272.95,82.05,2.84,2.1836
+Panchagar,Wood Apple,Kharif 1,95,128.0,164.7,36.7,1.3474,1.7337
+Khulna,Karala,Rabi,253,271.0,533.3,262.3,1.0711,2.1079
+Moulvibazar,Motor,Kharif 2,16,7.0,6.69,0.31,0.4375,0.4183
+Lalmonirhat,Mukhi Kachu,Kharif 1,210,1218.0,738.19,479.81,5.8,3.5152
+Jashore,Danta Shak,Rabi,871,1530.0,2767.64,1237.64,1.7566,3.1775
+Kurigram,Betelnut,Kharif 2,2158,6734.0,4074.34,2659.66,3.1205,1.888
+Joypurhat,Karala,Rabi,542,2436.0,878.16,1557.84,4.4945,1.6202
+Natore,Ginger,Rabi,63,105.0,179.93,74.93,1.6667,2.856
+Chattogram,Black Berry,Kharif 2,464,1420.0,1658.47,238.47,3.0603,3.5743
+Gopalganj,Lemon,Rabi,1250,463.0,4006.04,3543.04,0.3704,3.2048
+Manikganj,Amra,Kharif 1,18,74.0,104.01,30.01,4.1111,5.7781
+Noakhali,Chalkumra,Kharif 1,272,369.0,760.57,391.57,1.3566,2.7962
+Jashore,Lentil,Kharif 2,24551,11898.0,13154.7,1256.7,0.4846,0.5358
+Chuadanga,Wood Apple,Kharif 1,99,236.0,170.93,65.07,2.3838,1.7266
+Dhaka,Jack Fruit,Kharif 1,213,3552.0,7537.53,3985.53,16.6761,35.3875
+Habiganj,Taramind,Kharif 1,23,16.0,77.53,61.53,0.6957,3.371
+Lalmonirhat,Black Berry,Kharif 2,37,179.0,320.6,141.6,4.8378,8.6647
+Rajshahi,Mug,Kharif 2,8557,3746.0,3196.98,549.02,0.4378,0.3736
+Dhaka,Danta Shak,Rabi,385,775.0,831.76,56.76,2.013,2.1604
+Kishoreganj,Gram,Kharif 2,5,1.0,1.77,0.77,0.2,0.3544
+Chapai Nawabganj,Gram,Kharif 2,1798,687.0,788.68,101.68,0.3821,0.4386
+Natore,Cabbage,Kharif 2,667,5086.0,4652.57,433.43,7.6252,6.9754
+Panchagar,Shalgom,Kharif 2,37,66.0,93.27,27.27,1.7838,2.5208
+Manikganj,Jhinga,Kharif 1,419,569.0,881.93,312.93,1.358,2.1048
+Meherpur,Sesame,Rabi,354,165.0,121.15,43.85,0.4661,0.3422
+Gazipur,Garlic,Kharif 2,358,277.0,735.72,458.72,0.7737,2.0551
+Barguna,Sesame,Rabi,82,30.0,33.67,3.67,0.3659,0.4106
+Rangamati,Radish,Kharif 2,986,3948.0,5247.53,1299.53,4.0041,5.322
+Patuakhali,Chalkumra,Kharif 1,164,340.0,623.93,283.93,2.0732,3.8045
+Brahmanbaria,Garlic,Kharif 2,809,1259.0,1805.67,546.67,1.5562,2.232
+Dhaka,Motor,Kharif 2,205,114.0,84.08,29.92,0.5561,0.4102
+Rangamati,Motor,Kharif 2,152,88.0,60.0,28.0,0.5789,0.3948
+Khulna,Patal,Kharif 2,106,167.0,251.62,84.62,1.5755,2.3738
+Gopalganj,Jute,Kharif 1,59408,324368.0,250918.96,73449.04,5.46,4.2237
+Gaibandha,Green Coconut,Kharif 1,584,2209.0,4999.95,2790.95,3.7825,8.5616
+Naogaon,Boro,Rabi,458122,818693.0,738034.68,80658.32,1.7871,1.611
+Sirajganj,Aman,Kharif 2,200166,221083.0,207815.88,13267.12,1.1045,1.0382
+Thakurgaon,Boroi,Rabi,150,556.0,539.23,16.77,3.7067,3.5949
+Rajbari,Aman,Kharif 2,117377,107247.0,113836.11,6589.11,0.9137,0.9698
+Khulna,Ripe Papaya,Kharif 1,200,1099.0,2099.71,1000.71,5.495,10.4986
+Natore,Kolmi Shak,Kharif 1,33,57.0,41.44,15.56,1.7273,1.2556
+Munshiganj,Ripe Papaya,Kharif 1,92,516.0,1623.98,1107.98,5.6087,17.6519
+Magura,Gourd,Kharif 2,235,1202.0,884.58,317.42,5.1149,3.7642
+Munshiganj,Guava,Kharif 1,87,579.0,1341.61,762.61,6.6552,15.4208
+Habiganj,Onion,Rabi,156,389.0,269.07,119.93,2.4936,1.7248
+Sylhet,Malta,Kharif 1,1,21.0,2.03,18.97,21.0,2.0337
+Sunamganj,Jambura,Kharif 1,107,3118.0,761.54,2356.46,29.1402,7.1172
+Jashore,Mukhi Kachu,Kharif 1,422,1935.0,1577.83,357.17,4.5853,3.7389
+Gazipur,Gourd,Kharif 2,2585,7613.0,12444.7,4831.7,2.9451,4.8142
+Rajbari,Boroi,Rabi,320,536.0,871.56,335.56,1.675,2.7236
+Naogaon,Wood Apple,Kharif 1,230,382.0,416.4,34.4,1.6609,1.8104
+Cumilla,Groundnut,Rabi,323,310.0,261.25,48.75,0.9598,0.8088
+Gazipur,Wheat,Rabi,167,199.0,165.95,33.05,1.1916,0.9937
+Thakurgaon,Kolmi Shak,Kharif 1,58,69.0,97.72,28.72,1.1897,1.6848
+Rangpur,Wood Apple,Kharif 1,125,233.0,188.32,44.68,1.864,1.5065
+Barishal,Green Palmyra,Kharif 2,1200,1500.0,3985.89,2485.89,1.25,3.3216
+Manikganj,Onion,Rabi,18285,61037.0,93606.71,32569.71,3.3381,5.1193
+Jhenaidah,Lemon,Rabi,142,670.0,375.04,294.96,4.7183,2.6411
+Habiganj,Boro,Rabi,295677,437550.0,488139.96,50589.96,1.4798,1.6509
+Jashore,Boroi,Rabi,1100,3478.0,3035.83,442.17,3.1618,2.7598
+Pirojpur,Mango,Kharif 1,3842,4734.0,12628.06,7894.06,1.2322,3.2868
+Tangail,Karala,Rabi,497,936.0,793.58,142.42,1.8833,1.5967
+Sunamganj,Rape & Mustard,Kharif 2,1294,525.0,540.87,15.87,0.4057,0.418
+Bogura,Mashkalai,Kharif 2,696,327.0,269.85,57.15,0.4698,0.3877
+Bhola,Pumpkin,Rabi,513,3574.0,2365.37,1208.63,6.9669,4.6109
+Chattogram,Garlic,Kharif 2,94,98.0,149.06,51.06,1.0426,1.5857
+Feni,Gourd,Kharif 2,379,2680.0,1650.48,1029.52,7.0712,4.3548
+Rajshahi,Jute,Kharif 1,35401,189395.0,147588.02,41806.98,5.35,4.169
+Manikganj,Mashkalai,Kharif 2,8930,3495.0,3143.47,351.53,0.3914,0.352
+Satkhira,Boroi,Rabi,800,3627.0,2195.84,1431.16,4.5338,2.7448
+Madaripur,Palong Shak,Kharif 2,233,324.0,526.27,202.27,1.3906,2.2587
+Khulna,Wheat,Rabi,497,517.0,517.54,0.54,1.0402,1.0413
+Shariatpur,Boro,Rabi,64104,120574.0,104256.48,16317.52,1.8809,1.6264
+Chandpur,Amra,Kharif 1,50,263.0,265.7,2.7,5.26,5.3139
+Gopalganj,Wood Apple,Kharif 1,358,45.0,778.47,733.47,0.1257,2.1745
+Cumilla,Chili,Rabi,6656,4017.0,15714.66,11697.66,0.6035,2.361
+Chapai Nawabganj,Arhar,Kharif 2,50,19.0,20.61,1.61,0.38,0.4121
+Jamalpur,Puishak,Kharif 2,415,1124.0,1140.25,16.25,2.7084,2.7476
+Jhallokati,Aman,Kharif 2,116665,92688.0,122100.66,29412.66,0.7945,1.0466
+Rajbari,Oal Kachu,Kharif 2,58,182.0,239.32,57.32,3.1379,4.1261
+Chandpur,Karala,Rabi,197,298.0,473.39,175.39,1.5127,2.403
+Cumilla,Danta,Rabi,641,1824.0,2093.91,269.91,2.8456,3.2666
+Dhaka,Lady’s Finger,Kharif 1,779,1386.0,2206.83,820.83,1.7792,2.8329
+Naogaon,Ginger,Rabi,188,652.0,445.89,206.11,3.4681,2.3717
+Rangpur,Mashkalai,Kharif 2,1197,564.0,574.58,10.58,0.4712,0.48
+Sirajganj,Cheena,Rabi,229,124.0,88.1,35.9,0.5415,0.3847
+Jashore,Black Berry,Kharif 2,265,902.0,1328.28,426.28,3.4038,5.0124
+Lalmonirhat,Sweet Potato,Rabi,222,685.0,942.69,257.69,3.0856,4.2464
+Jamalpur,Danta Shak,Rabi,408,1180.0,939.92,240.08,2.8922,2.3037
+Jashore,Aman,Kharif 2,338887,388688.0,358052.26,30635.74,1.147,1.0566
+Dinajpur,Maize 2,Rabi,152992,545014.0,540103.88,4910.12,3.5624,3.5303
+Meherpur,Danta Shak,Rabi,77,350.0,181.14,168.86,4.5455,2.3524
+Narail,Oal Kachu,Kharif 2,96,343.0,327.52,15.48,3.5729,3.4116
+Bandarban,Lentil,Kharif 2,27,10.0,9.26,0.74,0.3704,0.3428
+Pirojpur,Shalgom,Kharif 2,466,1305.0,1205.81,99.19,2.8004,2.5876
+Tangail,Patal,Kharif 2,296,913.0,814.77,98.23,3.0845,2.7526
+Cumilla,Lal Shak,Rabi,1293,2812.0,2945.41,133.41,2.1748,2.278
+Bogura,Carrot,Kharif 2,148,814.0,429.06,384.94,5.5,2.8991
+Feni,Sweet Potato,Rabi,1221,4677.0,5145.62,468.62,3.8305,4.2143
+Bogura,Puishak,Kharif 2,273,857.0,876.33,19.33,3.1392,3.21
+Shariatpur,Danta,Rabi,210,801.0,570.7,230.3,3.8143,2.7176
+Rajbari,Cabbage,Kharif 2,1190,8023.0,8076.33,53.33,6.742,6.7868
+Jhenaidah,Chili,Rabi,1848,2599.0,2641.38,42.38,1.4064,1.4293
+Tangail,Lentil,Kharif 2,2716,747.0,1093.91,346.91,0.275,0.4028
+Narsingdi,Lal Shak,Rabi,257,324.0,498.47,174.47,1.2607,1.9396
+Khagrachari,Mukhi Kachu,Kharif 1,1340,7038.0,6080.72,957.28,5.2522,4.5379
+Panchagar,Maize 1,Kharif 1,2498,8669.0,6247.77,2421.23,3.4704,2.5011
+Satkhira,Motor,Kharif 2,9,3.0,2.9,0.1,0.3333,0.3226
+Magura,Groundnut,Rabi,65,134.0,49.11,84.89,2.0615,0.7555
+Joypurhat,Gourd,Kharif 2,216,1099.0,814.78,284.22,5.088,3.7722
+Bhola,Danta,Rabi,244,398.0,701.81,303.81,1.6311,2.8763
+Tangail,Kolmi Shak,Kharif 1,226,910.0,489.31,420.69,4.0265,2.1651
+Moulvibazar,Sesame,Rabi,20,6.0,6.34,0.34,0.3,0.3169
+Sylhet,Green Papaya,Kharif 1,278,1016.0,2185.04,1169.04,3.6547,7.8599
+Nilphamari,Palmyra Palm,Rabi,1,13.0,2.59,10.41,13.0,2.593
+Pirojpur,Wood Apple,Kharif 1,117,80.0,176.0,96.0,0.6838,1.5043
+Rangpur,Chalkumra,Kharif 1,587,1831.0,1945.63,114.63,3.1193,3.3145
+Naogaon,Sesame,Rabi,444,185.0,155.8,29.2,0.4167,0.3509
+Magura,Palong Shak,Kharif 2,214,705.0,402.72,302.28,3.2944,1.8819
+Habiganj,Mango,Kharif 1,17256,36093.0,36686.7,593.7,2.0916,2.126
+Thakurgaon,Mango,Kharif 1,4179,28967.0,25672.42,3294.58,6.9316,6.1432
+Nilphamari,Palong Shak,Kharif 2,339,827.0,808.91,18.09,2.4395,2.3862
+Bagerhat,Radish,Kharif 2,721,3706.0,2561.12,1144.88,5.1401,3.5522
+Joypurhat,Sesame,Rabi,62,24.0,20.8,3.2,0.3871,0.3355
+Gazipur,Maize 2,Rabi,6,10.0,16.77,6.77,1.6667,2.7952
+Madaripur,Black Berry,Kharif 2,146,530.0,595.62,65.62,3.6301,4.0796
+Magura,Green Coconut,Kharif 1,695,5374.0,5463.39,89.39,7.7324,7.861
+Noakhali,Date Palm,Kharif 1,625,1511.0,1819.59,308.59,2.4176,2.9113
+Gopalganj,Palong Shak,Kharif 2,405,1039.0,855.37,183.63,2.5654,2.112
+Brahmanbaria,Lentil,Kharif 2,2861,867.0,1140.77,273.77,0.303,0.3987
+Dhaka,Amra,Kharif 1,31,235.0,172.84,62.16,7.5806,5.5755
+Patuakhali,Kakrol,Kharif 1,18,23.0,42.27,19.27,1.2778,2.3484
+Gazipur,Safeda,Kharif 1,7,41.0,38.08,2.92,5.8571,5.4401
+Jamalpur,Mashkalai,Kharif 2,4169,1479.0,1679.99,200.99,0.3548,0.403
+Pabna,Palmyra Palm,Rabi,154,443.0,2108.18,1665.18,2.8766,13.6895
+Sirajganj,Beans,Kharif 1,490,1107.0,1110.02,3.02,2.2592,2.2654
+Dinajpur,Mango,Kharif 1,1534,41796.0,6024.49,35771.51,27.2464,3.9273
+Lalmonirhat,Gram,Kharif 2,11,9.0,4.37,4.63,0.8182,0.3975
+Jhenaidah,Aus,Kharif 1,87423,106970.0,91511.27,15458.73,1.2236,1.0468
+Chapai Nawabganj,Banana,Rabi,419,3395.0,2913.2,481.8,8.1026,6.9527
+Kurigram,Sweet Potato,Rabi,1043,6026.0,4636.69,1389.31,5.7776,4.4455
+Rangamati,Boro,Rabi,17437,28175.0,24955.81,3219.19,1.6158,1.4312
+Bandarban,Jhinga,Kharif 1,412,768.0,772.88,4.88,1.8641,1.8759
+Lakshmipur,Rape & Mustard,Kharif 2,236,74.0,83.75,9.75,0.3136,0.3549
+Patuakhali,Pineapple,Kharif 2,130,334.0,357.33,23.33,2.5692,2.7487
+Feni,Maize 1,Kharif 1,166,482.0,364.47,117.53,2.9036,2.1956
+Bandarban,Lady’s Finger,Kharif 1,226,534.0,434.51,99.49,2.3628,1.9226
+Bandarban,Arhar,Kharif 2,64,17.0,23.21,6.21,0.2656,0.3627
+Sylhet,Ginger,Rabi,79,101.0,257.78,156.78,1.2785,3.2631
+Sunamganj,Green Papaya,Kharif 1,74,76.0,1886.07,1810.07,1.027,25.4875
+Narail,Laushak,Rabi,133,429.0,162.33,266.67,3.2256,1.2205
+Natore,Boroi,Rabi,900,2996.0,3861.27,865.27,3.3289,4.2903
+Brahmanbaria,Carrot,Kharif 2,21,32.0,62.86,30.86,1.5238,2.9934
+Kishoreganj,Safeda,Kharif 1,4,2.0,20.01,18.01,0.5,5.0032
+Sunamganj,Sesame,Rabi,13,13.0,3.22,9.78,1.0,0.248
+Dinajpur,Lemon,Rabi,348,737.0,1014.41,277.41,2.1178,2.915
+Chattogram,Taramind,Kharif 1,26,117.0,110.33,6.67,4.5,4.2433
+Thakurgaon,Black Berry,Kharif 2,46,509.0,226.52,282.48,11.0652,4.9244
+Narsingdi,Cauliflower,Kharif 2,407,1751.0,1639.53,111.47,4.3022,4.0283
+Narsingdi,Malta,Kharif 1,55,52.0,127.18,75.18,0.9455,2.3124
+Narsingdi,Taramind,Kharif 1,22,184.0,91.52,92.48,8.3636,4.1599
+Bhola,Jhinga,Kharif 1,260,535.0,541.46,6.46,2.0577,2.0825
+Meherpur,Laushak,Rabi,3,17.0,8.31,8.69,5.6667,2.7715
+Nilphamari,Malta,Kharif 1,24,36.0,72.26,36.26,1.5,3.0107
+Chapai Nawabganj,Jambura,Kharif 1,109,398.0,777.44,379.44,3.6514,7.1325
+Narayanganj,Groundnut,Rabi,525,278.0,362.02,84.02,0.5295,0.6896
+Magura,Wheat,Rabi,10947,12394.0,13220.99,826.99,1.1322,1.2077
+Bagerhat,Mug,Kharif 2,475,130.0,184.04,54.04,0.2737,0.3875
+Gopalganj,Aus,Kharif 1,9664,13842.0,8953.49,4888.51,1.4323,0.9265
+Rajshahi,Date Palm,Kharif 1,2831,16161.0,3733.45,12427.55,5.7086,1.3188
+Magura,Radish,Kharif 2,400,1586.0,2022.26,436.26,3.965,5.0556
+Rajbari,Green Palmyra,Kharif 2,67,1819.0,538.8,1280.2,27.1493,8.0418
+Bandarban,Karala,Rabi,334,539.0,506.35,32.65,1.6138,1.516
+Chandpur,Onion,Rabi,1796,4605.0,6416.25,1811.25,2.564,3.5725
+Thakurgaon,Lady’s Finger,Kharif 1,480,916.0,833.3,82.7,1.9083,1.7361
+Kushtia,Rape & Mustard,Kharif 2,3328,1921.0,1352.59,568.41,0.5772,0.4064
+Bogura,Mukhi Kachu,Kharif 1,1284,5978.0,6033.69,55.69,4.6558,4.6991
+Manikganj,Boro,Rabi,118316,231520.0,211157.32,20362.68,1.9568,1.7847
+Lalmonirhat,Maize 1,Kharif 1,17465,51255.0,45188.88,6066.12,2.9347,2.5874
+Bogura,Karala,Rabi,792,2782.0,1562.16,1219.84,3.5126,1.9724
+Rangamati,Danta,Rabi,390,643.0,1105.11,462.11,1.6487,2.8336
+Chuadanga,Onion,Rabi,1699,9860.0,5915.96,3944.04,5.8034,3.482
+Mymensingh,Amra,Kharif 1,407,684.0,976.35,292.35,1.6806,2.3989
+Cumilla,Green Papaya,Kharif 1,457,2394.0,2946.57,552.57,5.2385,6.4476
+Lalmonirhat,Wood Apple,Kharif 1,191,90.0,340.5,250.5,0.4712,1.7827
+Meherpur,Radish,Kharif 2,367,1740.0,1751.06,11.06,4.7411,4.7713
+Meherpur,Maize 2,Rabi,28300,124916.0,112020.49,12895.51,4.414,3.9583
+Chuadanga,Banana,Rabi,1813,17999.0,13650.42,4348.58,9.9277,7.5292
+Dinajpur,Kakrol,Kharif 1,120,198.0,252.0,54.0,1.65,2.1
+Khulna,Jute,Kharif 1,3181,16382.0,15290.83,1091.17,5.15,4.8069
+Jhenaidah,Green Palmyra,Kharif 2,145,932.0,570.74,361.26,6.4276,3.9361
+Lakshmipur,Dalim,Kharif 1,8,9.0,33.38,24.38,1.125,4.1723
+Rajshahi,Arhar,Kharif 2,6,1.0,1.85,0.85,0.1667,0.309
+Magura,Lady’s Finger,Kharif 1,129,340.0,227.34,112.66,2.6357,1.7623
+Munshiganj,Aus,Kharif 1,447,401.0,639.85,238.85,0.8971,1.4314
+Feni,Chili,Rabi,541,216.0,629.62,413.62,0.3993,1.1638
+Sirajganj,Taramind,Kharif 1,8,155.0,38.42,116.58,19.375,4.8027
+Faridpur,Lal Shak,Rabi,261,547.0,507.45,39.55,2.0958,1.9443
+Sunamganj,Beans,Kharif 1,1620,13988.0,4623.07,9364.93,8.6346,2.8537
+Thakurgaon,Puishak,Kharif 2,318,961.0,1106.23,145.23,3.022,3.4787
+Kishoreganj,Lal Shak,Rabi,365,617.0,751.47,134.47,1.6904,2.0588
+Meherpur,Jute,Kharif 1,48911,314009.0,276486.39,37522.61,6.42,5.6528
+Barishal,Chili,Rabi,8510,3510.0,16608.71,13098.71,0.4125,1.9517
+Cumilla,Lady’s Finger,Kharif 1,548,1035.0,1082.66,47.66,1.8887,1.9757
+Chattogram,Shalgom,Kharif 2,85,208.0,231.17,23.17,2.4471,2.7197
+Jhenaidah,Pumpkin,Rabi,1185,7080.0,5856.61,1223.39,5.9747,4.9423
+Chandpur,Sugarcane,Kharif 2,1412,15535.0,11034.33,4500.67,11.0021,7.8147
+Gaibandha,Puishak,Kharif 2,254,517.0,756.39,239.39,2.0354,2.9779
+Madaripur,Jambura,Kharif 1,63,479.0,567.34,88.34,7.6032,9.0054
+Nilphamari,Pumpkin,Rabi,623,3722.0,2462.36,1259.64,5.9743,3.9524
+Shariatpur,Black Berry,Kharif 2,164,401.0,468.32,67.32,2.4451,2.8556
+Lalmonirhat,Dalim,Kharif 1,8,18.0,33.38,15.38,2.25,4.1723
+Faridpur,Palong Shak,Kharif 2,1218,2341.0,2939.57,598.57,1.922,2.4134
+Dhaka,Lemon,Rabi,552,9192.0,813.87,8378.13,16.6522,1.4744
+Barishal,Rape & Mustard,Kharif 2,2026,1036.0,918.65,117.35,0.5114,0.4534
+Kishoreganj,Danta Shak,Rabi,251,592.0,528.51,63.49,2.3586,2.1056
+Feni,Puishak,Kharif 2,145,272.0,381.01,109.01,1.8759,2.6277
+Sirajganj,Barbati,Kharif 2,125,190.0,179.1,10.9,1.52,1.4328
+Narsingdi,Cucumber,Kharif 2,375,1568.0,1172.24,395.76,4.1813,3.126
+Chattogram,Amra,Kharif 1,95,457.0,707.91,250.91,4.8105,7.4517
+Chapai Nawabganj,Jack Fruit,Kharif 1,170,2973.0,7607.38,4634.38,17.4882,44.7493
+Kushtia,Sesame,Rabi,6643,3266.0,2401.11,864.89,0.4916,0.3615
+Kurigram,Oal Kachu,Kharif 2,2,11.0,5.72,5.28,5.5,2.8586
+Dinajpur,Lentil,Kharif 2,100,38.0,39.71,1.71,0.38,0.3971
+Kishoreganj,Mango,Kharif 1,644,10418.0,4958.52,5459.48,16.177,7.6996
+Jhenaidah,Karala,Rabi,639,1546.0,1334.11,211.89,2.4194,2.0878
+Bagerhat,Ripe Papaya,Kharif 1,90,1026.0,1590.46,564.46,11.4,17.6717
+Pirojpur,Laushak,Rabi,556,578.0,800.93,222.93,1.0396,1.4405
+Jamalpur,Lal Shak,Rabi,845,1539.0,1996.44,457.44,1.8213,2.3626
+Mymensingh,Aman,Kharif 2,663734,644590.0,696364.41,51774.41,0.9712,1.0492
+Joypurhat,Laushak,Rabi,23,41.0,47.15,6.15,1.7826,2.0498
+Jhallokati,Sweet Potato,Rabi,740,2820.0,3018.39,198.39,3.8108,4.0789
+Lakshmipur,Jamrul,Kharif 2,13,42.0,39.27,2.73,3.2308,3.0208
+Panchagar,Rape & Mustard,Kharif 2,4241,1457.0,2036.37,579.37,0.3436,0.4802
+Bogura,Mug,Kharif 2,11,4.0,4.14,0.14,0.3636,0.3765
+Sirajganj,Boroi,Rabi,350,1388.0,1179.62,208.38,3.9657,3.3703
+Natore,Gourd,Kharif 2,395,1407.0,1675.32,268.32,3.562,4.2413
+Dinajpur,Safeda,Kharif 1,2,3.0,5.95,2.95,1.5,2.9746
+Chattogram,Kakrol,Kharif 1,836,2598.0,2157.61,440.39,3.1077,2.5809
+Bandarban,Groundnut,Rabi,213,148.0,175.51,27.51,0.6948,0.824
+Moulvibazar,Shalgom,Kharif 2,27,90.0,63.44,26.56,3.3333,2.3496
+Jhenaidah,Mukhi Kachu,Kharif 1,736,3374.0,3394.84,20.84,4.5842,4.6126
+Joypurhat,Pumpkin,Rabi,252,1214.0,1119.6,94.4,4.8175,4.4429
+Patuakhali,Sesame,Rabi,536,171.0,180.21,9.21,0.319,0.3362
+Joypurhat,Cucumber,Kharif 2,131,553.0,390.11,162.89,4.2214,2.9779
+Jhallokati,Dalim,Kharif 1,13,10.0,29.61,19.61,0.7692,2.2776
+Naogaon,Onion,Rabi,6817,26473.0,25986.76,486.24,3.8834,3.8121
+Kishoreganj,Green Palmyra,Kharif 2,34,446.0,243.25,202.75,13.1176,7.1545
+Chandpur,Cucumber,Kharif 2,195,388.0,705.7,317.7,1.9897,3.619
+Dinajpur,Jack Fruit,Kharif 1,1590,35359.0,35873.63,514.63,22.2384,22.562
+Sylhet,Gram,Kharif 2,7,2.0,2.22,0.22,0.2857,0.3173
+Narail,Beans,Kharif 1,360,1207.0,806.58,400.42,3.3528,2.2405
+Bhola,Karala,Rabi,411,874.0,794.24,79.76,2.1265,1.9324
+Naogaon,Sugarcane,Kharif 2,1022,20066.0,7167.04,12898.96,19.6341,7.0128
+Rangamati,Tobacco,Kharif 2,1322,909.0,1238.36,329.36,0.6876,0.9367
+Gopalganj,Green Palmyra,Kharif 2,308,6834.0,1550.62,5283.38,22.1883,5.0345
+Khulna,Onion,Rabi,307,981.0,846.78,134.22,3.1954,2.7582
+CoxsBazar,Lemon,Rabi,67500,940.0,57074.37,56134.37,0.0139,0.8455
+Sylhet,Danta,Rabi,185,367.0,358.08,8.92,1.9838,1.9356
+Nilphamari,Wheat,Rabi,12475,16265.0,14994.55,1270.45,1.3038,1.202
+Noakhali,Kolmi Shak,Kharif 1,175,337.0,276.78,60.22,1.9257,1.5816
+Madaripur,Gourd,Kharif 2,726,3534.0,3764.15,230.15,4.8678,5.1848
+Khulna,Safeda,Kharif 1,90,510.0,192.33,317.67,5.6667,2.137
+Joypurhat,Puishak,Kharif 2,157,675.0,450.05,224.95,4.2994,2.8666
+Kushtia,Jamrul,Kharif 2,26,371.0,116.39,254.61,14.2692,4.4766
+Sunamganj,Betelnut,Kharif 2,515,1332.0,1453.37,121.37,2.5864,2.8221
+Gaibandha,Green Papaya,Kharif 1,177,1829.0,1806.55,22.45,10.3333,10.2065
+Chuadanga,Rape & Mustard,Kharif 2,4295,2730.0,2047.7,682.3,0.6356,0.4768
+Bandarban,Mango,Kharif 1,2839,3737.0,8918.32,5181.32,1.3163,3.1414
+Mymensingh,Danta Shak,Rabi,666,1929.0,1684.61,244.39,2.8964,2.5294
+Gaibandha,Laushak,Rabi,280,410.0,618.05,208.05,1.4643,2.2073
+Manikganj,Gourd,Kharif 2,784,3101.0,3624.07,523.07,3.9554,4.6225
+Dhaka,Sugarcane,Kharif 2,139,988.0,817.55,170.45,7.1079,5.8817
+Madaripur,Kakrol,Kharif 1,22,113.0,49.3,63.7,5.1364,2.241
+Rangamati,Garlic,Kharif 2,49,82.0,63.65,18.35,1.6735,1.2989
+Naogaon,Danta Shak,Rabi,130,331.0,293.93,37.07,2.5462,2.261
+Netrokona,Rape & Mustard,Kharif 2,2461,1150.0,1086.53,63.47,0.4673,0.4415
+Narsingdi,Sweet Potato,Rabi,1851,10688.0,8506.07,2181.93,5.7742,4.5954
+Noakhali,Karala,Rabi,213,327.0,459.03,132.03,1.5352,2.1551
+Jamalpur,Laushak,Rabi,667,1851.0,1408.05,442.95,2.7751,2.111
+Sherpur,Malta,Kharif 1,25,136.0,75.74,60.26,5.44,3.0295
+Kushtia,Lal Shak,Rabi,629,1989.0,1666.78,322.22,3.1622,2.6499
+Jhenaidah,Date Palm,Kharif 1,4430,9435.0,5161.24,4273.76,2.1298,1.1651
+Satkhira,Taramind,Kharif 1,580,273.0,530.68,257.68,0.4707,0.915
+Chandpur,Chalkumra,Kharif 1,210,555.0,598.57,43.57,2.6429,2.8503
+Sirajganj,Motor,Kharif 2,10,5.0,3.25,1.75,0.5,0.3246
+Narayanganj,Chalkumra,Kharif 1,382,872.0,1602.17,730.17,2.2827,4.1942
+Bogura,Betelnut,Kharif 2,221,657.0,815.04,158.04,2.9729,3.6879
+Panchagar,Mug,Kharif 2,246,140.0,83.44,56.56,0.5691,0.3392
+Kushtia,Carrot,Kharif 2,93,296.0,343.11,47.11,3.1828,3.6893
+Joypurhat,Radish,Kharif 2,504,2322.0,2120.4,201.6,4.6071,4.2071
+Satkhira,Cabbage,Kharif 2,1041,8248.0,6728.87,1519.13,7.9232,6.4639
+Bogura,Oal Kachu,Kharif 2,2,22.0,5.82,16.18,11.0,2.9111
+Chapai Nawabganj,Mukhi Kachu,Kharif 1,127,333.0,500.12,167.12,2.622,3.938
+Rajshahi,Cucumber,Kharif 2,606,2034.0,1915.63,118.37,3.3564,3.1611
+Khagrachari,Wood Apple,Kharif 1,716,1306.0,1334.6,28.6,1.824,1.864
+Bagerhat,Jhinga,Kharif 1,316,561.0,635.56,74.56,1.7753,2.0113
+Shariatpur,Lemon,Rabi,191,478.0,867.58,389.58,2.5026,4.5423
+Meherpur,Green Papaya,Kharif 1,85,1805.0,1689.07,115.93,21.2353,19.8714
+Pirojpur,Date Palm,Kharif 1,2169,2359.0,2847.42,488.42,1.0876,1.3128
+Lalmonirhat,Cabbage,Kharif 2,1097,9708.0,7066.49,2641.51,8.8496,6.4416
+Dinajpur,Jambura,Kharif 1,141,1150.0,1408.19,258.19,8.156,9.9872
+Chattogram,Pineapple,Kharif 2,2122,8245.0,8801.64,556.64,3.8855,4.1478
+Chapai Nawabganj,Danta Shak,Rabi,235,394.0,454.26,60.26,1.6766,1.933
+Gopalganj,Date Palm,Kharif 1,2319,2965.0,3102.0,137.0,1.2786,1.3376
+Moulvibazar,Puishak,Kharif 2,167,426.0,480.35,54.35,2.5509,2.8764
+Narsingdi,Amra,Kharif 1,28,220.0,129.4,90.6,7.8571,4.6213
+Bandarban,Danta,Rabi,98,128.0,245.61,117.61,1.3061,2.5062
+CoxsBazar,Onion,Rabi,61,84.0,102.96,18.96,1.377,1.6879
+Dinajpur,Palong Shak,Kharif 2,395,622.0,790.14,168.14,1.5747,2.0004
+Joypurhat,Green Papaya,Kharif 1,62,1763.0,1846.02,83.02,28.4355,29.7745
+Sunamganj,Guava,Kharif 1,1318,556.0,5783.45,5227.45,0.4219,4.3881
+Brahmanbaria,Dalim,Kharif 1,33,29.0,83.97,54.97,0.8788,2.5445
+Kushtia,Chalkumra,Kharif 1,329,1773.0,866.02,906.98,5.3891,2.6323
+Nilphamari,Lal Shak,Rabi,290,589.0,563.59,25.41,2.031,1.9434
+Rajshahi,Kolmi Shak,Kharif 1,50,84.0,100.35,16.35,1.68,2.0069
+Jhenaidah,Sweet Potato,Rabi,146,690.0,630.09,59.91,4.726,4.3157
+Jhenaidah,Jack Fruit,Kharif 1,600,12934.0,12308.85,625.15,21.5567,20.5147
+Khagrachari,Palong Shak,Kharif 2,215,374.0,386.94,12.94,1.7395,1.7997
+Gopalganj,Kolmi Shak,Kharif 1,60,77.0,102.44,25.44,1.2833,1.7073
+Sylhet,Aman,Kharif 2,336140,356207.0,324660.09,31546.91,1.0597,0.9658
+Jhenaidah,Puishak,Kharif 2,742,4512.0,2604.15,1907.85,6.0809,3.5096
+Moulvibazar,Danta,Rabi,256,527.0,663.76,136.76,2.0586,2.5928
+Bogura,Cheena,Rabi,107,33.0,41.45,8.45,0.3084,0.3873
+Chandpur,Pumpkin,Rabi,684,3335.0,2422.32,912.68,4.8757,3.5414
+CoxsBazar,Patal,Kharif 2,5,6.0,11.02,5.02,1.2,2.2035
+Kushtia,Sugarcane,Kharif 2,8532,165376.0,151824.76,13551.24,19.383,17.7947
+Bhola,Boroi,Rabi,310,424.0,775.01,351.01,1.3677,2.5
+Jhenaidah,Pineapple,Kharif 2,1,2.0,2.72,0.72,2.0,2.716
+Kishoreganj,Banana,Rabi,1536,11557.0,11353.56,203.44,7.5241,7.3916
+Chattogram,Chili,Rabi,5015,2184.0,9613.88,7429.88,0.4355,1.917
+Kushtia,Mango,Kharif 1,4450,49330.0,27280.85,22049.15,11.0854,6.1305
+Narsingdi,Aus,Kharif 1,3735,4071.0,3771.82,299.18,1.09,1.0099
+Faridpur,Ginger,Rabi,26,39.0,64.32,25.32,1.5,2.4739
+Khulna,Palong Shak,Kharif 2,479,1107.0,1006.97,100.03,2.3111,2.1022
+Netrokona,Mukhi Kachu,Kharif 1,129,467.0,533.56,66.56,3.6202,4.1361
+Chapai Nawabganj,Gourd,Kharif 2,307,1053.0,1808.28,755.28,3.43,5.8902
+Pirojpur,Black Berry,Kharif 2,75,95.0,329.46,234.46,1.2667,4.3928
+Barishal,Ripe Papaya,Kharif 1,170,2330.0,2805.65,475.65,13.7059,16.5038
+Rajbari,Karala,Rabi,329,616.0,588.45,27.55,1.8723,1.7886
+Rangamati,Green Papaya,Kharif 1,498,7682.0,3898.4,3783.6,15.4257,7.8281
+Manikganj,Black Berry,Kharif 2,188,326.0,499.22,173.22,1.734,2.6554
+Panchagar,Cauliflower,Kharif 2,883,5279.0,6497.03,1218.03,5.9785,7.3579
+Lakshmipur,Lady’s Finger,Kharif 1,642,2054.0,1680.9,373.1,3.1994,2.6182
+Narayanganj,Laushak,Rabi,590,979.0,953.02,25.98,1.6593,1.6153
+Bogura,Aus,Kharif 1,79878,78226.0,84167.16,5941.16,0.9793,1.0537
+Bhola,Black Berry,Kharif 2,69,285.0,373.9,88.9,4.1304,5.4188
+Faridpur,Dalim,Kharif 1,18,54.0,30.52,23.48,3.0,1.6956
+Bhola,Wood Apple,Kharif 1,155,160.0,251.63,91.63,1.0323,1.6234
+Kushtia,Amra,Kharif 1,63,582.0,316.78,265.22,9.2381,5.0283
+Satkhira,Chili,Rabi,634,790.0,1173.52,383.52,1.2461,1.851
+Khagrachari,Sesame,Rabi,156,34.0,50.59,16.59,0.2179,0.3243
+Rajbari,Betelnut,Kharif 2,801,2263.0,1976.64,286.36,2.8252,2.4677
+Chuadanga,Aman,Kharif 2,85718,94005.0,90195.33,3809.67,1.0967,1.0522
+Madaripur,Safeda,Kharif 1,44,361.0,90.92,270.08,8.2045,2.0663
+Moulvibazar,Arhar,Kharif 2,26,7.0,9.61,2.61,0.2692,0.3695
+Cumilla,Jamrul,Kharif 2,99,296.0,256.63,39.37,2.9899,2.5922
+Jamalpur,Aman,Kharif 2,265787,253428.0,312599.0,59171.0,0.9535,1.1761
+Brahmanbaria,Jack Fruit,Kharif 1,150,20907.0,2087.11,18819.89,139.38,13.9141
+Madaripur,Date Palm,Kharif 1,2670,5817.0,3750.78,2066.22,2.1787,1.4048
+Bhola,Lal Shak,Rabi,439,717.0,743.85,26.85,1.6333,1.6944
+Natore,Mug,Kharif 2,10616,3964.0,3966.24,2.24,0.3734,0.3736
+Magura,Boroi,Rabi,1300,2429.0,3255.68,826.68,1.8685,2.5044
+Nilphamari,Chalkumra,Kharif 1,330,1314.0,853.23,460.77,3.9818,2.5855
+Dinajpur,Maize 1,Kharif 1,13541,39966.0,35379.62,4586.38,2.9515,2.6128
+Shariatpur,Barbati,Kharif 2,89,154.0,154.18,0.18,1.7303,1.7324
+Patuakhali,Onion,Rabi,102,178.0,164.7,13.3,1.7451,1.6147
+Gopalganj,Shalgom,Kharif 2,16,27.0,26.24,0.76,1.6875,1.6397
+Madaripur,Shalgom,Kharif 2,36,163.0,101.19,61.81,4.5278,2.8108
+Manikganj,Banana,Rabi,601,1966.0,3923.03,1957.03,3.2712,6.5275
+Bandarban,Carrot,Kharif 2,4,5.0,8.82,3.82,1.25,2.2038
+Mymensingh,Dalim,Kharif 1,18,11.0,30.52,19.52,0.6111,1.6956
+Narail,Jambura,Kharif 1,227,1316.0,1636.56,320.56,5.7974,7.2095
+Rangamati,Maize 2,Rabi,554,1177.0,1264.73,87.73,2.1245,2.2829
+Rajbari,Motor,Kharif 2,1801,756.0,751.24,4.76,0.4198,0.4171
+Chapai Nawabganj,Palmyra Palm,Rabi,55,573.0,530.65,42.35,10.4182,9.6482
+Noakhali,Cheena,Rabi,3,0.0,0.59,0.59,0.0,0.1951
+Bogura,Banana,Rabi,2572,20335.0,20722.37,387.37,7.9063,8.0569
+Bandarban,Palong Shak,Kharif 2,119,172.0,222.95,50.95,1.4454,1.8735
+Meherpur,Tobacco,Kharif 2,6057,6874.0,4447.95,2426.05,1.1349,0.7343
+Meherpur,Sweet Potato,Rabi,70,368.0,287.73,80.27,5.2571,4.1105
+Magura,Jamrul,Kharif 2,17,1075.0,51.51,1023.49,63.2353,3.0302
+Feni,Jamrul,Kharif 2,18,72.0,51.07,20.93,4.0,2.8371
+Jashore,Mashkalai,Kharif 2,908,341.0,350.27,9.27,0.3756,0.3858
+Kurigram,Lal Shak,Rabi,394,737.0,757.19,20.19,1.8706,1.9218
+Noakhali,Green Papaya,Kharif 1,190,1486.0,2623.34,1137.34,7.8211,13.807
+Gaibandha,Cheena,Rabi,200,167.0,83.1,83.9,0.835,0.4155
+Khulna,Ginger,Rabi,55,95.0,163.36,68.36,1.7273,2.9701
+Sirajganj,Cabbage,Kharif 2,755,5211.0,5107.6,103.4,6.902,6.765
+Nilphamari,Gourd,Kharif 2,328,2223.0,1929.76,293.24,6.7774,5.8834
+Panchagar,Mango,Kharif 1,1934,15856.0,5150.51,10705.49,8.1986,2.6631
+Satkhira,Chalkumra,Kharif 1,180,675.0,706.99,31.99,3.75,3.9277
+Satkhira,Sesame,Rabi,328,95.0,109.99,14.99,0.2896,0.3353
+Madaripur,Guava,Kharif 1,110,517.0,1307.81,790.81,4.7,11.8892
+Patuakhali,Mango,Kharif 1,4944,4045.0,25844.59,21799.59,0.8182,5.2275
+Munshiganj,Pumpkin,Rabi,470,2624.0,1927.73,696.27,5.583,4.1016
+Shariatpur,Cauliflower,Kharif 2,102,746.0,251.92,494.08,7.3137,2.4698
+Narsingdi,Jambura,Kharif 1,80,891.0,883.44,7.56,11.1375,11.043
+Chandpur,Green Papaya,Kharif 1,102,2608.0,1389.16,1218.84,25.5686,13.6192
+Sherpur,Aman,Kharif 2,202388,192829.0,210433.05,17604.05,0.9528,1.0398
+Satkhira,Safeda,Kharif 1,392,664.0,864.26,200.26,1.6939,2.2047
+Chandpur,Betelnut,Kharif 2,614,2652.0,1827.08,824.92,4.3192,2.9757
+CoxsBazar,Cauliflower,Kharif 2,336,1221.0,1349.5,128.5,3.6339,4.0164
+Sylhet,Ripe Papaya,Kharif 1,55,606.0,1064.72,458.72,11.0182,19.3585
+Narayanganj,Taramind,Kharif 1,10,108.0,32.98,75.02,10.8,3.298
+Jashore,Amra,Kharif 1,204,1220.0,831.09,388.91,5.9804,4.074
+Narsingdi,Dalim,Kharif 1,12,29.0,30.78,1.78,2.4167,2.5653
+Pirojpur,Betelnut,Kharif 2,6776,6248.0,8661.27,2413.27,0.9221,1.2782
+Barishal,Palmyra Palm,Rabi,535,698.0,3027.36,2329.36,1.3047,5.6586
+Kushtia,Tobacco,Kharif 2,32376,34575.0,23944.27,10630.73,1.0679,0.7396
+Sylhet,Chalkumra,Kharif 1,322,1018.0,821.82,196.18,3.1615,2.5522
+Brahmanbaria,Boro,Rabi,276814,516316.0,456998.6,59317.4,1.8652,1.6509
+Joypurhat,Cauliflower,Kharif 2,323,1697.0,1244.76,452.24,5.2539,3.8538
+Lakshmipur,Beans,Kharif 1,769,1044.0,1866.81,822.81,1.3576,2.4276
+Khagrachari,Mango,Kharif 1,4207,9114.0,24936.13,15822.13,2.1664,5.9273
+Rangamati,Green Coconut,Kharif 1,1858,3162.0,16958.31,13796.31,1.7018,9.1272
+Netrokona,Danta Shak,Rabi,170,251.0,305.78,54.78,1.4765,1.7987
+Shariatpur,Gourd,Kharif 2,458,2743.0,2198.05,544.95,5.9891,4.7992
+Chandpur,Puishak,Kharif 2,268,622.0,807.9,185.9,2.3209,3.0146
+Netrokona,Guava,Kharif 1,348,1998.0,2012.15,14.15,5.7414,5.782
+Chapai Nawabganj,Lady’s Finger,Kharif 1,347,518.0,776.07,258.07,1.4928,2.2365
+Gaibandha,Garlic,Kharif 2,729,911.0,1719.46,808.46,1.2497,2.3587
+Moulvibazar,Mug,Kharif 2,11,3.0,4.14,1.14,0.2727,0.3765
+Lalmonirhat,Danta,Rabi,175,410.0,358.59,51.41,2.3429,2.0491
+Jhenaidah,Boro,Rabi,197602,339889.0,301142.54,38746.46,1.7201,1.524
+Dhaka,Garlic,Kharif 2,1673,4302.0,4662.54,360.54,2.5714,2.7869
+Narayanganj,Ginger,Rabi,18,19.0,41.86,22.86,1.0556,2.3256
+Shariatpur,Mango,Kharif 1,10042,5884.0,26337.35,20453.35,0.5859,2.6227
+Gaibandha,Sugarcane,Kharif 2,5821,143749.0,84734.91,59014.09,24.6949,14.5568
+Madaripur,Wood Apple,Kharif 1,212,226.0,400.23,174.23,1.066,1.8879
+Manikganj,Barbati,Kharif 2,194,283.0,405.4,122.4,1.4588,2.0897
+Sherpur,Green Papaya,Kharif 1,217,2859.0,2955.42,96.42,13.1751,13.6195
+Magura,Guava,Kharif 1,280,2480.0,2146.24,333.76,8.8571,7.6651
+Lakshmipur,Motor,Kharif 2,64,20.0,25.86,5.86,0.3125,0.4041
+Moulvibazar,Wood Apple,Kharif 1,46,113.0,75.92,37.08,2.4565,1.6504
+Natore,Betelnut,Kharif 2,431,2604.0,832.99,1771.01,6.0418,1.9327
+Khulna,Green Papaya,Kharif 1,171,2574.0,1746.05,827.95,15.0526,10.2108
+Rajshahi,Mashkalai,Kharif 2,8204,3059.0,2887.91,171.09,0.3729,0.352
+Narail,Boroi,Rabi,600,1248.0,1851.36,603.36,2.08,3.0856
+Sirajganj,Cauliflower,Kharif 2,845,5372.0,4712.07,659.93,6.3574,5.5764
+Pabna,Radish,Kharif 2,1440,6066.0,7239.46,1173.46,4.2125,5.0274
+Faridpur,Safeda,Kharif 1,141,979.0,255.04,723.96,6.9433,1.8088
+Barishal,Betelnut,Kharif 2,6424,2829.0,7960.37,5131.37,0.4404,1.2392
+Pirojpur,Jamrul,Kharif 2,73,212.0,166.45,45.55,2.9041,2.2802
+Feni,Jack Fruit,Kharif 1,100,2361.0,9631.74,7270.74,23.61,96.3174
+Chandpur,Mashkalai,Kharif 2,623,203.0,275.36,72.36,0.3258,0.442
+Mymensingh,Jambura,Kharif 1,1257,3998.0,3048.09,949.91,3.1806,2.4249
+Gopalganj,Motor,Kharif 2,574,242.0,238.98,3.02,0.4216,0.4163
+Rangamati,Sugarcane,Kharif 2,534,7738.0,6614.58,1123.42,14.4906,12.3869
+Chuadanga,Aus,Kharif 1,105578,114888.0,109758.05,5129.95,1.0882,1.0396
+Joypurhat,Chili,Rabi,553,3128.0,670.79,2457.21,5.6564,1.213
+Meherpur,Palmyra Palm,Rabi,22,330.0,193.9,136.1,15.0,8.8134
+Chuadanga,Oal Kachu,Kharif 2,367,2268.0,1444.34,823.66,6.1798,3.9355
+Bagerhat,Kolmi Shak,Kharif 1,51,27.0,101.52,74.52,0.5294,1.9907
+Gaibandha,Jute,Kharif 1,32621,141249.0,126077.36,15171.64,4.33,3.8649
+Cumilla,Dalim,Kharif 1,44,33.0,90.74,57.74,0.75,2.0622
+Bandarban,Kakrol,Kharif 1,240,394.0,416.59,22.59,1.6417,1.7358
+Noakhali,Amra,Kharif 1,79,586.0,309.2,276.8,7.4177,3.9139
+Manikganj,Taramind,Kharif 1,17,58.0,42.63,15.37,3.4118,2.5076
+Rajshahi,Kakrol,Kharif 1,41,108.0,88.71,19.29,2.6341,2.1636
+Rajshahi,Taramind,Kharif 1,71,157.0,194.31,37.31,2.2113,2.7368
+Mymensingh,Barbati,Kharif 2,566,1219.0,938.64,280.36,2.1537,1.6584
+Gaibandha,Maize 1,Kharif 1,1246,4091.0,2890.27,1200.73,3.2833,2.3196
+Bhola,Lentil,Kharif 2,1584,725.0,631.58,93.42,0.4577,0.3987
+Jamalpur,Motor,Kharif 2,37,14.0,16.21,2.21,0.3784,0.4382
+Patuakhali,Rape & Mustard,Kharif 2,112,36.0,41.99,5.99,0.3214,0.3749
+Gaibandha,Beans,Kharif 1,373,795.0,779.3,15.7,2.1314,2.0893
+Chuadanga,Arhar,Kharif 2,24,6.0,8.6,2.6,0.25,0.3582
+Rangpur,Onion,Rabi,4980,16831.0,14493.06,2337.94,3.3797,2.9103
+Noakhali,Barbati,Kharif 2,284,684.0,508.67,175.33,2.4085,1.7911
+Kushtia,Palmyra Palm,Rabi,16,696.0,120.14,575.86,43.5,7.5087
+Kishoreganj,Boro,Rabi,403798,694537.0,709762.69,15225.69,1.72,1.7577
+Barguna,Rape & Mustard,Kharif 2,91,55.0,36.83,18.17,0.6044,0.4047
+Bagerhat,Taramind,Kharif 1,51,145.0,144.01,0.99,2.8431,2.8238
+Gopalganj,Safeda,Kharif 1,15,53.0,24.57,28.43,3.5333,1.6382
+Khagrachari,Malta,Kharif 1,5561,266.0,6141.37,5875.37,0.0478,1.1044
+Kushtia,Cauliflower,Kharif 2,863,4268.0,5628.51,1360.51,4.9455,6.522
+Brahmanbaria,Green Palmyra,Kharif 2,66,300.0,627.66,327.66,4.5455,9.5101
+Kurigram,Aus,Kharif 1,16357,13802.0,15458.25,1656.25,0.8438,0.9451
+Rangpur,Pineapple,Kharif 2,46,96.0,114.34,18.34,2.087,2.4856
+Gaibandha,Groundnut,Rabi,1313,1185.0,792.19,392.81,0.9025,0.6033
+Rajbari,Boro,Rabi,32310,55573.0,49177.61,6395.39,1.72,1.5221
+Barishal,Lemon,Rabi,1005,1420.0,3600.06,2180.06,1.4129,3.5821
+Thakurgaon,Garlic,Kharif 2,739,1545.0,1738.6,193.6,2.0907,2.3526
+Manikganj,Lal Shak,Rabi,278,488.0,566.32,78.32,1.7554,2.0371
+Gazipur,Aman,Kharif 2,112432,133334.0,116494.99,16839.01,1.1859,1.0361
+Rajshahi,Wood Apple,Kharif 1,217,644.0,428.43,215.57,2.9677,1.9743
+Pabna,Jambura,Kharif 1,66,606.0,617.53,11.53,9.1818,9.3564
+Kishoreganj,Kakrol,Kharif 1,220,615.0,473.56,141.44,2.7955,2.1525
+Cumilla,Sweet Potato,Rabi,2203,10543.0,10573.71,30.71,4.7857,4.7997
+Magura,Ripe Papaya,Kharif 1,95,2449.0,1833.84,615.16,25.7789,19.3035
+Bogura,Kakrol,Kharif 1,101,189.0,228.32,39.32,1.8713,2.2606
+Meherpur,Black Berry,Kharif 2,102,226.0,422.89,196.89,2.2157,4.146
+Naogaon,Guava,Kharif 1,403,1716.0,3518.83,1802.83,4.2581,8.7316
+Khulna,Lentil,Kharif 2,225,71.0,83.14,12.14,0.3156,0.3695
+Habiganj,Lady’s Finger,Kharif 1,255,438.0,465.9,27.9,1.7176,1.8271
+Sylhet,Sugarcane,Kharif 2,20,275.0,156.37,118.63,13.75,7.8183
+Bhola,Green Papaya,Kharif 1,207,1284.0,2849.98,1565.98,6.2029,13.768
+Jhenaidah,Barbati,Kharif 2,313,757.0,524.19,232.81,2.4185,1.6747
+Jashore,Chalkumra,Kharif 1,434,1902.0,1423.04,478.96,4.3825,3.2789
+Pirojpur,Groundnut,Rabi,13,9.0,7.59,1.41,0.6923,0.5841
+Khagrachari,Danta,Rabi,362,766.0,838.59,72.59,2.116,2.3165
+Panchagar,Wheat,Rabi,44594,59492.0,60357.94,865.94,1.3341,1.3535
+Bagerhat,Sesame,Rabi,265,75.0,88.86,13.86,0.283,0.3353
+Bogura,Cabbage,Kharif 2,1056,6378.0,6918.91,540.91,6.0398,6.552
+Bogura,Palmyra Palm,Rabi,105,759.0,1739.78,980.78,7.2286,16.5693
+Habiganj,Karala,Rabi,182,396.0,370.72,25.28,2.1758,2.0369
+Chuadanga,Sugarcane,Kharif 2,4826,117131.0,79001.24,38129.76,24.2708,16.3699
+Brahmanbaria,Kolmi Shak,Kharif 1,151,368.0,254.43,113.57,2.4371,1.685
+Faridpur,Banana,Rabi,202,624.0,891.09,267.09,3.0891,4.4113
+Barishal,Sweet Potato,Rabi,4580,16822.0,18911.67,2089.67,3.6729,4.1292
+Dhaka,Gram,Kharif 2,7,2.0,2.15,0.15,0.2857,0.3069
+Madaripur,Cauliflower,Kharif 2,54,267.0,137.26,129.74,4.9444,2.5418
+Natore,Green Coconut,Kharif 1,667,9702.0,4726.97,4975.03,14.5457,7.0869
+Tangail,Date Palm,Kharif 1,750,1785.0,2034.05,249.05,2.38,2.7121
+Chattogram,Lady’s Finger,Kharif 1,1341,2180.0,3033.48,853.48,1.6257,2.2621
+Meherpur,Carrot,Kharif 2,33,172.0,80.96,91.04,5.2121,2.4534
+Cumilla,Lemon,Rabi,1642,2190.0,1826.54,363.46,1.3337,1.1124
+Tangail,Motor,Kharif 2,10,3.0,3.25,0.25,0.3,0.3246
+Manikganj,Lentil,Kharif 2,2235,1006.0,914.8,91.2,0.4501,0.4093
+Jhallokati,Ripe Papaya,Kharif 1,130,1318.0,1905.16,587.16,10.1385,14.6551
+Magura,Taramind,Kharif 1,18,88.0,59.46,28.54,4.8889,3.3034
+Sunamganj,Banana,Rabi,325,1949.0,2762.03,813.03,5.9969,8.4985
+Rangamati,Pineapple,Kharif 2,3314,25160.0,14918.33,10241.67,7.592,4.5016
+Rangamati,Taramind,Kharif 1,523,394.0,516.03,122.03,0.7533,0.9867
+Lakshmipur,Cabbage,Kharif 2,167,759.0,877.1,118.1,4.5449,5.2521
+Meherpur,Onion,Rabi,4929,52143.0,14539.85,37603.15,10.5788,2.9499
+Moulvibazar,Jack Fruit,Kharif 1,1366,8387.0,30501.54,22114.54,6.1398,22.3291
+Jashore,Garlic,Kharif 2,1320,3704.0,2540.32,1163.68,2.8061,1.9245
+Lakshmipur,Lemon,Rabi,560,364.0,740.81,376.81,0.65,1.3229
+Bhola,Betelnut,Kharif 2,6031,11916.0,7160.22,4755.78,1.9758,1.1872
+Chandpur,Green Palmyra,Kharif 2,218,3412.0,1423.14,1988.86,15.6514,6.5282
+Dinajpur,Radish,Kharif 2,1331,4441.0,7219.65,2778.65,3.3366,5.4242
+Pirojpur,Malta,Kharif 1,87,208.0,223.88,15.88,2.3908,2.5733
+Jhenaidah,Beans,Kharif 1,1576,6906.0,4727.44,2178.56,4.382,2.9996
+Patuakhali,Cucumber,Kharif 2,146,285.0,403.03,118.03,1.9521,2.7605
+Kushtia,Lemon,Rabi,146,1758.0,492.36,1265.64,12.0411,3.3723
+Natore,Jhinga,Kharif 1,458,850.0,1009.49,159.49,1.8559,2.2041
+Pabna,Groundnut,Rabi,637,477.0,611.57,134.57,0.7488,0.9601
+Natore,Green Palmyra,Kharif 2,125,2359.0,652.13,1706.87,18.872,5.2171
+Nilphamari,Sweet Potato,Rabi,352,1634.0,1386.23,247.77,4.642,3.9382
+Sirajganj,Maize 2,Rabi,30236,104354.0,104836.38,482.38,3.4513,3.4673
+Rangpur,Jhinga,Kharif 1,720,1420.0,1412.45,7.55,1.9722,1.9617
+Chattogram,Onion,Rabi,173,248.0,298.15,50.15,1.4335,1.7234
+Rajshahi,Green Coconut,Kharif 1,860,11692.0,5900.63,5791.37,13.5953,6.8612
+Madaripur,Wheat,Rabi,11787,14079.0,14124.57,45.57,1.1945,1.1983
+CoxsBazar,Safeda,Kharif 1,5,8.0,27.79,19.79,1.6,5.5586
+Pirojpur,Lal Shak,Rabi,336,341.0,555.58,214.58,1.0149,1.6535
+Panchagar,Boro,Rabi,77506,120184.0,123145.78,2961.78,1.5506,1.5889
+Shariatpur,Laushak,Rabi,192,585.0,479.77,105.23,3.0469,2.4988
+Satkhira,Patal,Kharif 2,1049,3131.0,3229.35,98.35,2.9847,3.0785
+Thakurgaon,Palmyra Palm,Rabi,1,19.0,2.54,16.46,19.0,2.5375
+Sylhet,Green Coconut,Kharif 1,2191,1415.0,9972.35,8557.35,0.6458,4.5515
+Patuakhali,Green Palmyra,Kharif 2,468,3096.0,1561.19,1534.81,6.6154,3.3359
+Khagrachari,Puishak,Kharif 2,457,884.0,1142.89,258.89,1.9344,2.5009
+Shariatpur,Pumpkin,Rabi,361,3155.0,1458.63,1696.37,8.7396,4.0405
+Barishal,Boro,Rabi,130120,209855.0,212567.74,2712.74,1.6128,1.6336
+Kurigram,Black Berry,Kharif 2,191,1564.0,663.69,900.31,8.1885,3.4748
+Kishoreganj,Mukhi Kachu,Kharif 1,159,885.0,659.41,225.59,5.566,4.1473
+Dhaka,Mashkalai,Kharif 2,1434,631.0,616.57,14.43,0.44,0.43
+CoxsBazar,Karala,Rabi,343,606.0,528.29,77.71,1.7668,1.5402
+Narsingdi,Jack Fruit,Kharif 1,1175,27184.0,26236.68,947.32,23.1353,22.3291
+Narayanganj,Sweet Potato,Rabi,432,2059.0,1730.18,328.82,4.7662,4.005
+Faridpur,Chalkumra,Kharif 1,426,1333.0,1367.63,34.63,3.1291,3.2104
+Munshiganj,Boroi,Rabi,150,323.0,496.92,173.92,2.1533,3.3128
+Narsingdi,Cabbage,Kharif 2,253,1069.0,989.38,79.62,4.2253,3.9106
+Madaripur,Groundnut,Rabi,295,215.0,277.84,62.84,0.7288,0.9418
+Faridpur,Boroi,Rabi,500,698.0,1094.0,396.0,1.396,2.188
+Bandarban,Aman,Kharif 2,25646,30154.0,22272.25,7881.75,1.1758,0.8684
+Jamalpur,Dalim,Kharif 1,6,9.0,15.82,6.82,1.5,2.636
+Lakshmipur,Betelnut,Kharif 2,13581,151585.0,19687.43,131897.57,11.1615,1.4496
+Nilphamari,Kolmi Shak,Kharif 1,147,267.0,267.42,0.42,1.8163,1.8192
+Magura,Barbati,Kharif 2,59,132.0,109.77,22.23,2.2373,1.8605
+Mymensingh,Gram,Kharif 2,45,23.0,19.06,3.94,0.5111,0.4236
+Lalmonirhat,Jamrul,Kharif 2,4,7.0,23.57,16.57,1.75,5.8922
+Rajshahi,Patal,Kharif 2,1709,9600.0,6636.49,2963.51,5.6173,3.8833
+Jashore,Carrot,Kharif 2,142,479.0,409.94,69.06,3.3732,2.8869
+Sylhet,Cabbage,Kharif 2,899,5543.0,5723.82,180.82,6.1657,6.3669
+Chattogram,Danta,Rabi,370,1034.0,921.2,112.8,2.7946,2.4897
+Gopalganj,Chili,Rabi,905,1843.0,1045.13,797.87,2.0365,1.1548
+Satkhira,Rape & Mustard,Kharif 2,11778,6292.0,5967.23,324.77,0.5342,0.5066
+Shariatpur,Jamrul,Kharif 2,87,389.0,236.71,152.29,4.4713,2.7208
+Chandpur,Jamrul,Kharif 2,23,163.0,106.42,56.58,7.087,4.6268
+Kushtia,Wheat,Rabi,27399,42760.0,34090.37,8669.63,1.5606,1.2442
+Rajshahi,Cauliflower,Kharif 2,1567,12322.0,9434.91,2887.09,7.8634,6.021
+Barguna,Aman,Kharif 2,231401,178315.0,242921.13,64606.13,0.7706,1.0498
+Sylhet,Carrot,Kharif 2,48,185.0,135.15,49.85,3.8542,2.8156
+Rangamati,Jambura,Kharif 1,380,2811.0,1619.15,1191.85,7.3974,4.2609
+Rajshahi,Jambura,Kharif 1,256,1352.0,1086.18,265.82,5.2812,4.2429
+Thakurgaon,Motor,Kharif 2,32,9.0,14.78,5.78,0.2812,0.462
+Rajbari,Maize 2,Rabi,695,2084.0,1971.88,112.12,2.9986,2.8372
+Rangamati,Chalkumra,Kharif 1,497,1530.0,1251.59,278.41,3.0785,2.5183
+Rangamati,Date Palm,Kharif 1,232,298.0,328.0,30.0,1.2845,1.4138
+Jamalpur,Chili,Rabi,14272,21060.0,35130.68,14070.68,1.4756,2.4615
+Shariatpur,Lal Shak,Rabi,179,540.0,409.72,130.28,3.0168,2.2889
+Barguna,Jambura,Kharif 1,373,258.0,1461.18,1203.18,0.6917,3.9174
+Barishal,Laushak,Rabi,941,1260.0,2042.21,782.21,1.339,2.1703
+Rangamati,Aus,Kharif 1,14523,9091.0,13809.22,4718.22,0.626,0.9509
+Bogura,Laushak,Rabi,168,282.0,267.54,14.46,1.6786,1.5925
+Feni,Wheat,Rabi,150,161.0,142.96,18.04,1.0733,0.9531
+Bagerhat,Cauliflower,Kharif 2,470,2514.0,1484.84,1029.16,5.3489,3.1592
+Rangpur,Sugarcane,Kharif 2,3134,72071.0,44087.17,27983.83,22.9965,14.0674
+Sherpur,Mashkalai,Kharif 2,1359,762.0,596.52,165.48,0.5607,0.4389
+Kurigram,Tobacco,Kharif 2,393,241.0,353.55,112.55,0.6132,0.8996
+Lalmonirhat,Beans,Kharif 1,251,673.0,622.65,50.35,2.6813,2.4807
+Tangail,Ripe Papaya,Kharif 1,390,5273.0,5290.55,17.55,13.5205,13.5655
+Jashore,Arhar,Kharif 2,12,4.0,3.16,0.84,0.3333,0.2635
+Barishal,Pineapple,Kharif 2,28,45.0,82.97,37.97,1.6071,2.9632
+Rajshahi,Black Berry,Kharif 2,138,566.0,473.48,92.52,4.1014,3.431
+Sirajganj,Betelnut,Kharif 2,75,215.0,221.93,6.93,2.8667,2.9591
+Thakurgaon,Jack Fruit,Kharif 1,986,9187.0,20236.34,11049.34,9.3174,20.5237
+Gazipur,Banana,Rabi,1499,9163.0,11018.88,1855.88,6.1127,7.3508
+Habiganj,Sweet Potato,Rabi,686,3189.0,3166.1,22.9,4.6487,4.6153
+Dhaka,Patal,Kharif 2,912,1277.0,2689.13,1412.13,1.4002,2.9486
+Jhenaidah,Rape & Mustard,Kharif 2,6818,3614.0,3127.01,486.99,0.5301,0.4586
+Rajbari,Jute,Kharif 1,118952,484135.0,519103.53,34968.53,4.07,4.364
+Bandarban,Green Coconut,Kharif 1,134,819.0,1189.4,370.4,6.1119,8.8761
+Barguna,Beans,Kharif 1,231,335.0,484.29,149.29,1.4502,2.0965
+Nilphamari,Tobacco,Kharif 2,12075,9130.0,8942.7,187.3,0.7561,0.7406
+Narsingdi,Ripe Papaya,Kharif 1,147,1471.0,1689.52,218.52,10.0068,11.4933
+CoxsBazar,Jhinga,Kharif 1,483,908.0,1151.93,243.93,1.8799,2.385
+Shariatpur,Garlic,Kharif 2,2835,7881.0,7806.73,74.27,2.7799,2.7537
+Lakshmipur,Date Palm,Kharif 1,1350,3540.0,3970.65,430.65,2.6222,2.9412
+Patuakhali,Danta Shak,Rabi,51,62.0,79.29,17.29,1.2157,1.5548
+Pabna,Ginger,Rabi,23,42.0,58.4,16.4,1.8261,2.5391
+Pirojpur,Green Palmyra,Kharif 2,646,2280.0,2109.97,170.03,3.5294,3.2662
+Moulvibazar,Palmyra Palm,Rabi,2,15.0,5.05,9.95,7.5,2.5271
+Tangail,Cucumber,Kharif 2,798,2089.0,4399.51,2310.51,2.6178,5.5132
+Habiganj,Garlic,Kharif 2,93,191.0,146.52,44.48,2.0538,1.5754
+Kurigram,Mukhi Kachu,Kharif 1,555,2246.0,1654.0,592.0,4.0468,2.9802
+Bogura,Green Papaya,Kharif 1,436,7101.0,2381.4,4719.6,16.2867,5.4619
+Kurigram,Pumpkin,Rabi,480,2209.0,1967.54,241.46,4.6021,4.099
+Bogura,Cucumber,Kharif 2,469,1397.0,1152.74,244.26,2.9787,2.4579
+Habiganj,Ripe Papaya,Kharif 1,20,510.0,440.29,69.71,25.5,22.0147
+Jhenaidah,Cabbage,Kharif 2,1874,10548.0,14573.98,4025.98,5.6286,7.7769
+Habiganj,Amra,Kharif 1,141,533.0,421.47,111.53,3.7801,2.9892
+Gazipur,Patal,Kharif 2,89,132.0,195.02,63.02,1.4831,2.1912
+Jamalpur,Gram,Kharif 2,90,34.0,42.88,8.88,0.3778,0.4764
+Sunamganj,Puishak,Kharif 2,166,559.0,481.97,77.03,3.3675,2.9034
+Habiganj,Ginger,Rabi,120,341.0,254.89,86.11,2.8417,2.1241
+Tangail,Chili,Rabi,2905,3866.0,5193.85,1327.85,1.3308,1.7879
+Lalmonirhat,Cucumber,Kharif 2,252,623.0,562.34,60.66,2.4722,2.2315
+Joypurhat,Patal,Kharif 2,623,2132.0,1746.94,385.06,3.4222,2.8041
+Gopalganj,Jack Fruit,Kharif 1,184,2276.0,6641.81,4365.81,12.3696,36.0968
+Narayanganj,Jute,Kharif 1,720,3468.0,3368.56,99.44,4.8167,4.6786
+Magura,Jhinga,Kharif 1,120,277.0,204.85,72.15,2.3083,1.7071
+Brahmanbaria,Maize 2,Rabi,233,339.0,640.28,301.28,1.4549,2.748
+Rajshahi,Maize 2,Rabi,17226,57633.0,58810.82,1177.82,3.3457,3.4141
+Pirojpur,Beans,Kharif 1,326,579.0,809.95,230.95,1.7761,2.4845
+Narayanganj,Radish,Kharif 2,387,1378.0,2212.09,834.09,3.5607,5.716
+Barishal,Kolmi Shak,Kharif 1,228,264.0,448.56,184.56,1.1579,1.9674
+Meherpur,Jhinga,Kharif 1,224,685.0,615.36,69.64,3.058,2.7471
+Moulvibazar,Lentil,Kharif 2,70,30.0,23.11,6.89,0.4286,0.3301
+Chuadanga,Ripe Papaya,Kharif 1,69,1939.0,1209.66,729.34,28.1014,17.5313
+Thakurgaon,Mukhi Kachu,Kharif 1,935,2869.0,4716.86,1847.86,3.0684,5.0448
+CoxsBazar,Sugarcane,Kharif 2,613,3731.0,7513.08,3782.08,6.0865,12.2562
+Munshiganj,Shalgom,Kharif 2,18,28.0,26.79,1.21,1.5556,1.4881
+Kushtia,Date Palm,Kharif 1,940,3606.0,1336.41,2269.59,3.8362,1.4217
+Kurigram,Ginger,Rabi,454,1294.0,1451.01,157.01,2.8502,3.1961
+Sirajganj,Amra,Kharif 1,23,279.0,128.27,150.73,12.1304,5.577
+Rajshahi,Green Palmyra,Kharif 2,151,1063.0,645.08,417.92,7.0397,4.2721
+Cumilla,Green Coconut,Kharif 1,1228,5897.0,15915.48,10018.48,4.8021,12.9605
+Pabna,Taramind,Kharif 1,306,338.0,407.55,69.55,1.1046,1.3319
+Noakhali,Maize 2,Rabi,256,798.0,716.6,81.4,3.1172,2.7992
+Khulna,Pumpkin,Rabi,732,2213.0,3502.72,1289.72,3.0232,4.7851
+Natore,Boro,Rabi,148250,258336.0,296067.45,37731.45,1.7426,1.9971
+Dinajpur,Laushak,Rabi,209,330.0,323.34,6.66,1.5789,1.5471
+Bhola,Cucumber,Kharif 2,416,1252.0,981.39,270.61,3.0096,2.3591
+Noakhali,Garlic,Kharif 2,272,588.0,452.42,135.58,2.1618,1.6633
+Narsingdi,Green Coconut,Kharif 1,84,1506.0,1159.04,346.96,17.9286,13.7981
+Rangamati,Laushak,Rabi,301,390.0,682.57,292.57,1.2957,2.2677
+Munshiganj,Chili,Rabi,954,1402.0,1022.9,379.1,1.4696,1.0722
+Madaripur,Mug,Kharif 2,480,154.0,185.98,31.98,0.3208,0.3875
+Chandpur,Lal Shak,Rabi,466,910.0,811.61,98.39,1.9528,1.7417
+Thakurgaon,Guava,Kharif 1,146,1106.0,1198.17,92.17,7.5753,8.2066
+Barishal,Guava,Kharif 1,3601,9758.0,10595.09,837.09,2.7098,2.9423
+Narsingdi,Chili,Rabi,1912,6639.0,2673.34,3965.66,3.4723,1.3982
+Cumilla,Guava,Kharif 1,1518,5905.0,6501.16,596.16,3.89,4.2827
+Chuadanga,Chalkumra,Kharif 1,366,1144.0,1361.43,217.43,3.1257,3.7198
+Sylhet,Black Berry,Kharif 2,361,293.0,964.28,671.28,0.8116,2.6711
+CoxsBazar,Puishak,Kharif 2,104,204.0,299.7,95.7,1.9615,2.8818
+Thakurgaon,Jute,Kharif 1,13914,75275.0,70444.79,4830.21,5.41,5.0629
+Cumilla,Taramind,Kharif 1,312,139.0,375.37,236.37,0.4455,1.2031
+Patuakhali,Ripe Papaya,Kharif 1,120,291.0,1932.44,1641.44,2.425,16.1037
+Bhola,Onion,Rabi,1581,3588.0,4973.45,1385.45,2.2694,3.1458
+CoxsBazar,Carrot,Kharif 2,6,10.0,16.9,6.9,1.6667,2.8174
+Narail,Green Coconut,Kharif 1,943,8667.0,6714.1,1952.9,9.1909,7.1199
+Chuadanga,Maize 2,Rabi,117887,517165.0,416173.57,100991.43,4.387,3.5303
+Chattogram,Dalim,Kharif 1,3,6.0,6.62,0.62,2.0,2.2069
+Kushtia,Garlic,Kharif 2,3518,9278.0,8885.93,392.07,2.6373,2.5258
+Khulna,Jhinga,Kharif 1,381,891.0,720.75,170.25,2.3386,1.8917
+Netrokona,Jack Fruit,Kharif 1,60,57073.0,2945.49,54127.51,951.2167,49.0915
+Jamalpur,Danta,Rabi,758,2103.0,2985.52,882.52,2.7744,3.9387
+Chuadanga,Sweet Potato,Rabi,116,702.0,469.97,232.03,6.0517,4.0515
+Kurigram,Jack Fruit,Kharif 1,737,9781.0,9962.89,181.89,13.2714,13.5182
+Bogura,Wheat,Rabi,6264,7424.0,7881.85,457.85,1.1852,1.2583
+Joypurhat,Mug,Kharif 2,18,5.0,5.81,0.81,0.2778,0.3229
+Noakhali,Banana,Rabi,1212,3493.0,7026.55,3533.55,2.882,5.7975
+Habiganj,Radish,Kharif 2,1037,7739.0,5450.23,2288.77,7.4629,5.2558
+Sylhet,Lentil,Kharif 2,42,22.0,13.23,8.77,0.5238,0.3149
+Jhallokati,Onion,Rabi,90,136.0,154.64,18.64,1.5111,1.7182
+Khulna,Lemon,Rabi,291,413.0,672.5,259.5,1.4192,2.311
+Shariatpur,Carrot,Kharif 2,14,45.0,37.2,7.8,3.2143,2.6571
+Madaripur,Amra,Kharif 1,33,699.0,183.5,515.5,21.1818,5.5607
+Natore,Pumpkin,Rabi,481,1576.0,1989.78,413.78,3.2765,4.1368
+Brahmanbaria,Lady’s Finger,Kharif 1,1047,3265.0,2374.71,890.29,3.1184,2.2681
+Kishoreganj,Guava,Kharif 1,157,1233.0,1511.34,278.34,7.8535,9.6264
+Barishal,Danta,Rabi,355,581.0,859.26,278.26,1.6366,2.4205
+Habiganj,Beans,Kharif 1,1426,5009.0,4229.97,779.03,3.5126,2.9663
+Kushtia,Boroi,Rabi,1400,3151.0,4193.91,1042.91,2.2507,2.9956
+Munshiganj,Betelnut,Kharif 2,80,243.0,245.23,2.23,3.0375,3.0654
+Kishoreganj,Lentil,Kharif 2,260,100.0,89.08,10.92,0.3846,0.3426
+Sherpur,Dalim,Kharif 1,3,4.0,6.64,2.64,1.3333,2.2118
+Moulvibazar,Barbati,Kharif 2,355,884.0,572.9,311.1,2.4901,1.6138
+Sherpur,Date Palm,Kharif 1,40,181.0,114.28,66.72,4.525,2.8569
+Narsingdi,Betelnut,Kharif 2,80,295.0,246.92,48.08,3.6875,3.0864
+Dhaka,Date Palm,Kharif 1,100,236.0,238.1,2.1,2.36,2.381
+Jamalpur,Oal Kachu,Kharif 2,14,30.0,45.83,15.83,2.1429,3.2733
+Manikganj,Jack Fruit,Kharif 1,850,5849.0,11161.42,5312.42,6.8812,13.1311
+Kushtia,Maize 2,Rabi,23472,94801.0,77289.32,17511.68,4.0389,3.2928
+Moulvibazar,Dalim,Kharif 1,5,4.0,13.46,9.46,0.8,2.6917
+Pabna,Kakrol,Kharif 1,35,67.0,59.73,7.27,1.9143,1.7065
+Narayanganj,Mug,Kharif 2,29,12.0,8.37,3.63,0.4138,0.2887
+Sylhet,Palong Shak,Kharif 2,140,225.0,208.36,16.64,1.6071,1.4883
+Moulvibazar,Pineapple,Kharif 2,1099,6265.0,5181.55,1083.45,5.7006,4.7148
+Kurigram,Gram,Kharif 2,242,106.0,98.83,7.17,0.438,0.4084
+Chuadanga,Lady’s Finger,Kharif 1,602,1805.0,1247.63,557.37,2.9983,2.0725
+Pabna,Cabbage,Kharif 2,1206,9114.0,8708.65,405.35,7.5572,7.2211
+Cumilla,Mango,Kharif 1,5878,22529.0,22326.97,202.03,3.8328,3.7984
+Munshiganj,Cauliflower,Kharif 2,888,2692.0,6899.9,4207.9,3.0315,7.7702
+Thakurgaon,Pineapple,Kharif 2,17,36.0,47.68,11.68,2.1176,2.8048
+Narayanganj,Gourd,Kharif 2,1361,5659.0,6784.33,1125.33,4.158,4.9848
+Bhola,Kakrol,Kharif 1,158,222.0,271.63,49.63,1.4051,1.7192
+Satkhira,Lady’s Finger,Kharif 1,781,2135.0,2164.98,29.98,2.7337,2.7721
+Gaibandha,Mango,Kharif 1,1818,13499.0,8505.92,4993.08,7.4252,4.6787
+Netrokona,Pumpkin,Rabi,444,2921.0,1502.63,1418.37,6.5788,3.3843
+Tangail,Banana,Rabi,11391,88314.0,60081.22,28232.78,7.753,5.2744
+Gopalganj,Barbati,Kharif 2,195,350.0,393.82,43.82,1.7949,2.0196
+Dinajpur,Wood Apple,Kharif 1,163,163.0,300.02,137.02,1.0,1.8406
+Tangail,Sugarcane,Kharif 2,2895,50235.0,43372.05,6862.95,17.3523,14.9817
+Gopalganj,Banana,Rabi,909,5384.0,6460.74,1076.74,5.923,7.1075
+Bhola,Rape & Mustard,Kharif 2,2129,1110.0,970.55,139.45,0.5214,0.4559
+Natore,Arhar,Kharif 2,15,3.0,4.48,1.48,0.2,0.2986
+Kushtia,Beans,Kharif 1,669,1954.0,2430.29,476.29,2.9208,3.6327
+Jashore,Beans,Kharif 1,2779,9278.0,9487.4,209.4,3.3386,3.414
+Netrokona,Ripe Papaya,Kharif 1,60,950.0,665.63,284.37,15.8333,11.0938
+Mymensingh,Mug,Kharif 2,154,58.0,70.57,12.57,0.3766,0.4583
+Shariatpur,Chili,Rabi,10240,38845.0,22496.43,16348.57,3.7935,2.1969
+Bogura,Jambura,Kharif 1,190,1829.0,994.48,834.52,9.6263,5.2341
+Jashore,Jamrul,Kharif 2,188,848.0,349.35,498.65,4.5106,1.8582
+Jashore,Puishak,Kharif 2,1063,5720.0,3105.03,2614.97,5.381,2.921
+Dhaka,Boroi,Rabi,700,1566.0,1983.87,417.87,2.2371,2.8341
+Narail,Kakrol,Kharif 1,94,436.0,196.21,239.79,4.6383,2.0873
+Dhaka,Groundnut,Rabi,261,175.0,213.56,38.56,0.6705,0.8182
+Thakurgaon,Lemon,Rabi,1225,326.0,4121.82,3795.82,0.2661,3.3647
+Chuadanga,Jambura,Kharif 1,51,201.0,376.99,175.99,3.9412,7.392
+Kishoreganj,Karala,Rabi,519,1348.0,865.12,482.88,2.5973,1.6669
+Rajshahi,Danta,Rabi,728,3860.0,2942.3,917.7,5.3022,4.0416
+Pirojpur,Gourd,Kharif 2,671,2096.0,3237.93,1141.93,3.1237,4.8255
+Sunamganj,Aus,Kharif 1,50522,55001.0,49836.58,5164.42,1.0887,0.9864
+Madaripur,Sugarcane,Kharif 2,843,15892.0,8443.51,7448.49,18.8517,10.016
+Lalmonirhat,Banana,Rabi,277,3001.0,1171.95,1829.05,10.8339,4.2309
+Faridpur,Green Coconut,Kharif 1,544,5249.0,4842.95,406.05,9.6489,8.9025
+Jashore,Radish,Kharif 2,1998,8129.0,10764.15,2635.15,4.0686,5.3875
+Khulna,Maize 2,Rabi,203,583.0,535.08,47.92,2.8719,2.6359
+Magura,Laushak,Rabi,44,153.0,103.03,49.97,3.4773,2.3416
+Narail,Mashkalai,Kharif 2,103,36.0,41.21,5.21,0.3495,0.4001
+Chuadanga,Boro,Rabi,82100,125157.0,132819.43,7662.43,1.5244,1.6178
+Lalmonirhat,Jute,Kharif 1,8165,47357.0,35249.57,12107.43,5.8,4.3172
+Brahmanbaria,Sesame,Rabi,1158,478.0,536.67,58.67,0.4128,0.4634
+Manikganj,Aman,Kharif 2,19457,17897.0,16294.14,1602.86,0.9198,0.8374
+Gopalganj,Gourd,Kharif 2,701,4578.0,3608.57,969.43,6.5307,5.1477
+Dinajpur,Guava,Kharif 1,468,2399.0,3216.76,817.76,5.1261,6.8734
+Dinajpur,Amra,Kharif 1,47,569.0,234.54,334.46,12.1064,4.9902
+Munshiganj,Kolmi Shak,Kharif 1,52,77.0,101.79,24.79,1.4808,1.9574
+Mymensingh,Jhinga,Kharif 1,1037,2454.0,2479.8,25.8,2.3664,2.3913
+Gaibandha,Barbati,Kharif 2,153,185.0,194.85,9.85,1.2092,1.2735
+Gazipur,Cucumber,Kharif 2,284,481.0,759.51,278.51,1.6937,2.6743
+Jamalpur,Jamrul,Kharif 2,4,11.0,24.19,13.19,2.75,6.0466
+Khulna,Aus,Kharif 1,9017,4942.0,8237.3,3295.3,0.5481,0.9135
+Nilphamari,Jhinga,Kharif 1,350,899.0,666.7,232.3,2.5686,1.9049
+Joypurhat,Jamrul,Kharif 2,24,32.0,105.86,73.86,1.3333,4.4106
+Sherpur,Green Palmyra,Kharif 2,54,282.0,640.25,358.25,5.2222,11.8565
+Sylhet,Aus,Kharif 1,183424,196721.0,194620.04,2100.96,1.0725,1.061
+Rangpur,Cabbage,Kharif 2,2072,13602.0,14947.73,1345.73,6.5647,7.2142
+Barguna,Cauliflower,Kharif 2,150,402.0,357.26,44.74,2.68,2.3817
+Shariatpur,Lentil,Kharif 2,5433,2784.0,2172.23,611.77,0.5124,0.3998
+Manikganj,Patal,Kharif 2,459,829.0,1566.92,737.92,1.8061,3.4138
+Sunamganj,Carrot,Kharif 2,18,37.0,53.01,16.01,2.0556,2.9451
+Barishal,Cucumber,Kharif 2,317,640.0,1078.31,438.31,2.0189,3.4016
+Magura,Beans,Kharif 1,186,635.0,435.12,199.88,3.414,2.3394
+Chuadanga,Danta Shak,Rabi,80,201.0,150.8,50.2,2.5125,1.885
+Khagrachari,Pumpkin,Rabi,811,2865.0,4162.37,1297.37,3.5327,5.1324
+Jashore,Jhinga,Kharif 1,683,1260.0,1551.53,291.53,1.8448,2.2716
+Tangail,Aus,Kharif 1,2964,2569.0,3021.62,452.62,0.8667,1.0194
+Kushtia,Radish,Kharif 2,1002,6065.0,5334.04,730.96,6.0529,5.3234
+Mymensingh,Wheat,Rabi,3247,3642.0,3755.65,113.65,1.1217,1.1567

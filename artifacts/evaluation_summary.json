@@ -1,0 +1,160 @@
+{
+  "cleaning_stats": {
+    "raw_rows": 4608,
+    "raw_cols": 15,
+    "rh_headers_swapped_rows": 4608,
+    "crop_ref_imputed": 1,
+    "missing_season_imputed": 1,
+    "zero_area_dropped": 416,
+    "clean_rows": 4192
+  },
+  "train_rows": 3353,
+  "test_rows": 839,
+  "selected_model": "Yield-Offset RandomForest",
+  "cv_results": [
+    {
+      "model": "Ridge (Raw-Target)",
+      "cv_r2_mean": 0.8718494642912145,
+      "cv_r2_std": 0.051935699209262914,
+      "cv_rmse_mean": 24110.560073262932,
+      "cv_mae_mean": 7498.407902326895,
+      "cv_rmsle_mean": 3.600635194566885
+    },
+    {
+      "model": "Ridge (Log-Target, log1p_Area)",
+      "cv_r2_mean": 0.9480281728805442,
+      "cv_r2_std": 0.013954427945356881,
+      "cv_rmse_mean": 15139.594036359664,
+      "cv_mae_mean": 3545.5989662092243,
+      "cv_rmsle_mean": 0.5681601869742465
+    },
+    {
+      "model": "RandomForest (Raw-Target)",
+      "cv_r2_mean": 0.9178695816270164,
+      "cv_r2_std": 0.0708654356458064,
+      "cv_rmse_mean": 18807.5731134031,
+      "cv_mae_mean": 3873.4616355185944,
+      "cv_rmsle_mean": 0.7209291810040279
+    },
+    {
+      "model": "HistGradientBoosting (Log-Target)",
+      "cv_r2_mean": 0.9075465582099295,
+      "cv_r2_std": 0.06470688955381228,
+      "cv_rmse_mean": 20278.816477993074,
+      "cv_mae_mean": 3972.016301359341,
+      "cv_rmsle_mean": 0.5683290043719385
+    },
+    {
+      "model": "Yield-Offset Ridge",
+      "cv_r2_mean": 0.9325713891755234,
+      "cv_r2_std": 0.01571379654382456,
+      "cv_rmse_mean": 17379.7799892136,
+      "cv_mae_mean": 4046.1643041273137,
+      "cv_rmsle_mean": 0.7579284878624606
+    },
+    {
+      "model": "Yield-Offset Huber",
+      "cv_r2_mean": 0.943181530771916,
+      "cv_r2_std": 0.017480937086832214,
+      "cv_rmse_mean": 15810.444662377926,
+      "cv_mae_mean": 3672.700564505108,
+      "cv_rmsle_mean": 0.6828380236219737
+    },
+    {
+      "model": "Yield-Offset RandomForest",
+      "cv_r2_mean": 0.9763104876957229,
+      "cv_r2_std": 0.004783007320388721,
+      "cv_rmse_mean": 10386.97720761326,
+      "cv_mae_mean": 2674.9438891108775,
+      "cv_rmsle_mean": 0.5998736029550565
+    },
+    {
+      "model": "Yield-Offset ExtraTrees",
+      "cv_r2_mean": 0.9753918699963225,
+      "cv_r2_std": 0.004775615619896498,
+      "cv_rmse_mean": 10607.32586751201,
+      "cv_mae_mean": 2647.5618361159004,
+      "cv_rmsle_mean": 0.5969077322756584
+    },
+    {
+      "model": "Yield-Offset GradientBoosting",
+      "cv_r2_mean": 0.9476391764802585,
+      "cv_r2_std": 0.01880133338976257,
+      "cv_rmse_mean": 15219.342467127324,
+      "cv_mae_mean": 3529.0031326961703,
+      "cv_rmsle_mean": 0.6048225827209376
+    },
+    {
+      "model": "Yield-Offset HistGradientBoosting",
+      "cv_r2_mean": 0.9644822116113687,
+      "cv_r2_std": 0.00897586673587476,
+      "cv_rmse_mean": 12531.208084350474,
+      "cv_mae_mean": 2904.850037934256,
+      "cv_rmsle_mean": 0.5412683802067143
+    }
+  ],
+  "test_production_metrics": {
+    "r2": 0.9768820033940486,
+    "rmse": 10460.93381825045,
+    "mae": 2831.978223073593,
+    "rmsle": 0.6162974575110167
+  },
+  "test_implied_yield_metrics": {
+    "r2": 0.09223912156688918,
+    "rmse": 31.840517579635215,
+    "mae": 3.111637744661129,
+    "rmsle": 0.45292867640039575
+  },
+  "top_features": [
+    {
+      "feature": "Area",
+      "importance_mean": 10.600604157166865,
+      "importance_std": 7.302911154301961
+    },
+    {
+      "feature": "Temp_Range",
+      "importance_mean": 0.48341929672104966,
+      "importance_std": 0.10916962947421328
+    },
+    {
+      "feature": "Humidity_Range",
+      "importance_mean": 0.07863065542179588,
+      "importance_std": 0.04568714224971169
+    },
+    {
+      "feature": "Crop Name",
+      "importance_mean": 0.05874798053011463,
+      "importance_std": 0.05117878280495185
+    },
+    {
+      "feature": "Transplant",
+      "importance_mean": 0.05536450369153578,
+      "importance_std": 0.021935443511082238
+    },
+    {
+      "feature": "Harvest",
+      "importance_mean": 0.03469012761903678,
+      "importance_std": 0.03950974657720469
+    },
+    {
+      "feature": "Min Relative Humidity",
+      "importance_mean": 0.034575045891417286,
+      "importance_std": 0.027977689827930766
+    },
+    {
+      "feature": "log1p_Area",
+      "importance_mean": 0.02377853997710473,
+      "importance_std": 0.006188481989697996
+    },
+    {
+      "feature": "Max Temp",
+      "importance_mean": 0.019448032067290556,
+      "importance_std": 0.003682836088542419
+    },
+    {
+      "feature": "Growth",
+      "importance_mean": 0.013569229826396145,
+      "importance_std": 0.0020095340726714508
+    }
+  ]
+}
