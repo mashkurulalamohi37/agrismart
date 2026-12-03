@@ -27,7 +27,7 @@
       --border-strong: #CBD5E1;
       --text-primary: #0F172A;
       --text-secondary: #475569;
-      --text-muted: #94A3B8;
+      --text-muted: #64748B;
       --status-optimal: #16A34A;
       --status-optimal-bg: #DCFCE7;
       --status-warning: #EA580C;
@@ -40,608 +40,389 @@
       --radius-xl: 20px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-font-smoothing: antialiased;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
 
     body {
       font-family: 'Hind Siliguri', 'Inter', -apple-system, sans-serif;
       background: #0F172A;
       color: var(--text-primary);
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 12px 10px;
+      justify-content: flex-start;
+      padding: 16px 12px 24px;
     }
 
-    /* Top Preview Control Bar */
+    /* Top Control Bar */
     .preview-bar {
       width: 100%;
       max-width: 440px;
-      flex-shrink: 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      color: #94A3B8;
-      font-size: 13px;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: #CBD5E1;
+      font-size: 12px;
+      transition: max-width 0.25s ease;
     }
-    .preview-brand {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: #FFFFFF;
-      font-weight: 700;
-    }
-    .preview-brand span.tag {
-      background: rgba(16, 185, 129, 0.2);
-      color: #10B981;
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 600;
-    }
+    body.wide-mode .preview-bar { max-width: 960px; }
 
-    /* Mobile Frame */
+    .preview-brand { display: flex; align-items: center; gap: 6px; color: #FFFFFF; font-weight: 700; flex-wrap: wrap; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(16, 185, 129, 0.16); color: #34D399;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    }
+    .status-pill.offline { background: rgba(245, 158, 11, 0.18); color: #FBBF24; }
+    .status-pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+    .view-btn {
+      background: rgba(255,255,255,0.1); color: #E2E8F0; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px; padding: 6px 10px; min-height: 36px; font-family: inherit;
+      font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .view-btn:hover { background: rgba(255,255,255,0.18); }
+
+    /* App Container Frame */
     .mobile-frame {
       width: 100%;
       max-width: 430px;
-      flex: 1;
-      min-height: 0;
-      max-height: 880px;
+      height: 860px;
       background: var(--canvas);
-      border-radius: 36px;
-      border: 8px solid #1E293B;
+      border-radius: 34px;
+      border: 7px solid #1E293B;
       box-shadow: 0 25px 60px -15px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.1);
       display: flex;
       flex-direction: column;
       position: relative;
       overflow: hidden;
+      transition: max-width 0.25s ease, border-radius 0.25s ease;
+    }
+    body.wide-mode .mobile-frame {
+      max-width: 960px;
+      height: calc(100vh - 82px);
+      min-height: 680px;
+      border-radius: 20px;
+      border-width: 2px;
     }
 
-    /* Screen Top App Bar */
+    /* App Header */
     .app-header {
-      flex-shrink: 0;
       background: var(--surface);
       border-bottom: 1px solid var(--border-default);
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 10;
     }
-    .app-header .title-area h2 {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--primary-forest);
-      line-height: 1.2;
-    }
-    .app-header .title-area p {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .app-header .title-area h2 { font-size: 16px; font-weight: 700; color: var(--primary-forest); line-height: 1.2; }
+    .app-header .title-area p { font-size: 11px; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 4px; }
     .lang-pill {
-      background: var(--primary-wash);
-      color: var(--primary-forest);
+      background: var(--primary-wash); color: var(--primary-forest);
       border: 1px solid rgba(16, 185, 129, 0.4);
-      padding: 4px 10px;
-      border-radius: 16px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      min-height: 36px;
+      padding: 4px 10px; border-radius: 16px; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 4px; min-height: 44px; font-family: inherit;
     }
     .icon-btn {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      border: none;
-      background: transparent;
-      border-radius: 12px;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.2s;
+      width: 44px; height: 44px; min-width: 44px; border: none; background: transparent;
+      border-radius: 12px; color: var(--text-primary); display: flex; align-items: center;
+      justify-content: center; cursor: pointer; position: relative;
     }
-    .icon-btn:hover {
-      background: var(--surface-hover);
-    }
+    .icon-btn:hover { background: var(--surface-hover); }
 
-    /* Scrollable Screen Content Container */
-    .screen-content {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 14px 16px;
-      display: none;
-    }
-    .screen-content.active {
-      display: block;
-      animation: fadeIn 0.2s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .screen-content { flex: 1; overflow-y: auto; padding: 14px 16px; display: none; }
+    .screen-content.active { display: block; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Cards & Components */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border-default);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg); padding: 14px 16px; margin-bottom: 12px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.02);
     }
     .hero-weather-card {
-      background: var(--primary-forest);
-      color: white;
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px -4px rgba(27, 94, 32, 0.3);
+      background: linear-gradient(135deg, #1B5E20, #2E7D32);
+      color: white; border-radius: var(--radius-lg); padding: 16px; margin-bottom: 12px;
+      cursor: pointer; box-shadow: 0 8px 20px -4px rgba(27, 94, 32, 0.3);
     }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 14px;
-      font-size: 11px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+      border-radius: 14px; font-size: 11px; font-weight: 600;
     }
-    .badge-optimal {
-      background: var(--status-optimal-bg);
-      color: var(--status-optimal);
-      border: 1px solid #86EFAC;
-    }
-    .badge-warning {
-      background: var(--status-warning-bg);
-      color: var(--status-warning);
-      border: 1px solid #FDBA74;
-    }
-    .badge-critical {
-      background: var(--status-critical-bg);
-      color: var(--status-critical);
-      border: 1px solid #FCA5A5;
-    }
+    .badge-optimal { background: var(--status-optimal-bg); color: var(--status-optimal); border: 1px solid #86EFAC; }
+    .badge-warning { background: var(--status-warning-bg); color: var(--status-warning); border: 1px solid #FDBA74; }
+    .badge-critical { background: var(--status-critical-bg); color: var(--status-critical); border: 1px solid #FCA5A5; }
 
-    /* Telemetry Grid */
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .telemetry-mini-card {
-      background: var(--surface);
-      border: 1px solid var(--border-default);
-      border-radius: var(--radius-md);
-      padding: 12px 10px;
-    }
-    .telemetry-mini-card .val {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin: 4px 0 2px;
-    }
+    .telemetry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .telemetry-mini-card { background: var(--surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 10px; }
+    .telemetry-mini-card .val { font-size: 17px; font-weight: 800; color: var(--text-primary); margin: 4px 0 2px; }
 
-    /* Advisory Banner */
     .advisory-banner {
-      background: var(--status-warning-bg);
-      border: 1px solid #FDBA74;
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      display: flex;
-      gap: 10px;
-      margin-bottom: 16px;
+      background: var(--status-warning-bg); border: 1px solid #FDBA74; border-radius: var(--radius-md);
+      padding: 12px 14px; display: flex; gap: 10px; margin-bottom: 14px; cursor: pointer;
     }
-    .advisory-banner .mat-icon {
-      color: var(--status-warning);
-    }
+    .advisory-banner .mat-icon { color: var(--status-warning); }
 
-    /* Service Grid */
-    .service-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
+    .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    body.wide-mode .service-grid { grid-template-columns: repeat(3, 1fr); }
     .service-card {
-      background: var(--surface);
-      border: 1px solid var(--border-default);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      cursor: pointer;
-      min-height: 88px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      transition: all 0.2s;
+      background: var(--surface); border: 1px solid var(--border-default); border-radius: var(--radius-md);
+      padding: 12px 14px; cursor: pointer; min-height: 86px; display: flex; flex-direction: column;
+      justify-content: center; transition: all 0.15s; text-align: left; font-family: inherit;
     }
-    .service-card:hover {
-      border-color: var(--primary-emerald);
-      transform: translateY(-2px);
-    }
-    .service-icon-wrap {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 8px;
-    }
+    .service-card:hover { border-color: var(--primary-emerald); transform: translateY(-1px); }
+    .service-icon-wrap { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
 
-    /* Buttons */
     .btn {
-      width: 100%;
-      min-height: 48px;
-      border-radius: var(--radius-md);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: background 0.2s;
-      border: none;
+      width: 100%; min-height: 46px; border-radius: var(--radius-md); font-family: inherit;
+      font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+      gap: 8px; cursor: pointer; transition: background 0.15s; border: none; padding: 0 14px;
     }
-    .btn-primary {
-      background: var(--primary-emerald);
-      color: white;
+    .btn-primary { background: var(--primary-emerald); color: white; }
+    .btn-primary:hover { background: var(--primary-forest); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-danger { background: var(--status-critical); color: white; }
+    .btn-outline { background: var(--surface); border: 1.2px solid var(--border-strong); color: var(--primary-forest); }
+    .btn-outline:hover { background: var(--surface-hover); }
+
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
+    .form-control {
+      width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-strong);
+      border-radius: 10px; font-family: inherit; font-size: 13px; background: var(--surface); color: var(--text-primary);
     }
-    .btn-primary:hover {
-      background: var(--primary-forest);
-    }
-    .btn-danger {
-      background: var(--status-critical);
-      color: white;
-    }
-    .btn-outline {
-      background: var(--surface);
-      border: 1.2px solid var(--border-strong);
-      color: var(--primary-forest);
-    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     /* Camera Viewfinder */
     .camera-box {
-      width: 100%;
-      height: 220px;
-      background: #0F172A;
-      border-radius: var(--radius-xl);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      margin-bottom: 16px;
-      border: 2px dashed rgba(16, 185, 129, 0.4);
+      width: 100%; height: 245px; background: #0B1120; border-radius: var(--radius-xl);
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; color: white; margin-bottom: 10px;
+      border: 2px solid rgba(16, 185, 129, 0.35);
     }
-    .laser-line {
-      position: absolute;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #10B981, transparent);
-      animation: scanLaser 2s infinite ease-in-out;
+    .camera-box video, .camera-box img.preview-frame {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none;
     }
-    @keyframes scanLaser {
-      0% { top: 10%; }
-      50% { top: 90%; }
-      100% { top: 10%; }
+    .camera-box video.active, .camera-box img.preview-frame.active { display: block; }
+    .camera-overlay-hud {
+      position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 0 16px;
     }
+    .camera-box.streaming .camera-placeholder { display: none; }
+    .cam-status-chip {
+      position: absolute; top: 10px; left: 10px; z-index: 4; padding: 3px 9px;
+      border-radius: 999px; background: rgba(15, 23, 42, 0.78); color: #E2E8F0; font-size: 10px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .cam-status-chip.live i { width: 7px; height: 7px; border-radius: 50%; background: #EF4444; animation: livePulse 1.2s infinite; }
 
-    /* Sample Leaf Chips */
-    .sample-scroll {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
+    .laser-line {
+      position: absolute; width: 100%; height: 2px; z-index: 3;
+      background: linear-gradient(90deg, transparent, #10B981, transparent);
+      animation: scanLaser 2.2s infinite ease-in-out; pointer-events: none;
     }
+    @keyframes scanLaser { 0% { top: 12%; } 50% { top: 88%; } 100% { top: 12%; } }
+
+    .cam-controls-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .cam-device-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+
+    .sample-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
     .sample-chip {
-      padding: 8px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      padding: 8px 12px; min-height: 44px; background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; font-family: inherit; color: var(--text-primary);
     }
-    .sample-chip.active {
-      background: var(--primary-forest);
-      color: white;
-      border-color: var(--primary-forest);
-    }
+    .sample-chip.active { background: var(--primary-forest); color: white; border-color: var(--primary-forest); }
 
     /* Bottom Navigation Bar */
     .bottom-nav {
-      flex-shrink: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border-default);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      height: 64px;
-      align-items: center;
-      z-index: 20;
-    }
-
-    @media (max-width: 499px) {
-      body {
-        padding: 0;
-        background: var(--canvas);
-      }
-      .preview-bar {
-        display: none;
-      }
-      .mobile-frame {
-        max-width: 100%;
-        max-height: none;
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
-      }
-      .bottom-nav {
-        padding-bottom: env(safe-area-inset-bottom);
-        height: calc(64px + env(safe-area-inset-bottom));
-      }
+      background: var(--surface); border-top: 1px solid var(--border-default);
+      display: grid; grid-template-columns: repeat(5, 1fr); height: 64px; align-items: center; z-index: 20;
     }
     .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-      cursor: pointer;
-      color: var(--text-muted);
-      border: none;
-      background: transparent;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100%; cursor: pointer; color: var(--text-muted); border: none; background: transparent;
       font-family: inherit;
-      transition: color 0.15s;
     }
-    .nav-item.active {
-      color: var(--primary-forest);
-      font-weight: 700;
-    }
-    .nav-item span.lbl {
-      font-size: 11px;
-      margin-top: 2px;
-    }
+    .nav-item.active { color: var(--primary-forest); font-weight: 700; }
+    .nav-item span.lbl { font-size: 11px; margin-top: 2px; }
 
-    /* Material Symbols helper */
     .mat-icon {
-      font-family: 'Material Symbols Rounded';
-      font-weight: normal;
-      font-style: normal;
-      font-size: 22px;
-      line-height: 1;
-      display: inline-block;
-      text-transform: none;
-      letter-spacing: normal;
-      word-wrap: normal;
-      white-space: nowrap;
-      direction: ltr;
+      font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal;
+      font-size: 22px; line-height: 1; display: inline-block; white-space: nowrap;
     }
 
-    /* Remedy Tabs */
-    .tab-pills {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
+    .tab-pills { display: flex; gap: 6px; margin-bottom: 10px; }
     .tab-pill {
-      flex: 1;
-      padding: 8px 4px;
-      text-align: center;
-      background: var(--surface);
-      border: 1px solid var(--border-default);
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      flex: 1; min-height: 40px; display: flex; align-items: center; justify-content: center;
+      background: var(--surface); border: 1px solid var(--border-default); border-radius: 8px;
+      font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
     }
-    .tab-pill.active {
-      background: var(--primary-emerald);
-      color: white;
-      border-color: var(--primary-emerald);
-    }
+    .tab-pill.active { background: var(--primary-emerald); color: white; border-color: var(--primary-emerald); }
 
-    /* Chat bubble */
-    .chat-bubble {
-      padding: 12px 14px;
-      border-radius: 14px;
-      margin-bottom: 10px;
-      font-size: 13px;
-      line-height: 1.45;
-      max-width: 85%;
-    }
-    .chat-user {
-      background: var(--primary-forest);
-      color: white;
-      margin-left: auto;
-      border-bottom-right-radius: 4px;
-    }
-    .chat-ai {
-      background: var(--surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-default);
-      margin-right: auto;
-      border-bottom-left-radius: 4px;
-    }
+    .chat-bubble { padding: 10px 14px; border-radius: 14px; margin-bottom: 10px; font-size: 13px; line-height: 1.45; max-width: 86%; }
+    .chat-user { background: var(--primary-forest); color: white; margin-left: auto; border-bottom-right-radius: 4px; }
+    .chat-ai { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border-default); margin-right: auto; border-bottom-left-radius: 4px; }
 
-    /* Modal Overlay */
     .modal-overlay {
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(15, 23, 42, 0.6);
-      display: none;
-      align-items: flex-end;
-      z-index: 100;
+      position: absolute; inset: 0; background: rgba(15, 23, 42, 0.62);
+      display: none; align-items: flex-end; justify-content: center; z-index: 100;
     }
-    .modal-overlay.active {
-      display: flex;
-    }
+    .modal-overlay.active { display: flex; }
     .modal-sheet {
-      width: 100%;
-      background: var(--surface);
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      padding: 20px;
-      max-height: 85%;
-      overflow-y: auto;
-      animation: slideUp 0.25s ease-out;
+      width: 100%; max-width: 680px; background: var(--surface);
+      border-top-left-radius: 24px; border-top-right-radius: 24px;
+      padding: 18px 20px 24px; max-height: 88%; overflow-y: auto;
+      animation: slideUp 0.22s ease-out;
     }
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
-    /* ===== Endoscope Soil Scan ===== */
+    /* Soil Endoscope */
     .soil-feature-card {
-      grid-column: span 2;
-      display: flex; align-items: center; gap: 12px;
+      grid-column: span 2; display: flex; align-items: center; gap: 12px;
       padding: 12px 14px; border-radius: var(--radius-lg);
       background: linear-gradient(135deg, #1B5E20, #2E7D32);
       color: #fff; cursor: pointer; min-height: 64px; border: none; text-align: left; font-family: inherit;
     }
+    body.wide-mode .soil-feature-card { grid-column: span 3; }
     .soil-feature-card .service-icon-wrap { background: rgba(255,255,255,0.16); color: #fff; margin: 0; flex-shrink: 0; }
     .soil-feature-card .new-tag { margin-left: auto; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #F59E0B; color: #0F172A; }
-    .soil-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .soil-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .back-btn { width: 44px; height: 44px; min-width: 44px; border-radius: 999px; border: 1px solid var(--border-default); background: var(--surface); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-primary); }
-    .endo-box { position: relative; width: 100%; height: 232px; background: #0B1120; border-radius: var(--radius-xl); overflow: hidden; margin-bottom: 10px; }
-    .endo-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .endo-hud { position: absolute; left: 12px; right: 12px; top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 600; color: #E2E8F0; pointer-events: none; }
-    .endo-hud .live { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; background: rgba(15,23,42,0.7); }
+    .endo-box { position: relative; width: 100%; height: 235px; background: #0B1120; border-radius: var(--radius-xl); overflow: hidden; margin-bottom: 10px; }
+    .endo-box canvas, .endo-box video, .endo-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .endo-box video, .endo-box img { display: none; }
+    .endo-box video.active, .endo-box img.active { display: block; clip-path: circle(44% at 47.5% 51%); }
+    .endo-hud { position: absolute; left: 12px; right: 12px; top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 600; color: #E2E8F0; pointer-events: none; z-index: 4; }
+    .endo-hud .live { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; background: rgba(15,23,42,0.75); }
     .endo-hud .live i { width: 7px; height: 7px; border-radius: 50%; background: #10B981; box-shadow: 0 0 0 3px rgba(16,185,129,0.25); animation: livePulse 1.6s infinite; }
     @keyframes livePulse { 50% { opacity: .35; } }
-    .endo-depth { position: absolute; right: 12px; top: 40px; bottom: 34px; width: 34px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; font-size: 9px; color: #CBD5E1; pointer-events: none; }
+    .endo-depth { position: absolute; right: 12px; top: 40px; bottom: 34px; width: 34px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; font-size: 9px; color: #CBD5E1; pointer-events: none; z-index: 4; }
     .endo-depth .rail { position: absolute; right: 0; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: rgba(255,255,255,0.18); }
     .endo-depth .fill { position: absolute; right: 0; top: 0; width: 3px; border-radius: 2px; background: #10B981; transition: height .25s ease-out; }
-    .endo-foot { position: absolute; left: 12px; bottom: 10px; font-size: 10px; color: #CBD5E1; pointer-events: none; }
-    .endo-busy { position: absolute; inset: 0; background: rgba(11,17,32,0.72); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #E2E8F0; font-size: 12px; text-align: center; padding: 0 30px; }
+    .endo-foot { position: absolute; left: 12px; bottom: 10px; font-size: 10px; color: #CBD5E1; pointer-events: none; z-index: 4; }
+    .endo-busy { position: absolute; inset: 0; background: rgba(11,17,32,0.78); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #E2E8F0; font-size: 12px; text-align: center; padding: 0 30px; z-index: 10; }
     .endo-busy.active { display: flex; }
     .spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.2); border-top-color: #10B981; animation: spin .8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .depth-row { display: flex; gap: 8px; margin-bottom: 12px; }
+
+    .depth-row { display: flex; gap: 8px; margin-bottom: 10px; }
     .depth-chip { flex: 1; min-height: 44px; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: var(--surface); font-family: inherit; font-size: 12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
     .depth-chip.active { background: var(--primary-wash); border-color: #86EFAC; color: var(--primary-forest); }
-    .texture-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin: 6px 0 6px; }
+    .texture-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin: 6px 0; }
     .texture-legend { display: flex; gap: 12px; font-size: 11px; color: var(--text-secondary); }
     .texture-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
     .soil-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
     .soil-tile { border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 10px; background: var(--surface); min-width: 0; }
     .soil-tile .lbl { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-muted); }
     .soil-tile .lbl .mat-icon { font-size: 15px; }
-    .soil-tile .v { font-size: 15px; font-weight: 700; margin: 4px 0 4px; color: var(--text-primary); }
+    .soil-tile .v { font-size: 14px; font-weight: 700; margin: 4px 0; color: var(--text-primary); }
     .soil-tile .s { font-size: 11px; color: var(--text-secondary); line-height: 1.35; }
     .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; border: 1px solid rgba(0,0,0,0.1); }
     .fert-rec { margin-top: 12px; border: 1px solid #FDE68A; background: #FFFBEB; border-radius: var(--radius-md); padding: 12px; }
     .fert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 10px; }
     .fert-grid div { background: #fff; border: 1px solid #FDE68A; border-radius: 8px; padding: 6px 8px; font-size: 11px; color: var(--text-secondary); }
     .fert-grid b { display: block; font-size: 13px; color: var(--text-primary); }
-    .soil-result.loading { opacity: .45; pointer-events: none; }
+
+    .range-wrap { display: flex; align-items: center; gap: 10px; }
+    .range-wrap input[type="range"] { flex: 1; accent-color: var(--primary-emerald); height: 24px; }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--canvas); border: 1px solid var(--border-default); border-radius: 12px; margin-bottom: 10px; }
+    .toggle-btn {
+      min-width: 56px; min-height: 36px; border-radius: 999px; border: none; font-family: inherit;
+      font-size: 11px; font-weight: 700; cursor: pointer; padding: 0 12px;
+      background: var(--border-strong); color: var(--text-primary);
+    }
+    .toggle-btn.on { background: var(--primary-emerald); color: white; }
+
+    .toast {
+      position: absolute; bottom: 76px; left: 50%; transform: translateX(-50%);
+      background: #0F172A; color: #FFFFFF; padding: 8px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; z-index: 200; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      white-space: nowrap;
+    }
+    .toast.active { display: block; }
   </style>
 </head>
 <body>
 
-  <!-- Preview Helper Header -->
+  <!-- Top Bar -->
   <div class="preview-bar">
     <div class="preview-brand">
       <span class="mat-icon" style="color:#10B981">agriculture</span>
-      <span>AgriSmart-BD Prototype</span>
-      <span class="tag">FLUTTER SIMULATOR</span>
+      <span>AgriSmart-BD</span>
+      <span class="status-pill" id="server-status-pill"><i></i><span data-bn="লাইভ সার্ভার সংযুক্ত" data-en="Live ML Server">লাইভ সার্ভার সংযুক্ত</span></span>
     </div>
-    <div id="clock">18:35</div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button class="view-btn" id="btn-wide-toggle" onclick="toggleWideMode()">
+        <span class="mat-icon" style="font-size:16px;">open_in_full</span>
+        <span data-bn="ড্যাশবোর্ড মোড" data-en="Wide Control">ড্যাশবোর্ড মোড</span>
+      </button>
+    </div>
   </div>
 
-  <!-- Mobile Smartphone Device Frame -->
+  <!-- App Container -->
   <div class="mobile-frame">
-
-    <!-- Top App Bar -->
     <header class="app-header">
-      <div class="title-area">
-        <p id="txt-greeting">শুভ দিন, সম্মানিত কৃষক</p>
+      <div class="title-area" onclick="openScreen('profile')" style="cursor:pointer;">
+        <p id="txt-greeting" data-bn="শুভ দিন, সম্মানিত কৃষক" data-en="Good day, Farmer">শুভ দিন, সম্মানিত কৃষক</p>
         <h2 id="txt-farmer">মোঃ রফিকুল ইসলাম</h2>
       </div>
       <div class="header-actions">
-        <button class="lang-pill" id="btn-toggle-lang" onclick="toggleLanguage()">
+        <button class="lang-pill" id="btn-toggle-lang" onclick="toggleLanguage()" aria-label="Switch language">
           <span class="mat-icon" style="font-size:16px;">language</span>
           <span id="txt-lang-code">English</span>
         </button>
-        <button class="icon-btn" onclick="openScreen('weather')">
+        <button class="icon-btn" onclick="openScreen('weather')" aria-label="Weather alerts">
           <span class="mat-icon">notifications</span>
+        </button>
+        <button class="icon-btn" onclick="openScreen('profile')" aria-label="Farmer profile">
+          <span class="mat-icon">account_circle</span>
         </button>
       </div>
     </header>
 
-    <!-- SCREEN 1: Dashboard (Home) -->
+    <!-- SCREEN 1: Dashboard -->
     <main class="screen-content active" id="screen-dashboard">
-      <!-- Weather Glance Card -->
       <div class="hero-weather-card" onclick="openScreen('weather')">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <div>
             <div style="display:flex; align-items:baseline; gap:8px;">
-              <span style="font-size:32px; font-weight:800;">29°C</span>
-              <span class="badge" style="background:#F59E0B; color:#0F172A; font-weight:700;" id="txt-storm-badge">ঝড়ের সতর্কতা</span>
+              <span style="font-size:30px; font-weight:800;" id="home-temp-val">24.2°C</span>
+              <span class="badge" style="background:#F59E0B; color:#0F172A; font-weight:700;" id="txt-storm-badge" data-bn="সক্রিয় সতর্কতা" data-en="Active Alert">সক্রিয় সতর্কতা</span>
             </div>
-            <p style="font-size:12px; opacity:0.9; margin-top:2px;" id="txt-weather-sub">দিনাজপুর • আর্দ্রতা ৭৮% • বৃষ্টির সম্ভাবনা ৮৫%</p>
+            <p style="font-size:12px; opacity:0.92; margin-top:2px;" id="txt-weather-sub">দিনাজপুর • আর্দ্রতা ৭৮% • বৃষ্টির সম্ভাবনা ৮৫%</p>
           </div>
-          <span class="mat-icon" style="font-size:36px;">thunderstorm</span>
+          <span class="mat-icon" style="font-size:34px;">thunderstorm</span>
         </div>
       </div>
 
-      <!-- Active Crop Status -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <div style="display:flex; align-items:center; gap:6px;">
             <span class="mat-icon" style="color:var(--primary-emerald); font-size:18px;">grass</span>
             <strong style="font-size:14px;" id="txt-active-crop">আমন ধান (ব্রি ধান৫১)</strong>
           </div>
-          <span class="badge badge-optimal" id="txt-crop-status">সুস্থ ও সতেজ</span>
+          <span class="badge badge-optimal" id="txt-crop-status" data-bn="সুস্থ ও সতেজ" data-en="Optimal">সুস্থ ও সতেজ</span>
         </div>
         <p style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;" id="txt-crop-stage">৪৮তম দিন • থোর পর্যায়</p>
         <div style="background:var(--surface-hover); height:6px; border-radius:4px; overflow:hidden;">
-          <div style="background:var(--primary-emerald); width:40%; height:100%;"></div>
+          <div id="crop-progress-bar" style="background:var(--primary-emerald); width:45%; height:100%;"></div>
         </div>
       </div>
 
-      <!-- Live IoT Telemetry Glance -->
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong style="font-size:14px;" id="txt-telemetry-heading">মাঠের সরাসরি সেন্সর অবস্থা</strong>
-        <span style="font-size:12px; color:var(--primary-emerald); cursor:pointer; font-weight:600;" onclick="switchTab('screen-iot', 2)" id="txt-view-all">বিস্তারিত ></span>
+        <strong style="font-size:14px;" data-bn="মাঠের সরাসরি সেন্সর অবস্থা" data-en="Live Field Telemetry">মাঠের সরাসরি সেন্সর অবস্থা</strong>
+        <span style="font-size:12px; color:var(--primary-emerald); cursor:pointer; font-weight:700;" onclick="switchTab('screen-iot', 2)" data-bn="নিয়ন্ত্রণ করুন >" data-en="Full Control >">নিয়ন্ত্রণ করুন ></span>
       </div>
 
       <div class="telemetry-grid">
         <div class="telemetry-mini-card">
           <div style="display:flex; align-items:center; gap:4px; color:var(--iot-azure);">
             <span class="mat-icon" style="font-size:16px;">water_drop</span>
-            <span style="font-size:10px; color:var(--text-muted);" id="txt-lbl-moist">আর্দ্রতা</span>
+            <span style="font-size:10px; color:var(--text-muted);" data-bn="আর্দ্রতা" data-en="Moisture">আর্দ্রতা</span>
           </div>
           <div class="val" id="val-moisture">44.5%</div>
           <span class="badge badge-optimal" style="font-size:9px; padding:2px 6px;" id="status-moist">পরিমিত</span>
@@ -649,201 +430,244 @@
         <div class="telemetry-mini-card">
           <div style="display:flex; align-items:center; gap:4px; color:var(--harvest-gold);">
             <span class="mat-icon" style="font-size:16px;">science</span>
-            <span style="font-size:10px; color:var(--text-muted);">মাটির pH</span>
+            <span style="font-size:10px; color:var(--text-muted);" data-bn="মাটির pH" data-en="Soil pH">মাটির pH</span>
           </div>
-          <div class="val">6.4</div>
+          <div class="val" id="val-ph">6.4</div>
           <span class="badge badge-optimal" style="font-size:9px; padding:2px 6px;" id="status-ph">সঠিক</span>
         </div>
         <div class="telemetry-mini-card">
           <div style="display:flex; align-items:center; gap:4px; color:var(--sunlit-amber);">
             <span class="mat-icon" style="font-size:16px;">thermostat</span>
-            <span style="font-size:10px; color:var(--text-muted);" id="txt-lbl-temp">তাপমাত্রা</span>
+            <span style="font-size:10px; color:var(--text-muted);" data-bn="তাপমাত্রা" data-en="Temp">তাপমাত্রা</span>
           </div>
-          <div class="val">24.2°C</div>
+          <div class="val" id="val-temp">24.2°C</div>
           <span class="badge badge-optimal" style="font-size:9px; padding:2px 6px;" id="status-temp">অনুকূল</span>
         </div>
       </div>
 
-      <!-- Urgent Advisory Banner -->
       <div class="advisory-banner" onclick="openScreen('weather')">
         <span class="mat-icon">warning</span>
         <div>
-          <strong style="font-size:13px; color:var(--text-primary);" id="txt-banner-title">কালবৈশাখী ঝড়ের জরুরি সতর্কতা</strong>
-          <p style="font-size:11px; color:var(--text-secondary); margin-top:2px;" id="txt-banner-desc">আগামী ২৪ ঘণ্টায় দমকা হাওয়াসহ বৃষ্টির সম্ভাবনা। ইউরিয়া প্রয়োগ ও স্প্রে স্থগিত রাখুন।</p>
+          <strong style="font-size:13px;" data-bn="কালবৈশাখী ঝড়ের জরুরি সতর্কতা" data-en="Storm & Spray Advisory">কালবৈশাখী ঝড়ের জরুরি সতর্কতা</strong>
+          <p style="font-size:11px; color:var(--text-secondary); margin-top:2px;" data-bn="আগামী ২৪ ঘণ্টায় দমকা হাওয়ার সম্ভাবনা। ইউরিয়া প্রয়োগ ও স্প্রে স্থগিত রাখুন।" data-en="Strong gusts forecast within 24h. Postpone urea top-dressing and spraying.">আগামী ২৪ ঘণ্টায় দমকা হাওয়ার সম্ভাবনা। ইউরিয়া প্রয়োগ ও স্প্রে স্থগিত রাখুন।</p>
         </div>
       </div>
 
-      <!-- Quick Services Grid (6 Cards) -->
-      <strong style="font-size:14px; display:block; margin-bottom:10px;" id="txt-services-title">স্মার্ট কৃষি সেবাসমূহ</strong>
+      <strong style="font-size:14px; display:block; margin-bottom:10px;" data-bn="স্মার্ট কৃষি সেবাসমূহ" data-en="Smart Farming Services">স্মার্ট কৃষি সেবাসমূহ</strong>
       <div class="service-grid">
-        <button class="soil-feature-card" onclick="openScreen('soil')" aria-label="Open endoscope soil test">
+        <button class="soil-feature-card" onclick="openScreen('soil')">
           <span class="service-icon-wrap"><span class="mat-icon">biotech</span></span>
           <span style="display:flex; flex-direction:column; gap:2px;">
-            <strong style="font-size:13px;" data-bn="এন্ডোস্কোপ ক্যামেরায় মাটি পরীক্ষা" data-en="Endoscope Soil Test">এন্ডোস্কোপ ক্যামেরায় মাটি পরীক্ষা</strong>
-            <span style="font-size:11px; opacity:.85;" data-bn="মাটির গঠন, রং, শিকড় ও পোকা — এআই বিশ্লেষণ" data-en="Texture, color, roots &amp; pests — AI analysis">মাটির গঠন, রং, শিকড় ও পোকা — এআই বিশ্লেষণ</span>
+            <strong style="font-size:13px;" data-bn="এন্ডোস্কোপ ক্যামেরায় মাটি পরীক্ষা" data-en="Endoscope Soil Test (Live Cam)">এন্ডোস্কোপ ক্যামেরায় মাটি পরীক্ষা</strong>
+            <span style="font-size:11px; opacity:.88;" data-bn="লাইভ ইউএসবি/ওয়েবক্যাম বা ছবি থেকে মাটি বিশ্লেষণ" data-en="Live USB/Webcam or photo texture & nutrient vision">লাইভ ইউএসবি/ওয়েবক্যাম বা ছবি থেকে মাটি বিশ্লেষণ</span>
           </span>
-          <span class="new-tag" data-bn="নতুন" data-en="NEW">নতুন</span>
+          <span class="new-tag" data-bn="লাইভ" data-en="LIVE">লাইভ</span>
         </button>
 
-        <div class="service-card" onclick="switchTab('screen-disease', 1)">
-          <div class="service-icon-wrap" style="background:#DCFCE7; color:var(--primary-emerald);">
-            <span class="mat-icon">center_focus_strong</span>
-          </div>
-          <strong style="font-size:13px;" id="txt-srv-1">এআই রোগ নির্ণয়</strong>
-          <span style="font-size:11px; color:var(--text-muted);" id="txt-srv-desc-1">পাতার ছবি বিশ্লেষণ</span>
-        </div>
-        <div class="service-card" onclick="openScreen('irrigation')">
-          <div class="service-icon-wrap" style="background:var(--sky-tint); color:var(--iot-azure);">
-            <span class="mat-icon">water_drop</span>
-          </div>
-          <strong style="font-size:13px;" id="txt-srv-2">বুদ্ধিমান সেচ</strong>
-          <span style="font-size:11px; color:var(--text-muted);" id="txt-srv-desc-2">অটোমেটেড মোটর কন্ট্রোল</span>
-        </div>
-        <div class="service-card" onclick="openScreen('advisor')">
-          <div class="service-icon-wrap" style="background:#FEF3C7; color:var(--sunlit-amber);">
-            <span class="mat-icon">insights</span>
-          </div>
-          <strong style="font-size:13px;" id="txt-srv-3">ফসল ও ফলন</strong>
-          <span style="font-size:11px; color:var(--text-muted);" id="txt-srv-desc-3">মাটি উপযোগী ফসল</span>
-        </div>
-        <div class="service-card" onclick="openScreen('fertilizer')">
-          <div class="service-icon-wrap" style="background:#F3E8FF; color:var(--soil-bronze);">
-            <span class="mat-icon">calculate</span>
-          </div>
-          <strong style="font-size:13px;" id="txt-srv-4">সার ক্যালকুলেটর</strong>
-          <span style="font-size:11px; color:var(--text-muted);" id="txt-srv-desc-4">পরিমিত পুষ্টির হিসাব</span>
-        </div>
-        <div class="service-card" onclick="openScreen('weather')">
-          <div class="service-icon-wrap" style="background:#FEF9C3; color:var(--harvest-gold);">
-            <span class="mat-icon">wb_sunny</span>
-          </div>
-          <strong style="font-size:13px;" id="txt-srv-5">আবহাওয়া বার্তা</strong>
-          <span style="font-size:11px; color:var(--text-muted);" id="txt-srv-desc-5">৭ দিনের পূর্বাভাস</span>
-        </div>
-        <div class="service-card" onclick="switchTab('screen-market', 3)">
-          <div class="service-icon-wrap" style="background:var(--primary-wash); color:var(--primary-forest);">
-            <span class="mat-icon">storefront</span>
-          </div>
-          <strong style="font-size:13px;" id="txt-srv-6">ডিজিটাল কৃষি বাজার</strong>
-          <span style="font-size:11px; color:var(--text-muted);" id="txt-srv-desc-6">সরকারি পাইকারি দর</span>
-        </div>
+        <button class="service-card" onclick="switchTab('screen-disease', 1)">
+          <span class="service-icon-wrap" style="background:#DCFCE7; color:var(--primary-emerald);"><span class="mat-icon">center_focus_strong</span></span>
+          <strong style="font-size:13px;" data-bn="এআই রোগ নির্ণয়" data-en="AI Leaf Doctor">এআই রোগ নির্ণয়</strong>
+          <span style="font-size:11px; color:var(--text-muted);" data-bn="লাইভ ক্যামেরা ও ছবি স্ক্যান" data-en="Live camera & image scan">লাইভ ক্যামেরা ও ছবি স্ক্যান</span>
+        </button>
+
+        <button class="service-card" onclick="openScreen('irrigation')">
+          <span class="service-icon-wrap" style="background:var(--sky-tint); color:var(--iot-azure);"><span class="mat-icon">water_drop</span></span>
+          <strong style="font-size:13px;" data-bn="বুদ্ধিমান সেচ" data-en="Smart Irrigation">বুদ্ধিমান সেচ</strong>
+          <span style="font-size:11px; color:var(--text-muted);" id="home-pump-sub" data-bn="অটো ও ম্যানুয়াল পাম্প" data-en="Auto & manual pump">অটো ও ম্যানুয়াল পাম্প</span>
+        </button>
+
+        <button class="service-card" onclick="openScreen('advisor')">
+          <span class="service-icon-wrap" style="background:#FEF3C7; color:var(--sunlit-amber);"><span class="mat-icon">insights</span></span>
+          <strong style="font-size:13px;" data-bn="SPAS ফলন পূর্বাভাস" data-en="SPAS Yield Forecaster">SPAS ফলন পূর্বাভাস</strong>
+          <span style="font-size:11px; color:var(--text-muted);" data-bn="৭২ ফসল • R² 0.977 মডেল" data-en="72 crops • ML prediction">৭২ ফসল • R² 0.977 মডেল</span>
+        </button>
+
+        <button class="service-card" onclick="openScreen('fertilizer')">
+          <span class="service-icon-wrap" style="background:#F3E8FF; color:var(--soil-bronze);"><span class="mat-icon">calculate</span></span>
+          <strong style="font-size:13px;" data-bn="সার ক্যালকুলেটর" data-en="Fertilizer Calculator">সার ক্যালকুলেটর</strong>
+          <span style="font-size:11px; color:var(--text-muted);" data-bn="BARC মাত্রা ও খরচ হিসাব" data-en="BARC doses & cost">BARC মাত্রা ও খরচ হিসাব</span>
+        </button>
+
+        <button class="service-card" onclick="openScreen('weather')">
+          <span class="service-icon-wrap" style="background:#FEF9C3; color:var(--harvest-gold);"><span class="mat-icon">wb_sunny</span></span>
+          <strong style="font-size:13px;" data-bn="আবহাওয়া বার্তা" data-en="Weather & Alerts">আবহাওয়া বার্তা</strong>
+          <span style="font-size:11px; color:var(--text-muted);" data-bn="৭ দিনের কৃষি পূর্বাভাস" data-en="7-day agro forecast">৭ দিনের কৃষি পূর্বাভাস</span>
+        </button>
+
+        <button class="service-card" onclick="switchTab('screen-market', 3)">
+          <span class="service-icon-wrap" style="background:var(--primary-wash); color:var(--primary-forest);"><span class="mat-icon">storefront</span></span>
+          <strong style="font-size:13px;" data-bn="ডিজিটাল কৃষি বাজার" data-en="Krishi Market">ডিজিটাল কৃষি বাজার</strong>
+          <span style="font-size:11px; color:var(--text-muted);" data-bn="দর ও নতুন বিজ্ঞাপন" data-en="DAM prices & listings">দর ও নতুন বিজ্ঞাপন</span>
+        </button>
       </div>
     </main>
 
-    <!-- SCREEN 2: AI Disease Doctor -->
+    <!-- SCREEN 2: AI Leaf Disease Detector (Real Camera + Upload + OpenCV) -->
     <main class="screen-content" id="screen-disease">
-      <div style="margin-bottom:12px;">
-        <strong style="font-size:16px;" id="txt-scan-head">এআই ফসলের রোগ ও বালাই ডাক্তার</strong>
-        <p style="font-size:12px; color:var(--text-secondary);" id="txt-scan-sub">আক্রান্ত পাতার ছবি তুলুন বা নমুনা পাতা নির্বাচন করুন</p>
+      <div style="margin-bottom:10px;">
+        <strong style="font-size:16px;" data-bn="এআই ফসলের রোগ ও বালাই ডাক্তার" data-en="AI Crop Disease & Pest Doctor">এআই ফসলের রোগ ও বালাই ডাক্তার</strong>
+        <p style="font-size:12px; color:var(--text-secondary);" data-bn="লাইভ ক্যামেরা চালু করুন, ছবি আপলোড করুন বা নমুনা পরীক্ষা করুন" data-en="Start live camera, upload a leaf photo, or test demo presets">লাইভ ক্যামেরা চালু করুন, ছবি আপলোড করুন বা নমুনা পরীক্ষা করুন</p>
       </div>
 
-      <!-- Viewfinder box -->
-      <div class="camera-box">
+      <div class="cam-device-row">
+        <select class="form-control" id="leaf-cam-select" style="flex:1;" aria-label="Select camera">
+          <option value="" data-bn="ডিফল্ট ক্যামেরা নির্বাচন করুন" data-en="Default Camera">ডিফল্ট ক্যামেরা নির্বাচন করুন</option>
+        </select>
+        <select class="form-control" id="leaf-crop-hint" style="width:118px;" aria-label="Crop type">
+          <option value="rice" data-bn="ধান" data-en="Rice">ধান</option>
+          <option value="potato" data-bn="আলু" data-en="Potato">আলু</option>
+        </select>
+      </div>
+
+      <div class="camera-box" id="leaf-camera-box">
+        <video id="leaf-video" autoplay playsinline muted></video>
+        <img id="leaf-preview-img" class="preview-frame" alt="Captured leaf analysis preview">
+        <canvas id="leaf-capture-canvas" style="display:none;"></canvas>
         <div class="laser-line"></div>
-        <span class="mat-icon" style="font-size:42px; opacity:0.6; margin-bottom:8px;">photo_camera</span>
-        <span style="font-size:12px; color:#E2E8F0;" id="txt-camera-hint">ক্যামেরা ফ্রেমের মাঝে পাতা রাখুন</span>
-        <div style="display:flex; gap:10px; margin-top:14px;">
-          <button class="btn btn-primary" style="min-height:40px; padding:0 16px; font-size:12px;" onclick="simulateLeafScan('blast')">
-            <span class="mat-icon" style="font-size:16px;">camera</span>
-            <span id="btn-snap">ছবি তুলুন</span>
-          </button>
-          <button class="btn btn-outline" style="min-height:40px; padding:0 16px; font-size:12px; background:rgba(255,255,255,0.15); color:white; border-color:white;" onclick="simulateLeafScan('lblight')">
-            <span class="mat-icon" style="font-size:16px;">photo_library</span>
-            <span id="btn-gallery">গ্যালারি</span>
-          </button>
+        <div class="cam-status-chip" id="leaf-cam-chip"><i></i><span data-bn="স্ট্যান্ডবাই" data-en="Standby">স্ট্যান্ডবাই</span></div>
+
+        <div class="camera-overlay-hud camera-placeholder" id="leaf-cam-placeholder">
+          <span class="mat-icon" style="font-size:42px; opacity:0.65; margin-bottom:6px;">photo_camera</span>
+          <span style="font-size:12px; color:#E2E8F0;" data-bn="পাতার ছবি বিশ্লেষণের জন্য ক্যামেরা চালু বা ছবি আপলোড করুন" data-en="Start camera or upload a photo to inspect leaf lesions">পাতার ছবি বিশ্লেষণের জন্য ক্যামেরা চালু বা ছবি আপলোড করুন</span>
+        </div>
+
+        <div class="endo-busy" id="leaf-busy">
+          <div class="spinner"></div>
+          <span data-bn="কম্পিউটার ভিশনে পাতার দাগ ও তীব্রতা বিশ্লেষণ চলছে..." data-en="Analyzing leaf lesions & severity with OpenCV...">কম্পিউটার ভিশনে পাতার দাগ ও তীব্রতা বিশ্লেষণ চলছে...</span>
         </div>
       </div>
 
-      <!-- Presets -->
-      <strong style="font-size:13px; display:block; margin-bottom:8px;" id="txt-presets-title">নমুনা পরীক্ষার পাতা (ডেমো)</strong>
+      <input type="file" id="leaf-file-input" accept="image/*" capture="environment" style="display:none;" onchange="handleLeafFileUpload(event)">
+      <div class="cam-controls-bar">
+        <button class="btn btn-primary" id="btn-leaf-cam-toggle" onclick="toggleLeafCamera()">
+          <span class="mat-icon" style="font-size:18px;">videocam</span>
+          <span data-bn="লাইভ ক্যামেরা" data-en="Start Camera">লাইভ ক্যামেরা</span>
+        </button>
+        <button class="btn btn-outline" id="btn-leaf-capture" onclick="captureOrUploadLeaf()">
+          <span class="mat-icon" style="font-size:18px;">camera</span>
+          <span id="txt-leaf-cap-lbl" data-bn="ছবি আপলোড" data-en="Upload Photo">ছবি আপলোড</span>
+        </button>
+      </div>
+
+      <strong style="font-size:12px; display:block; margin-bottom:6px;" data-bn="দ্রুত নমুনা পরীক্ষা" data-en="Quick Test Presets">দ্রুত নমুনা পরীক্ষা</strong>
       <div class="sample-scroll">
-        <div class="sample-chip active" id="chip-blast" onclick="simulateLeafScan('blast')">
+        <button class="sample-chip active" id="chip-blast" onclick="simulateLeafScan('blast')">
           <span class="mat-icon" style="font-size:16px; color:#10B981;">eco</span>
-          <span id="txt-chip-blast">ধানের ব্লাস্ট রোগ</span>
-        </div>
-        <div class="sample-chip" id="chip-lblight" onclick="simulateLeafScan('lblight')">
+          <span data-bn="ধানের ব্লাস্ট" data-en="Rice Blast">ধানের ব্লাস্ট</span>
+        </button>
+        <button class="sample-chip" id="chip-lblight" onclick="simulateLeafScan('lblight')">
           <span class="mat-icon" style="font-size:16px; color:#10B981;">eco</span>
-          <span id="txt-chip-lblight">আলুর নাবি ধসা</span>
-        </div>
-        <div class="sample-chip" id="chip-blb" onclick="simulateLeafScan('blb')">
+          <span data-bn="আলুর নাবি ধসা" data-en="Late Blight">আলুর নাবি ধসা</span>
+        </button>
+        <button class="sample-chip" id="chip-blb" onclick="simulateLeafScan('blb')">
           <span class="mat-icon" style="font-size:16px; color:#10B981;">eco</span>
-          <span id="txt-chip-blb">পাতাপোড়া রোগ (বিএলবি)</span>
-        </div>
-        <div class="sample-chip" id="chip-healthy" onclick="simulateLeafScan('healthy')">
+          <span data-bn="পাতাপোড়া (বিএলবি)" data-en="Leaf Blight (BLB)">পাতাপোড়া (বিএলবি)</span>
+        </button>
+        <button class="sample-chip" id="chip-healthy" onclick="simulateLeafScan('healthy')">
           <span class="mat-icon" style="font-size:16px; color:#10B981;">eco</span>
-          <span id="txt-chip-healthy">সুস্থ পাতা</span>
-        </div>
+          <span data-bn="সুস্থ পাতা" data-en="Healthy Leaf">সুস্থ পাতা</span>
+        </button>
       </div>
 
-      <!-- Diagnosis Result Card -->
       <div class="card" id="diagnosis-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
           <span style="font-size:11px; font-weight:700; color:var(--primary-emerald);" id="diag-crop">ধান (ব্রি ধান৫১)</span>
           <span class="badge badge-critical" id="diag-severity">তীব্র আক্রমণ</span>
         </div>
-        <h3 style="font-size:17px; margin-bottom:8px;" id="diag-name">ধানের ব্লাস্ট রোগ (ছত্রাকজনিত)</h3>
+        <h3 style="font-size:16px; margin-bottom:8px;" id="diag-name">ধানের ব্লাস্ট রোগ (ছত্রাকজনিত)</h3>
 
-        <div style="background:var(--primary-wash); padding:8px 12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <span style="font-size:12px; font-weight:600; color:var(--primary-forest);" id="txt-conf-lbl">এআই সনাক্তকরণের নির্ভুলতা</span>
-          <strong style="color:var(--primary-forest); font-size:15px;" id="diag-conf">৯৬.৪%</strong>
+        <div style="background:var(--primary-wash); padding:8px 12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-size:12px; font-weight:600; color:var(--primary-forest);" data-bn="এআই নির্ভুলতা ও তীব্রতা" data-en="AI Confidence & Severity">এআই নির্ভুলতা ও তীব্রতা</span>
+          <strong style="color:var(--primary-forest); font-size:14px;" id="diag-conf">৯৬.৪%</strong>
+        </div>
+
+        <div id="vision-breakdown-row" style="display:none; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px;">
+          <div style="background:var(--canvas); border:1px solid var(--border-default); border-radius:8px; padding:6px; text-align:center; font-size:11px;">
+            <span data-bn="সবুজ" data-en="Green">সবুজ</span><b id="vb-green" style="display:block; color:var(--status-optimal);">—</b>
+          </div>
+          <div style="background:var(--canvas); border:1px solid var(--border-default); border-radius:8px; padding:6px; text-align:center; font-size:11px;">
+            <span data-bn="হলদে" data-en="Chlorosis">হলদে</span><b id="vb-yellow" style="display:block; color:var(--sunlit-amber);">—</b>
+          </div>
+          <div style="background:var(--canvas); border:1px solid var(--border-default); border-radius:8px; padding:6px; text-align:center; font-size:11px;">
+            <span data-bn="দাগ" data-en="Necrosis">দাগ</span><b id="vb-brown" style="display:block; color:var(--status-critical);">—</b>
+          </div>
         </div>
 
         <div class="tab-pills">
-          <div class="tab-pill active" onclick="switchRemedyTab(0)" id="rtab-0">লক্ষণ</div>
-          <div class="tab-pill" onclick="switchRemedyTab(1)" id="rtab-1">রাসায়নিক</div>
-          <div class="tab-pill" onclick="switchRemedyTab(2)" id="rtab-2">জৈব</div>
-          <div class="tab-pill" onclick="switchRemedyTab(3)" id="rtab-3">প্রতিরোধ</div>
+          <button class="tab-pill active" onclick="switchRemedyTab(0)" id="rtab-0" data-bn="লক্ষণ" data-en="Symptoms">লক্ষণ</button>
+          <button class="tab-pill" onclick="switchRemedyTab(1)" id="rtab-1" data-bn="রাসায়নিক" data-en="Chemical">রাসায়নিক</button>
+          <button class="tab-pill" onclick="switchRemedyTab(2)" id="rtab-2" data-bn="জৈব" data-en="Organic">জৈব</button>
+          <button class="tab-pill" onclick="switchRemedyTab(3)" id="rtab-3" data-bn="প্রতিরোধ" data-en="Prevent">প্রতিরোধ</button>
         </div>
 
-        <div style="background:var(--canvas); padding:12px; border-radius:8px; font-size:12px; line-height:1.45; border:1px solid var(--border-default);" id="diag-tab-body">
-          পাতায় চোখের আকৃতির বা মাকু আকৃতির বাদামি দাগ দেখা যায় যার কেন্দ্র ছাইরঙা। দাগগুলো দ্রুত একত্রিত হয়ে পুরো পাতা শুকিয়ে ফেলে।
-        </div>
+        <div style="background:var(--canvas); padding:10px 12px; border-radius:8px; font-size:12px; line-height:1.45; border:1px solid var(--border-default);" id="diag-tab-body"></div>
 
-        <div style="display:flex; gap:10px; margin-top:14px;">
-          <button class="btn btn-outline" style="flex:1; min-height:44px;" onclick="simulateLeafScan('blast')" id="btn-rescan">নতুন স্ক্যান</button>
-          <button class="btn btn-primary" style="flex:1; min-height:44px;" onclick="switchTab('screen-chat', 4)" id="btn-ask-ai">এআই সহকারী</button>
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <button class="btn btn-outline" style="flex:1;" onclick="triggerLeafUpload()" data-bn="নতুন ছবি আপলোড" data-en="Upload Another">নতুন ছবি আপলোড</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="switchTab('screen-chat', 4)" data-bn="এআই পরামর্শ নিন" data-en="Ask Krishi AI">এআই পরামর্শ নিন</button>
         </div>
       </div>
     </main>
 
-
-    <!-- SCREEN: Endoscope Soil Scan -->
+    <!-- SCREEN: Endoscope Soil Scan (Real USB/Webcam + Photo Upload + Simulated Mode) -->
     <main class="screen-content" id="screen-soil">
       <div class="soil-head">
         <button class="back-btn" onclick="switchTab('screen-dashboard', 0)" aria-label="Back"><span class="mat-icon">arrow_back</span></button>
         <div>
           <strong style="font-size:16px; display:block;" data-bn="এন্ডোস্কোপ মাটি পরীক্ষা" data-en="Endoscope Soil Test">এন্ডোস্কোপ মাটি পরীক্ষা</strong>
-          <span style="font-size:12px; color:var(--text-secondary);" data-bn="ইউএসবি এন্ডোস্কোপ ক্যামেরা মাটির ভেতরে ঢুকিয়ে স্ক্যান করুন" data-en="Insert the USB endoscope camera into the soil and scan">ইউএসবি এন্ডোস্কোপ ক্যামেরা মাটির ভেতরে ঢুকিয়ে স্ক্যান করুন</span>
+          <span style="font-size:11px; color:var(--text-secondary);" data-bn="ইউএসবি এন্ডোস্কোপ, ওয়েবক্যাম বা ছবি থেকে মাটি বিশ্লেষণ" data-en="Analyze via live USB endoscope, webcam, or soil photo">ইউএসবি এন্ডোস্কোপ, ওয়েবক্যাম বা ছবি থেকে মাটি বিশ্লেষণ</span>
         </div>
       </div>
 
-      <div class="endo-box">
+      <div class="cam-device-row">
+        <select class="form-control" id="soil-cam-select" style="flex:1;" aria-label="Select USB endoscope or webcam">
+          <option value="" data-bn="সিমুলেটেড এন্ডোস্কোপ (ডেমো)" data-en="Simulated Endoscope (Demo)">সিমুলেটেড এন্ডোস্কোপ (ডেমো)</option>
+        </select>
+        <button class="btn btn-outline" id="btn-soil-cam-toggle" style="width:auto; min-width:120px;" onclick="toggleSoilCamera()">
+          <span class="mat-icon" style="font-size:18px;">videocam</span>
+          <span data-bn="লাইভ ফিড" data-en="Live Cam">লাইভ ফিড</span>
+        </button>
+      </div>
+
+      <div class="endo-box" id="endo-box">
         <canvas id="endo-canvas" width="796" height="464"></canvas>
+        <video id="soil-video" autoplay playsinline muted></video>
+        <img id="soil-preview-img" alt="Captured soil frame">
+        <canvas id="soil-capture-canvas" style="display:none;"></canvas>
         <div class="laser-line"></div>
         <div class="endo-hud">
-          <span class="live"><i></i><span data-bn="এন্ডোস্কোপ সংযুক্ত" data-en="Endoscope connected">এন্ডোস্কোপ সংযুক্ত</span></span>
-          <span class="live">1080p • LED 60%</span>
+          <span class="live"><i></i><span id="soil-hud-lbl" data-bn="এন্ডোস্কোপ প্রস্তুত" data-en="Endoscope ready">এন্ডোস্কোপ প্রস্তুত</span></span>
+          <span class="live" id="soil-mode-badge">CV Texture Engine</span>
         </div>
-        <div class="endo-depth"><div class="rail"></div><div class="fill" id="endo-depth-fill"></div><span>0</span><span>10</span><span>20</span><span>30 cm</span></div>
+        <div class="endo-depth"><div class="rail"></div><div class="fill" id="endo-depth-fill"></div><span>0</span><span>15</span><span>30</span><span>45 cm</span></div>
         <div class="endo-foot" id="endo-foot">—</div>
-        <div class="endo-busy" id="endo-busy"><div class="spinner"></div><span data-bn="মাটির দানা ও রং কম্পিউটার ভিশনে বিশ্লেষণ করা হচ্ছে..." data-en="Analyzing soil grain and color with computer vision...">মাটির দানা ও রং কম্পিউটার ভিশনে বিশ্লেষণ করা হচ্ছে...</span></div>
+        <div class="endo-busy" id="endo-busy"><div class="spinner"></div><span data-bn="মাটির দানা ও রং কম্পিউটার ভিশনে বিশ্লেষণ করা হচ্ছে..." data-en="Analyzing soil texture & color with OpenCV...">মাটির দানা ও রং কম্পিউটার ভিশনে বিশ্লেষণ করা হচ্ছে...</span></div>
       </div>
 
       <div class="depth-row">
         <button class="depth-chip" id="depth-5" onclick="setSoilDepth(5)">5 cm</button>
         <button class="depth-chip active" id="depth-15" onclick="setSoilDepth(15)">15 cm</button>
         <button class="depth-chip" id="depth-30" onclick="setSoilDepth(30)">30 cm</button>
+        <button class="depth-chip" id="depth-45" onclick="setSoilDepth(45)">45 cm</button>
       </div>
-      <button class="btn btn-primary" id="btn-soil-analyze" onclick="analyzeSoil()" style="margin-bottom:14px;">
-        <span class="mat-icon" style="font-size:18px;">center_focus_strong</span>
-        <span data-bn="ছবি তুলুন ও বিশ্লেষণ করুন" data-en="Capture &amp; Analyze">ছবি তুলুন ও বিশ্লেষণ করুন</span>
-      </button>
 
-      <strong style="font-size:13px; display:block; margin-bottom:8px;" data-bn="নমুনা মাটি (ডেমো)" data-en="Sample plots (demo)">নমুনা মাটি (ডেমো)</strong>
+      <input type="file" id="soil-file-input" accept="image/*" capture="environment" style="display:none;" onchange="handleSoilFileUpload(event)">
+      <div class="cam-controls-bar">
+        <button class="btn btn-primary" id="btn-soil-analyze" onclick="captureOrAnalyzeSoil()">
+          <span class="mat-icon" style="font-size:18px;">center_focus_strong</span>
+          <span data-bn="ক্যাপচার ও বিশ্লেষণ" data-en="Capture & Analyze">ক্যাপচার ও বিশ্লেষণ</span>
+        </button>
+        <button class="btn btn-outline" onclick="document.getElementById('soil-file-input').click()">
+          <span class="mat-icon" style="font-size:18px;">upload_file</span>
+          <span data-bn="ছবি আপলোড" data-en="Upload Soil Photo">ছবি আপলোড</span>
+        </button>
+      </div>
+
+      <strong style="font-size:12px; display:block; margin-bottom:6px;" data-bn="নমুনা প্লট প্রিসেট" data-en="Demo Soil Plots">নমুনা প্লট প্রিসেট</strong>
       <div class="sample-scroll">
-        <div class="sample-chip active" id="soilchip-rice" onclick="selectSoilSample('rice')"><span class="mat-icon" style="font-size:16px; color:#78350F;">landscape</span><span data-bn="ধানক্ষেত (দিনাজপুর)" data-en="Rice field (Dinajpur)">ধানক্ষেত (দিনাজপুর)</span></div>
-        <div class="sample-chip" id="soilchip-potato" onclick="selectSoilSample('potato')"><span class="mat-icon" style="font-size:16px; color:#78350F;">landscape</span><span data-bn="আলুক্ষেত (বগুড়া)" data-en="Potato plot (Bogura)">আলুক্ষেত (বগুড়া)</span></div>
-        <div class="sample-chip" id="soilchip-hardpan" onclick="selectSoilSample('hardpan')"><span class="mat-icon" style="font-size:16px; color:#78350F;">landscape</span><span data-bn="সমস্যাযুক্ত প্লট" data-en="Problem plot">সমস্যাযুক্ত প্লট</span></div>
+        <button class="sample-chip active" id="soilchip-rice" onclick="selectSoilSample('rice')"><span class="mat-icon" style="font-size:16px; color:#78350F;">landscape</span><span data-bn="ধানক্ষেত (দিনাজপুর)" data-en="Rice (Dinajpur)">ধানক্ষেত (দিনাজপুর)</span></button>
+        <button class="sample-chip" id="soilchip-potato" onclick="selectSoilSample('potato')"><span class="mat-icon" style="font-size:16px; color:#78350F;">landscape</span><span data-bn="আলুক্ষেত (বগুড়া)" data-en="Potato (Bogura)">আলুক্ষেত (বগুড়া)</span></button>
+        <button class="sample-chip" id="soilchip-hardpan" onclick="selectSoilSample('hardpan')"><span class="mat-icon" style="font-size:16px; color:#78350F;">landscape</span><span data-bn="সমস্যাযুক্ত প্লট" data-en="Problem Plot">সমস্যাযুক্ত প্লট</span></button>
       </div>
 
       <div class="card soil-result" id="soil-result">
@@ -851,537 +675,1214 @@
           <span style="font-size:11px; font-weight:700; color:var(--soil-bronze);" id="soil-plot">—</span>
           <span class="badge badge-optimal" id="soil-conf">—</span>
         </div>
-        <h3 style="font-size:17px; margin-bottom:2px;" id="soil-type">—</h3>
+        <h3 style="font-size:16px; margin-bottom:4px;" id="soil-type">—</h3>
         <div class="texture-bar" id="soil-texture-bar"></div>
         <div class="texture-legend" id="soil-texture-legend"></div>
         <div class="soil-tiles">
           <div class="soil-tile"><div class="lbl" style="color:var(--iot-azure);"><span class="mat-icon">water_drop</span><span data-bn="আর্দ্রতা" data-en="Moisture">আর্দ্রতা</span></div><div class="v" id="soil-moist">—</div><div class="s" id="soil-moist-s">—</div></div>
-          <div class="soil-tile"><div class="lbl" style="color:var(--soil-bronze);"><span class="mat-icon">palette</span><span data-bn="রং ও জৈব পদার্থ" data-en="Color &amp; organic matter">রং ও জৈব পদার্থ</span></div><div class="v" id="soil-om">—</div><div class="s" id="soil-om-s">—</div></div>
-          <div class="soil-tile"><div class="lbl" style="color:var(--primary-emerald);"><span class="mat-icon">psychiatry</span><span data-bn="শিকড় ও পোকা" data-en="Roots &amp; pests">শিকড় ও পোকা</span></div><div class="v" id="soil-roots">—</div><div class="s" id="soil-roots-s">—</div></div>
-          <div class="soil-tile"><div class="lbl" style="color:var(--status-warning);"><span class="mat-icon">layers</span><span data-bn="মাটির শক্ত স্তর" data-en="Compaction">মাটির শক্ত স্তর</span></div><div class="v" id="soil-comp">—</div><div class="s" id="soil-comp-s">—</div></div>
+          <div class="soil-tile"><div class="lbl" style="color:var(--soil-bronze);"><span class="mat-icon">palette</span><span data-bn="রং ও জৈব পদার্থ" data-en="Color & OM">রং ও জৈব পদার্থ</span></div><div class="v" id="soil-om">—</div><div class="s" id="soil-om-s">—</div></div>
+          <div class="soil-tile"><div class="lbl" style="color:var(--primary-emerald);"><span class="mat-icon">psychiatry</span><span data-bn="শিকড় ও পোকা" data-en="Roots & Pests">শিকড় ও পোকা</span></div><div class="v" id="soil-roots">—</div><div class="s" id="soil-roots-s">—</div></div>
+          <div class="soil-tile"><div class="lbl" style="color:var(--status-warning);"><span class="mat-icon">layers</span><span data-bn="শক্ত স্তর" data-en="Compaction">শক্ত স্তর</span></div><div class="v" id="soil-comp">—</div><div class="s" id="soil-comp-s">—</div></div>
         </div>
         <div class="fert-rec">
           <div style="display:flex; align-items:center; gap:6px; color:var(--sunlit-amber);"><span class="mat-icon" style="font-size:18px;">compost</span><strong style="font-size:13px; color:var(--text-primary);" id="soil-fert-title">—</strong></div>
           <div class="fert-grid" id="soil-fert-grid"></div>
           <p style="font-size:11px; color:var(--text-secondary); line-height:1.4;" id="soil-fert-note">—</p>
-          <button class="btn btn-outline" style="min-height:44px; margin-top:10px; font-size:13px;" onclick="openScreen('fertilizer')"><span class="mat-icon" style="font-size:18px;">calculate</span><span data-bn="সার ক্যালকুলেটরে খুলুন" data-en="Open in Fertilizer Calculator">সার ক্যালকুলেটরে খুলুন</span></button>
+          <button class="btn btn-outline" style="margin-top:10px;" onclick="openScreen('fertilizer')"><span class="mat-icon" style="font-size:18px;">calculate</span><span data-bn="সার ক্যালকুলেটরে হিসাব করুন" data-en="Open Fertilizer Calculator">সার ক্যালকুলেটরে হিসাব করুন</span></button>
         </div>
       </div>
     </main>
 
-    <!-- SCREEN 3: IoT Smart Farm -->
+    <!-- SCREEN 3: IoT Smart Farm & Full Sensor/Plot Control -->
     <main class="screen-content" id="screen-iot">
-      <div style="margin-bottom:12px;">
-        <strong style="font-size:16px;" id="txt-iot-head">আইওটি মাঠ ও মাটির সেন্সর মনিটরিং</strong>
-        <p style="font-size:12px; color:var(--text-secondary);" id="txt-iot-sub">লরা ও ইএসপি৩২ সেন্সরের মাধ্যমে রিয়েল-টাইম লাইভ ডাটা</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:16px;" data-bn="আইওটি স্মার্ট ফার্ম কন্ট্রোল" data-en="IoT Smart Farm Control">আইওটি স্মার্ট ফার্ম কন্ট্রোল</strong>
+          <p style="font-size:12px; color:var(--text-secondary);" data-bn="প্লট নির্বাচন ও সেন্সর ম্যানুয়াল/লাইভ নিয়ন্ত্রণ" data-en="Switch plots and control telemetry or thresholds">প্লট নির্বাচন ও সেন্সর ম্যানুয়াল/লাইভ নিয়ন্ত্রণ</p>
+        </div>
+        <button class="btn btn-outline" style="width:auto; min-height:40px; font-size:12px;" onclick="openModal('modal-add-plot')">
+          <span class="mat-icon" style="font-size:18px;">add</span>
+          <span data-bn="নতুন প্লট" data-en="Add Plot">নতুন প্লট</span>
+        </button>
       </div>
 
-      <!-- Plot Selector -->
-      <div style="display:flex; gap:8px; margin-bottom:14px;">
-        <button class="btn btn-primary" style="flex:1; min-height:40px; font-size:12px;" id="btn-plot-1">প্লট ক: ধান খেত (৩.৫ বিঘা)</button>
-        <button class="btn btn-outline" style="flex:1; min-height:40px; font-size:12px;" id="btn-plot-2">প্লট খ: আলুর জমি</button>
+      <div class="sample-scroll" id="iot-plot-tabs"></div>
+
+      <div style="background:var(--surface); border:1px solid var(--border-default); border-radius:12px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:8px; height:8px; background:var(--primary-mint); border-radius:50%;"></div>
+          <span style="font-size:12px; font-weight:600;" data-bn="অটো সেন্সর স্ট্রিম" data-en="Live Telemetry Stream">অটো সেন্সর স্ট্রিম</span>
+        </div>
+        <button class="toggle-btn on" id="btn-stream-toggle" onclick="toggleTelemetryStream()">ON</button>
       </div>
 
-      <!-- Status banner -->
-      <div style="background:var(--surface); border:1px solid var(--border-default); border-radius:12px; padding:10px 14px; display:flex; align-items:center; gap:8px; margin-bottom:14px;">
-        <div style="width:8px; height:8px; background:var(--primary-mint); border-radius:50%;"></div>
-        <span style="font-size:12px; font-weight:600; color:var(--text-primary);" id="txt-gw-stat">সেন্সর গেটওয়ে: সক্রিয় (৪জি সিগন্যাল / ব্যাটারি ৮৮%)</span>
-      </div>
-
-      <!-- Gauges -->
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
         <div class="card" style="margin-bottom:0;">
           <div style="display:flex; justify-content:space-between;">
             <span class="mat-icon" style="color:var(--iot-azure);">water_drop</span>
             <span class="badge badge-optimal" id="badge-moist-lg">পরিমিত</span>
           </div>
-          <p style="font-size:12px; color:var(--text-muted); margin-top:8px;" id="txt-m-lg">মাটির আর্দ্রতা</p>
-          <div style="font-size:22px; font-weight:800; color:var(--text-primary);" id="val-moisture-2">44.5%</div>
+          <p style="font-size:11px; color:var(--text-muted); margin-top:6px;" data-bn="মাটির আর্দ্রতা" data-en="Soil Moisture">মাটির আর্দ্রতা</p>
+          <div style="font-size:21px; font-weight:800;" id="val-moisture-2">44.5%</div>
         </div>
         <div class="card" style="margin-bottom:0;">
           <div style="display:flex; justify-content:space-between;">
             <span class="mat-icon" style="color:var(--harvest-gold);">science</span>
-            <span class="badge badge-optimal">আদর্শ</span>
+            <span class="badge badge-optimal" id="badge-ph-lg">আদর্শ</span>
           </div>
-          <p style="font-size:12px; color:var(--text-muted); margin-top:8px;">মাটির পিএইচ (pH)</p>
-          <div style="font-size:22px; font-weight:800; color:var(--text-primary);">6.4</div>
+          <p style="font-size:11px; color:var(--text-muted); margin-top:6px;" data-bn="মাটির পিএইচ (pH)" data-en="Soil pH">মাটির পিএইচ (pH)</p>
+          <div style="font-size:21px; font-weight:800;" id="val-ph-2">6.4</div>
         </div>
       </div>
 
-      <!-- N-P-K Card -->
+      <!-- Manual Sensor Adjustment Card for Full Control -->
       <div class="card">
-        <strong style="font-size:14px; display:block; margin-bottom:10px;" id="txt-npk-title">মাটির প্রধান পুষ্টি উপাদান (এন-পি-কে)</strong>
+        <strong style="font-size:13px; display:block; margin-bottom:8px;" data-bn="ম্যানুয়াল সেন্সর নিয়ন্ত্রণ (স্লাইডার)" data-en="Manual Sensor Override (Live Triggers)">ম্যানুয়াল সেন্সর নিয়ন্ত্রণ (স্লাইডার)</strong>
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; font-size:12px;"><span data-bn="আর্দ্রতা (%)" data-en="Moisture (%)">আর্দ্রতা (%)</span><strong id="ctrl-moist-lbl">44.5%</strong></div>
+          <div class="range-wrap"><input type="range" id="ctrl-moist" min="10" max="85" step="0.5" value="44.5" oninput="onManualSensorChange()"></div>
+        </div>
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; font-size:12px;"><span data-bn="মাটির pH" data-en="Soil pH">মাটির pH</span><strong id="ctrl-ph-lbl">6.4</strong></div>
+          <div class="range-wrap"><input type="range" id="ctrl-ph" min="4.5" max="8.5" step="0.1" value="6.4" oninput="onManualSensorChange()"></div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; font-size:12px;"><span data-bn="তাপমাত্রা (°C)" data-en="Temp (°C)">তাপমাত্রা (°C)</span><strong id="ctrl-temp-lbl">24.2°C</strong></div>
+          <div class="range-wrap"><input type="range" id="ctrl-temp" min="12" max="42" step="0.2" value="24.2" oninput="onManualSensorChange()"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong style="font-size:13px; display:block; margin-bottom:10px;" data-bn="মাটির এন-পি-কে পুষ্টি মাত্রা" data-en="Soil NPK Nutrient Levels">মাটির এন-পি-কে পুষ্টি মাত্রা</strong>
         <div style="margin-bottom:8px;">
-          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
-            <span id="txt-n">নাইট্রোজেন (ইউরিয়া সমৃদ্ধ)</span>
-            <strong>145 mg/kg</strong>
-          </div>
-          <div style="background:var(--surface-hover); height:5px; border-radius:3px;">
-            <div style="background:var(--primary-emerald); width:65%; height:100%;"></div>
-          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px;"><span data-bn="নাইট্রোজেন (N)" data-en="Nitrogen (N)">নাইট্রোজেন (N)</span><strong id="val-n">145 mg/kg</strong></div>
+          <div style="background:var(--surface-hover); height:6px; border-radius:3px;"><div id="bar-n" style="background:var(--primary-emerald); width:65%; height:100%;"></div></div>
         </div>
         <div style="margin-bottom:8px;">
-          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
-            <span id="txt-p">ফসফরাস (টিএসপি সমৃদ্ধ)</span>
-            <strong>38 mg/kg</strong>
-          </div>
-          <div style="background:var(--surface-hover); height:5px; border-radius:3px;">
-            <div style="background:var(--harvest-gold); width:50%; height:100%;"></div>
-          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px;"><span data-bn="ফসফরাস (P)" data-en="Phosphorus (P)">ফসফরাস (P)</span><strong id="val-p">38 mg/kg</strong></div>
+          <div style="background:var(--surface-hover); height:6px; border-radius:3px;"><div id="bar-p" style="background:var(--harvest-gold); width:50%; height:100%;"></div></div>
         </div>
         <div>
-          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
-            <span id="txt-k">পটাশিয়াম (এমওপি সমৃদ্ধ)</span>
-            <strong>190 mg/kg</strong>
-          </div>
-          <div style="background:var(--surface-hover); height:5px; border-radius:3px;">
-            <div style="background:var(--nutrient-purple); width:80%; height:100%;"></div>
-          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px;"><span data-bn="পটাশিয়াম (K)" data-en="Potassium (K)">পটাশিয়াম (K)</span><strong id="val-k">190 mg/kg</strong></div>
+          <div style="background:var(--surface-hover); height:6px; border-radius:3px;"><div id="bar-k" style="background:var(--nutrient-purple); width:80%; height:100%;"></div></div>
         </div>
       </div>
 
-      <!-- Go to irrigation -->
-      <button class="btn btn-primary" onclick="openScreen('irrigation')" id="btn-go-irrigate">
-        <span class="mat-icon">water_drop</span>
-        <span id="txt-btn-go-irr">বুদ্ধিমান সেচ নিয়ন্ত্রণে যান</span>
-      </button>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn btn-primary" onclick="openScreen('irrigation')">
+          <span class="mat-icon">water_drop</span>
+          <span data-bn="সেচ নিয়ন্ত্রণ" data-en="Irrigation Control">সেচ নিয়ন্ত্রণ</span>
+        </button>
+        <button class="btn btn-outline" onclick="openScreen('advisor')">
+          <span class="mat-icon">insights</span>
+          <span data-bn="ফলন পূর্বাভাস" data-en="Yield Forecaster">ফলন পূর্বাভাস</span>
+        </button>
+      </div>
     </main>
 
-    <!-- SCREEN 4: Marketplace -->
+    <!-- SCREEN 4: Digital Krishi Market -->
     <main class="screen-content" id="screen-market">
-      <div style="margin-bottom:12px;">
-        <strong style="font-size:16px;" id="txt-mkt-head">ডিজিটাল কৃষি বাজার</strong>
-        <p style="font-size:12px; color:var(--text-secondary);" id="txt-mkt-sub">কৃষি বিপণন অধিদপ্তর (DAM) এর দৈনিক পাইকারি দর ও লেনদেন</p>
+      <div style="margin-bottom:10px;">
+        <strong style="font-size:16px;" data-bn="ডিজিটাল কৃষি বাজার" data-en="Digital Krishi Market">ডিজিটাল কৃষি বাজার</strong>
+        <p style="font-size:12px; color:var(--text-secondary);" data-bn="DAM পাইকারি দর, ফিল্টার ও সরাসরি বিজ্ঞাপন দিন" data-en="Live DAM rates, category filters, and farmer listings">DAM পাইকারি দর, ফিল্টার ও সরাসরি বিজ্ঞাপন দিন</p>
       </div>
 
-      <!-- DAM Ticker -->
-      <div style="background:var(--primary-wash); border:1px solid rgba(16,185,129,0.3); border-radius:12px; padding:10px 12px; margin-bottom:14px;">
+      <div style="background:var(--primary-wash); border:1px solid rgba(16,185,129,0.3); border-radius:12px; padding:10px 12px; margin-bottom:12px;">
         <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--primary-forest); margin-bottom:6px;">
-          <span id="txt-dam-lbl">ডিএইএম (DAM) সরকারি পাইকারি দর</span>
-          <span style="color:var(--text-muted);">দিনাজপুর বাজার</span>
+          <span data-bn="ডিএইএম (DAM) সরকারি পাইকারি দর" data-en="DAM Official Wholesale Prices">ডিএইএম (DAM) সরকারি পাইকারি দর</span>
+          <span id="mkt-district-lbl">দিনাজপুর</span>
         </div>
         <div style="display:flex; gap:8px; overflow-x:auto;">
-          <span class="badge" style="background:white; border:1px solid #CBD5E1;">ধান: ৳১,৩২০/মণ</span>
-          <span class="badge" style="background:white; border:1px solid #CBD5E1;">আলু: ৳৩২/কেজি</span>
-          <span class="badge" style="background:white; border:1px solid #CBD5E1;">পেঁয়াজ: ৳৭৫/কেজি</span>
+          <span class="badge" style="background:white; border:1px solid #CBD5E1;">Paddy: ৳1,320/md</span>
+          <span class="badge" style="background:white; border:1px solid #CBD5E1;">Potato: ৳32/kg</span>
+          <span class="badge" style="background:white; border:1px solid #CBD5E1;">Onion: ৳75/kg</span>
         </div>
       </div>
 
-      <!-- Products -->
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="badge badge-optimal">উন্নত প্রত্যয়িত বীজ</span>
-          <span style="font-size:11px; color:var(--text-muted);">২ ঘণ্টা আগে</span>
-        </div>
-        <h4 style="font-size:14px; margin:6px 0;">ব্রি ধান-২৮ উন্নত বীজ ধান (BADC)</h4>
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">দিনাজপুর সদর বিএডিসি হাব • আলহাজ্ব নজরুল ইসলাম</p>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <span style="font-size:18px; font-weight:800; color:var(--primary-forest);">৳১১০</span>
-            <span style="font-size:12px; color:var(--text-muted);">/ কেজি</span>
-          </div>
-          <button class="btn btn-outline" style="min-height:38px; width:auto; padding:0 14px; font-size:12px;" onclick="alert('বিক্রেতার মোবাইল: 01712-345678 এ সংযোগ করা হচ্ছে')">যোগাযোগ</button>
-        </div>
+      <div class="form-group">
+        <input type="text" id="mkt-search" class="form-control" placeholder="ফসল, বীজ বা এলাকা খুঁজুন / Search market..." oninput="renderListings()">
+      </div>
+      <div class="sample-scroll" id="mkt-filter-chips">
+        <button class="sample-chip active" onclick="setMarketFilter('all', this)" data-bn="সব" data-en="All">সব</button>
+        <button class="sample-chip" onclick="setMarketFilter('seed', this)" data-bn="বীজ" data-en="Seeds">বীজ</button>
+        <button class="sample-chip" onclick="setMarketFilter('crop', this)" data-bn="ফসল" data-en="Harvest">ফসল</button>
+        <button class="sample-chip" onclick="setMarketFilter('equipment', this)" data-bn="যন্ত্রপাতি" data-en="Equipment">যন্ত্রপাতি</button>
       </div>
 
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="badge" style="background:var(--sky-tint); color:var(--iot-azure);">তাজা ফসল</span>
-          <span style="font-size:11px; color:var(--text-muted);">৪ ঘণ্টা আগে</span>
-        </div>
-        <h4 style="font-size:14px; margin:6px 0;">তাজা আমন ধান (ব্রি ধান-৫১) - ৫০ মণ</h4>
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">রানীরবন্দর মোকাম • মোঃ ফারুক হোসেন</p>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <span style="font-size:18px; font-weight:800; color:var(--primary-forest);">৳১,৩২০</span>
-            <span style="font-size:12px; color:var(--text-muted);">/ মণ (৪০ কেজি)</span>
-          </div>
-          <button class="btn btn-outline" style="min-height:38px; width:auto; padding:0 14px; font-size:12px;" onclick="alert('বিক্রেতার মোবাইল: 01823-987654 এ সংযোগ করা হচ্ছে')">যোগাযোগ</button>
-        </div>
-      </div>
+      <div id="market-listings-container"></div>
 
-      <button class="btn btn-primary" onclick="openModal('listing-modal')" id="btn-post-listing">
+      <button class="btn btn-primary" onclick="openModal('modal-listing')">
         <span class="mat-icon">add_shopping_cart</span>
-        <span id="txt-post-listing-lbl">+ ফসল বিক্রির বিজ্ঞাপন দিন</span>
+        <span data-bn="নতুন বিক্রয় বিজ্ঞাপন দিন" data-en="Post New Crop Listing">নতুন বিক্রয় বিজ্ঞাপন দিন</span>
       </button>
     </main>
 
     <!-- SCREEN 5: Krishi AI Assistant -->
     <main class="screen-content" id="screen-chat">
-      <div style="margin-bottom:10px;">
-        <strong style="font-size:16px;" id="txt-chat-head">কৃষি এআই ডিজিটাল সহকারী</strong>
-        <p style="font-size:12px; color:var(--primary-emerald);" id="txt-chat-sub">সার্বক্ষণিক স্মার্ট কৃষি পরামর্শ</p>
-      </div>
-
-      <div id="chat-stream" style="min-height:320px;">
-        <div class="chat-bubble chat-ai" id="chat-msg-1">
-          আসসালামু আলাইকুম মোঃ রফিকুল ইসলাম! আমি আপনার এআই কৃষি সহকারী। আপনার ফসল বা জমি সম্পর্কে যেকোনো প্রশ্ন করতে পারেন।
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:16px;" data-bn="কৃষি এআই ডিজিটাল সহকারী" data-en="Krishi AI Digital Advisor">কৃষি এআই ডিজিটাল সহকারী</strong>
+          <p style="font-size:12px; color:var(--primary-emerald);" data-bn="লাইভ প্লট ও SPAS মডেল সংযুক্ত পরামর্শ" data-en="Connected to live plot & SPAS yield engine">লাইভ প্লট ও SPAS মডেল সংযুক্ত পরামর্শ</p>
         </div>
-      </div>
-
-      <!-- Quick Inquiry chips -->
-      <div style="display:flex; gap:6px; overflow-x:auto; margin:10px 0;">
-        <span class="badge" style="background:var(--surface); border:1px solid #CBD5E1; cursor:pointer;" onclick="askChat('ধানের পাতা হলুদ কেন হয়?')">ধানের পাতা হলুদ হওয়ার কারণ</span>
-        <span class="badge" style="background:var(--surface); border:1px solid #CBD5E1; cursor:pointer;" onclick="askChat('আলুর নাবি ধসা রোগ প্রতিরোধ')">আলুর নাবি ধসা রোগ</span>
-      </div>
-
-      <!-- Input box -->
-      <div style="display:flex; gap:8px;">
-        <input type="text" id="chat-input" placeholder="এখানে কৃষিসংক্রান্ত প্রশ্ন লিখুন..." style="flex:1; padding:12px 14px; border:1px solid var(--border-default); border-radius:12px; font-family:inherit; font-size:13px; outline:none;">
-        <button class="btn btn-primary" style="width:48px; min-width:48px; min-height:48px; padding:0;" onclick="submitChat()">
-          <span class="mat-icon">send</span>
+        <button class="btn btn-outline" style="width:auto; min-height:40px; font-size:11px;" onclick="speakLastReply()" aria-label="Read aloud">
+          <span class="mat-icon" style="font-size:18px;">volume_up</span>
+          <span data-bn="শুনুন" data-en="Speak">শুনুন</span>
         </button>
+      </div>
+
+      <div id="chat-stream" style="min-height:290px; max-height:380px; overflow-y:auto;">
+        <div class="chat-bubble chat-ai" id="chat-welcome">আসসালামু আলাইকুম! আমি আপনার এআই কৃষি সহকারী। পাতার রোগ, মাটির পরীক্ষা, সেচ, সার বা SPAS ফলন সম্পর্কে যেকোনো প্রশ্ন করুন।</div>
+      </div>
+
+      <div class="sample-scroll" style="margin:8px 0;">
+        <button class="sample-chip" onclick="askChat(currentLang==='bn'?'ধানের পাতা হলুদ কেন হয়?':'Why are rice leaves turning yellow?')" data-bn="পাতা হলুদ কেন?" data-en="Yellow leaves?">পাতা হলুদ কেন?</button>
+        <button class="sample-chip" onclick="askChat(currentLang==='bn'?'এই মৌসুমে ফসলের সম্ভাব্য ফলন কত?':'What is the SPAS predicted yield for my plot?')" data-bn="ফলন পূর্বাভাস" data-en="Plot yield?">ফলন পূর্বাভাস</button>
+        <button class="sample-chip" onclick="askChat(currentLang==='bn'?'সেচ পাম্পের অবস্থা কী?':'Should I run irrigation right now?')" data-bn="সেচ দরকার?" data-en="Need irrigation?">সেচ দরকার?</button>
+        <button class="sample-chip" onclick="askChat(currentLang==='bn'?'আলুর নাবি ধসা রোগ প্রতিরোধ':'How to prevent Potato Late Blight?')" data-bn="নাবি ধসা" data-en="Late Blight">নাবি ধসা</button>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button class="icon-btn" style="border:1px solid var(--border-strong); background:var(--surface);" onclick="startVoiceInput()" aria-label="Voice input"><span class="mat-icon">mic</span></button>
+        <input type="text" id="chat-input" class="form-control" style="flex:1;" placeholder="প্রশ্ন লিখুন / Ask Krishi AI..." onkeydown="if(event.key==='Enter')submitChat()">
+        <button class="btn btn-primary" style="width:48px; min-width:48px; padding:0;" onclick="submitChat()" aria-label="Send message"><span class="mat-icon">send</span></button>
       </div>
     </main>
 
-    <!-- SUB-SCREEN MODALS / SHEETS -->
+    <!-- MODALS -->
 
-    <!-- Irrigation Control Sheet -->
+    <!-- Modal 1: Automated + Manual Irrigation Control -->
     <div class="modal-overlay" id="modal-irrigation">
       <div class="modal-sheet">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <h3 id="txt-irr-modal-title">বুদ্ধিমান সেচ ব্যবস্থাপনা</h3>
-          <span class="mat-icon" style="cursor:pointer;" onclick="closeModal('modal-irrigation')">close</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 data-bn="বুদ্ধিমান সেচ নিয়ন্ত্রণ" data-en="Smart Irrigation Control">বুদ্ধিমান সেচ নিয়ন্ত্রণ</h3>
+          <button class="icon-btn" onclick="closeModal('modal-irrigation')"><span class="mat-icon">close</span></button>
         </div>
-        <p style="font-size:12px; color:var(--text-secondary); margin-bottom:14px;" id="txt-irr-modal-desc">মাটির আর্দ্রতার ভিত্তিতে পানির অপচয়হীন স্বয়ংক্রিয় সেচ নিয়ন্ত্রণ</p>
 
-        <div class="card" style="text-align:center; padding:20px;">
-          <div style="width:80px; height:80px; border-radius:50%; background:var(--sky-tint); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; border:3px solid var(--iot-azure);">
-            <span class="mat-icon" style="font-size:42px; color:var(--iot-azure);">water_drop</span>
+        <div class="switch-row">
+          <div>
+            <strong style="font-size:13px; display:block;" data-bn="স্বয়ংক্রিয় সেচ মোড (Auto)" data-en="Auto Moisture Trigger Mode">স্বয়ংক্রিয় সেচ মোড (Auto)</strong>
+            <span style="font-size:11px; color:var(--text-secondary);" data-bn="নির্ধারিত সীমার নিচে নামলে পাম্প নিজ থেকে চালু হবে" data-en="Starts pump automatically below min threshold">নির্ধারিত সীমার নিচে নামলে পাম্প নিজ থেকে চালু হবে</span>
+          </div>
+          <button class="toggle-btn on" id="btn-irr-auto" onclick="toggleIrrAuto()">AUTO ON</button>
+        </div>
+
+        <div class="card">
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; font-size:12px;"><span data-bn="পাম্প চালু হবে (আর্দ্রতা <)" data-en="Auto Start Below (%)">পাম্প চালু হবে (আর্দ্রতা <)</span><strong id="lbl-irr-min">35%</strong></div>
+            <div class="range-wrap"><input type="range" id="irr-min-slider" min="15" max="50" value="35" oninput="updateIrrThresholds()"></div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; font-size:12px;"><span data-bn="পাম্প বন্ধ হবে (আর্দ্রতা >)" data-en="Auto Stop Above (%)">পাম্প বন্ধ হবে (আর্দ্রতা >)</span><strong id="lbl-irr-max">60%</strong></div>
+            <div class="range-wrap"><input type="range" id="irr-max-slider" min="45" max="80" value="60" oninput="updateIrrThresholds()"></div>
+          </div>
+        </div>
+
+        <div class="card" style="text-align:center; padding:16px;">
+          <div style="width:68px; height:68px; border-radius:50%; background:var(--sky-tint); display:flex; align-items:center; justify-content:center; margin:0 auto 10px; border:3px solid var(--iot-azure);">
+            <span class="mat-icon" style="font-size:36px; color:var(--iot-azure);">water_drop</span>
           </div>
           <div style="font-size:14px; font-weight:700;" id="txt-pump-status-lbl">মোটর বন্ধ রয়েছে</div>
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">বর্তমান আর্দ্রতা: <span id="val-irr-moist">44.5%</span></p>
+          <p style="font-size:12px; color:var(--text-muted); margin:4px 0 12px;"><span data-bn="বর্তমান আর্দ্রতা:" data-en="Live Moisture:">বর্তমান আর্দ্রতা:</span> <strong id="val-irr-moist">44.5%</strong></p>
           <button class="btn btn-primary" id="btn-toggle-pump" onclick="togglePump()">মোটর চালু করুন</button>
         </div>
 
-        <div class="card">
-          <strong style="font-size:13px;" id="txt-water-stat-title">এই মৌসুমে সাশ্রয়কৃত পানি</strong>
-          <div style="font-size:20px; font-weight:800; color:var(--iot-azure); margin:4px 0;" id="val-water-saved">42,500 Liters</div>
-          <p style="font-size:11px; color:var(--text-secondary);" id="txt-water-stat-sub">ঐতিহ্যবাহী প্লাবন সেচের তুলনায় ৩৪% ভূগর্ভস্থ পানি ও ১১৪ ইউনিট বিদ্যুৎ সাশ্রয় হয়েছে।</p>
+        <div class="card" style="margin-bottom:0;">
+          <strong style="font-size:13px;" data-bn="সাশ্রয়কৃত পানি" data-en="Water Conservation">সাশ্রয়কৃত পানি</strong>
+          <div style="font-size:19px; font-weight:800; color:var(--iot-azure); margin:4px 0;" id="val-water-saved">42,500 Liters</div>
         </div>
       </div>
     </div>
 
-    <!-- Weather Forecast Modal -->
+    <!-- Modal 2: SPAS ML Crop & Yield Forecaster -->
+    <div class="modal-overlay" id="modal-advisor">
+      <div class="modal-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div>
+            <h3 data-bn="SPAS ফসল ও ফলন পূর্বাভাস" data-en="SPAS Crop & Yield Forecaster">SPAS ফসল ও ফলন পূর্বাভাস</h3>
+            <p style="font-size:11px; color:var(--primary-emerald);" data-bn="Yield-Offset RandomForest (Test R² = 0.9769)" data-en="Yield-Offset RandomForest (Test R² = 0.9769)">Yield-Offset RandomForest (Test R² = 0.9769)</p>
+          </div>
+          <button class="icon-btn" onclick="closeModal('modal-advisor')"><span class="mat-icon">close</span></button>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-bn="জেলা (৬৪টি)" data-en="District (64)">জেলা (৬৪টি)</label>
+            <select id="spas-district" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-bn="ফসল (৭২টি)" data-en="Crop (72)">ফসল (৭২টি)</label>
+            <select id="spas-crop" class="form-control" onchange="onSpasCropChange()"></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-bn="মৌসুম" data-en="Season">মৌসুম</label>
+            <select id="spas-season" class="form-control">
+              <option value="Rabi">Rabi</option>
+              <option value="Kharif 1">Kharif 1</option>
+              <option value="Kharif 2">Kharif 2</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-bn="জমির পরিমাণ (একর)" data-en="Area (Acres)">জমির পরিমাণ (একর)</label>
+            <input type="number" id="spas-area" class="form-control" value="2.5" min="0.1" step="0.1">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-bn="গড় তাপমাত্রা (°C)" data-en="Avg Temp (°C)">গড় তাপমাত্রা (°C)</label>
+            <input type="number" id="spas-temp" class="form-control" value="26" step="0.5">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-bn="গড় আর্দ্রতা (%)" data-en="Avg Humidity (%)">গড় আর্দ্রতা (%)</label>
+            <input type="number" id="spas-hum" class="form-control" value="72.5" step="0.5">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btn-run-spas" onclick="runSpasPrediction()" style="margin-bottom:12px;">
+          <span class="mat-icon">model_training</span>
+          <span data-bn="ফলন হিসাব করুন (ML)" data-en="Predict Production & Yield">ফলন হিসাব করুন (ML)</span>
+        </button>
+
+        <div class="card" id="spas-result-card" style="background:var(--primary-wash); border-color:#86EFAC; display:none; margin-bottom:0;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+            <div style="background:white; padding:10px; border-radius:10px;">
+              <span style="font-size:11px; color:var(--text-muted);" data-bn="সম্ভাব্য উৎপাদন" data-en="Predicted Production">সম্ভাব্য উৎপাদন</span>
+              <div style="font-size:20px; font-weight:800; color:var(--primary-forest);" id="spas-out-prod">—</div>
+            </div>
+            <div style="background:white; padding:10px; border-radius:10px;">
+              <span style="font-size:11px; color:var(--text-muted);" data-bn="একর প্রতি ফলন" data-en="Yield / Acre">একর প্রতি ফলন</span>
+              <div style="font-size:20px; font-weight:800; color:var(--iot-azure);" id="spas-out-yield">—</div>
+            </div>
+          </div>
+          <p style="font-size:11px; color:var(--text-secondary); margin-bottom:6px;" id="spas-out-cal">—</p>
+          <p style="font-size:11px; color:var(--primary-forest); font-weight:600;" id="spas-out-hist">—</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 3: BARC Fertilizer Calculator -->
+    <div class="modal-overlay" id="modal-fertilizer">
+      <div class="modal-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 data-bn="BARC সার ও পুষ্টি ক্যালকুলেটর" data-en="BARC Fertilizer Calculator">BARC সার ও পুষ্টি ক্যালকুলেটর</h3>
+          <button class="icon-btn" onclick="closeModal('modal-fertilizer')"><span class="mat-icon">close</span></button>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-bn="ফসল" data-en="Crop">ফসল</label>
+            <select id="fert-crop" class="form-control">
+              <option value="Aman">Aman Rice</option>
+              <option value="Boro">Boro Rice</option>
+              <option value="Potato">Potato</option>
+              <option value="Maize">Maize</option>
+              <option value="Wheat">Wheat</option>
+              <option value="Jute">Jute</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-bn="মাটির উর্বরতা" data-en="Soil Fertility">মাটির উর্বরতা</label>
+            <select id="fert-level" class="form-control">
+              <option value="low" data-bn="নিম্ন (+২০%)" data-en="Low (+20%)">নিম্ন (+২০%)</option>
+              <option value="medium" selected data-bn="মাঝারি (আদর্শ)" data-en="Medium (Standard)">মাঝারি (আদর্শ)</option>
+              <option value="high" data-bn="উচ্চ (-২২%)" data-en="High (-22%)">উচ্চ (-২২%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-bn="জমির আয়তন (বিঘা)" data-en="Plot Area (Bigha)">জমির আয়তন (বিঘা)</label>
+          <input type="number" id="fert-bigha" class="form-control" value="3.5" min="0.2" step="0.5">
+        </div>
+
+        <button class="btn btn-primary" onclick="runFertilizerCalc()" style="margin-bottom:12px;">
+          <span class="mat-icon">calculate</span>
+          <span data-bn="সারের পরিমাণ ও খরচ হিসাব করুন" data-en="Calculate Doses & Cost">সারের পরিমাণ ও খরচ হিসাব করুন</span>
+        </button>
+
+        <div id="fert-output" class="fert-rec" style="display:none; margin-top:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:13px;" data-bn="প্রয়োজনীয় সারের তালিকা" data-en="Recommended Doses">প্রয়োজনীয় সারের তালিকা</strong>
+            <span class="badge badge-warning" id="fert-cost-badge">—</span>
+          </div>
+          <div class="fert-grid" id="fert-calc-grid"></div>
+          <p style="font-size:11px; color:var(--text-secondary);" id="fert-schedule-txt">—</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 4: Post Marketplace Listing -->
+    <div class="modal-overlay" id="modal-listing">
+      <div class="modal-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 data-bn="নতুন ফসল / বীজের বিজ্ঞাপন" data-en="Post Marketplace Listing">নতুন ফসল / বীজের বিজ্ঞাপন</h3>
+          <button class="icon-btn" onclick="closeModal('modal-listing')"><span class="mat-icon">close</span></button>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-bn="ধরন" data-en="Category">ধরন</label>
+          <select id="lst-type" class="form-control">
+            <option value="crop">Fresh Harvest / তাজা ফসল</option>
+            <option value="seed">Certified Seed / উন্নত বীজ</option>
+            <option value="equipment">Equipment Rental / যন্ত্রপাতি</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-bn="পণ্যের নাম ও পরিমাণ" data-en="Product Title & Quantity">পণ্যের নাম ও পরিমাণ</label>
+          <input type="text" id="lst-title" class="form-control" placeholder="e.g., BRRI dhan51 Paddy - 30 Maund">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-bn="দাম (৳)" data-en="Price (BDT)">দাম (৳)</label>
+            <input type="number" id="lst-price" class="form-control" value="1350">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-bn="একক" data-en="Unit">একক</label>
+            <input type="text" id="lst-unit" class="form-control" value="/ মণ">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-bn="স্থান" data-en="Location">স্থান</label>
+            <input type="text" id="lst-loc" class="form-control" value="দিনাজপুর">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-bn="মোবাইল নম্বর" data-en="Phone">মোবাইল নম্বর</label>
+            <input type="text" id="lst-phone" class="form-control" value="01711-000111">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="submitNewListing()" data-bn="বিজ্ঞাপন প্রকাশ করুন" data-en="Publish Listing">বিজ্ঞাপন প্রকাশ করুন</button>
+      </div>
+    </div>
+
+    <!-- Modal 5: Add Plot -->
+    <div class="modal-overlay" id="modal-add-plot">
+      <div class="modal-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 data-bn="নতুন জমি / প্লট যোগ করুন" data-en="Add Farm Plot">নতুন জমি / প্লট যোগ করুন</h3>
+          <button class="icon-btn" onclick="closeModal('modal-add-plot')"><span class="mat-icon">close</span></button>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-bn="প্লটের নাম" data-en="Plot Name">প্লটের নাম</label>
+          <input type="text" id="new-plot-name" class="form-control" placeholder="Plot C: Maize Field">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-bn="ফসল" data-en="Crop">ফসল</label>
+            <input type="text" id="new-plot-crop" class="form-control" value="Maize 2">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-bn="বিঘা" data-en="Area (Bigha)">বিঘা</label>
+            <input type="number" id="new-plot-bigha" class="form-control" value="2.5" step="0.5">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="submitNewPlot()" data-bn="প্লট সংরক্ষণ করুন" data-en="Save Plot">প্লট সংরক্ষণ করুন</button>
+      </div>
+    </div>
+
+    <!-- Modal 6: Weather Forecast -->
     <div class="modal-overlay" id="modal-weather">
       <div class="modal-sheet">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <h3 id="txt-w-modal-title">৭ দিনের কৃষি আবহাওয়া বার্তা</h3>
-          <span class="mat-icon" style="cursor:pointer;" onclick="closeModal('modal-weather')">close</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 data-bn="৭ দিনের কৃষি আবহাওয়া বার্তা" data-en="7-Day Agro Weather Forecast">৭ দিনের কৃষি আবহাওয়া বার্তা</h3>
+          <button class="icon-btn" onclick="closeModal('modal-weather')"><span class="mat-icon">close</span></button>
         </div>
-        <div class="advisory-banner">
+        <div class="advisory-banner" style="margin-bottom:12px;">
           <span class="mat-icon">warning</span>
           <div>
-            <strong style="font-size:12px;" id="txt-w-alert-h">ডিএই (DAE) কালবৈশাখী ঝড় ও শিলাবৃষ্টির সতর্কতা</strong>
-            <p style="font-size:11px; color:var(--text-secondary); margin-top:2px;" id="txt-w-alert-p">রংপুর অঞ্চলে ৮০% পরিপক্ব আমন বা বোরো ধান অবিলম্বে কেটে ঘরে তুলুন।</p>
+            <strong style="font-size:12px;" data-bn="ডিএই (DAE) ঝড় ও স্প্রে সতর্কতা" data-en="DAE Storm & Spray Advisory">ডিএই (DAE) ঝড় ও স্প্রে সতর্কতা</strong>
+            <p style="font-size:11px; color:var(--text-secondary); margin-top:2px;" data-bn="আগামী ২৪ ঘণ্টায় ঝোড়ো হাওয়া। পাকা ধান কাটুন এবং কীটনাশক স্প্রে স্থগিত রাখুন।" data-en="Strong wind alert. Harvest mature paddy promptly and delay foliar sprays.">আগামী ২৪ ঘণ্টায় ঝোড়ো হাওয়া। পাকা ধান কাটুন এবং কীটনাশক স্প্রে স্থগিত রাখুন।</p>
           </div>
         </div>
         <div class="card">
-          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px;">
-            <span>আজ (বৃহস্পতিবার)</span>
-            <span>২৯° / ২০°</span>
-          </div>
-          <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">আংশিক মেঘলা • আর্দ্রতা উচ্চ থাকায় ধানের ব্লাস্ট রোগের ঝুঁকি রয়েছে।</p>
+          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px;"><span data-bn="আজ (বৃহস্পতিবার)" data-en="Today (Thu)">আজ (বৃহস্পতিবার)</span><span>29° / 20°C</span></div>
+          <p style="font-size:11px; color:var(--text-muted); margin-top:4px;" data-bn="আর্দ্রতা ৭৮% • ব্লাস্ট রোগের ঝুঁকি মাঝারি।" data-en="Humidity 78% • Moderate rice blast risk.">আর্দ্রতা ৭৮% • ব্লাস্ট রোগের ঝুঁকি মাঝারি।</p>
         </div>
         <div class="card">
-          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px; color:var(--status-critical);">
-            <span>আগামীকাল (শুক্রবার)</span>
-            <span>৩১° / ২২°</span>
-          </div>
-          <p style="font-size:11px; color:var(--status-critical); margin-top:4px;">কালবৈশাখী ঝড় ও বজ্রবৃষ্টি (৮৫% সম্ভাবনা) • সার প্রয়োগ স্থগিত রাখুন।</p>
+          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px; color:var(--status-critical);"><span data-bn="আগামীকাল (শুক্রবার)" data-en="Tomorrow (Fri)">আগামীকাল (শুক্রবার)</span><span>31° / 22°C</span></div>
+          <p style="font-size:11px; color:var(--status-critical); margin-top:4px;" data-bn="বজ্রবৃষ্টি ৮৫% • ইউরিয়া ও স্প্রে বন্ধ রাখুন।" data-en="Storm 85% • Hold urea and pesticide spray.">বজ্রবৃষ্টি ৮৫% • ইউরিয়া ও স্প্রে বন্ধ রাখুন।</p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px;"><span data-bn="শনিবার – সোমবার" data-en="Sat – Mon">শনিবার – সোমবার</span><span>28° / 19°C</span></div>
+          <p style="font-size:11px; color:var(--status-optimal); margin-top:4px;" data-bn="রোদেলা আবহাওয়া • স্প্রে ও পরিদর্শনের জন্য উপযুক্ত।" data-en="Clear skies • Ideal window for scouting and fertilization.">রোদেলা আবহাওয়া • স্প্রে ও পরিদর্শনের জন্য উপযুক্ত।</p>
         </div>
       </div>
     </div>
 
-    <!-- Bottom Navigation Bar -->
+    <!-- Modal 7: Farmer Profile & Settings -->
+    <div class="modal-overlay" id="modal-profile">
+      <div class="modal-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 data-bn="কৃষক প্রোফাইল ও সেটিংস" data-en="Farmer Profile & Settings">কৃষক প্রোফাইল ও সেটিংস</h3>
+          <button class="icon-btn" onclick="closeModal('modal-profile')"><span class="mat-icon">close</span></button>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-bn="কৃষকের নাম" data-en="Farmer Name">কৃষকের নাম</label>
+          <input type="text" id="prof-name" class="form-control">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-bn="জেলা" data-en="District">জেলা</label>
+            <select id="prof-district" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-bn="মোবাইল" data-en="Phone">মোবাইল</label>
+            <input type="text" id="prof-phone" class="form-control">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="saveProfileSettings()" style="margin-bottom:12px;" data-bn="প্রোফাইল সংরক্ষণ করুন" data-en="Save Profile">প্রোফাইল সংরক্ষণ করুন</button>
+        <div class="card" style="margin-bottom:0;">
+          <strong style="font-size:12px; display:block; margin-bottom:6px;" data-bn="সাম্প্রতিক স্ক্যান ইতিহাস" data-en="Recent Camera Scan History">সাম্প্রতিক স্ক্যান ইতিহাস</strong>
+          <div id="profile-scan-history" style="font-size:11px; color:var(--text-secondary);">—</div>
+          <p style="font-size:11px; color:var(--primary-forest); margin-top:8px; font-weight:700;" data-bn="কৃষি কল সেন্টার হেল্পলাইন: ১৬১২৩" data-en="DAE Helpline: 16123">কৃষি কল সেন্টার হেল্পলাইন: ১৬১২৩</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="app-toast">Saved</div>
+
+    <!-- Bottom Nav -->
     <nav class="bottom-nav">
-      <button class="nav-item active" id="nav-btn-0" onclick="switchTab('screen-dashboard', 0)">
-        <span class="mat-icon">home</span>
-        <span class="lbl" id="nav-lbl-0">হোম</span>
-      </button>
-      <button class="nav-item" id="nav-btn-1" onclick="switchTab('screen-disease', 1)">
-        <span class="mat-icon">photo_camera</span>
-        <span class="lbl" id="nav-lbl-1">রোগ নির্ণয়</span>
-      </button>
-      <button class="nav-item" id="nav-btn-2" onclick="switchTab('screen-iot', 2)">
-        <span class="mat-icon">sensors</span>
-        <span class="lbl" id="nav-lbl-2">স্মার্ট ফার্ম</span>
-      </button>
-      <button class="nav-item" id="nav-btn-3" onclick="switchTab('screen-market', 3)">
-        <span class="mat-icon">storefront</span>
-        <span class="lbl" id="nav-lbl-3">কৃষি বাজার</span>
-      </button>
-      <button class="nav-item" id="nav-btn-4" onclick="switchTab('screen-chat', 4)">
-        <span class="mat-icon">support_agent</span>
-        <span class="lbl" id="nav-lbl-4">কৃষি এআই</span>
-      </button>
+      <button class="nav-item active" id="nav-btn-0" onclick="switchTab('screen-dashboard', 0)"><span class="mat-icon">home</span><span class="lbl" data-bn="হোম" data-en="Home">হোম</span></button>
+      <button class="nav-item" id="nav-btn-1" onclick="switchTab('screen-disease', 1)"><span class="mat-icon">photo_camera</span><span class="lbl" data-bn="রোগ নির্ণয়" data-en="AI Doctor">রোগ নির্ণয়</span></button>
+      <button class="nav-item" id="nav-btn-2" onclick="switchTab('screen-iot', 2)"><span class="mat-icon">sensors</span><span class="lbl" data-bn="স্মার্ট ফার্ম" data-en="Smart Farm">স্মার্ট ফার্ম</span></button>
+      <button class="nav-item" id="nav-btn-3" onclick="switchTab('screen-market', 3)"><span class="mat-icon">storefront</span><span class="lbl" data-bn="কৃষি বাজার" data-en="Market">কৃষি বাজার</span></button>
+      <button class="nav-item" id="nav-btn-4" onclick="switchTab('screen-chat', 4)"><span class="mat-icon">support_agent</span><span class="lbl" data-bn="কৃষি এআই" data-en="Krishi AI">কৃষি এআই</span></button>
     </nav>
   </div>
 
   <script>
     let currentLang = 'bn';
-    let isPumpOn = false;
-    let soilMoisture = 44.5;
-    let pumpInterval = null;
+    let serverOnline = false;
+    let appState = null;
+    let spasMeta = null;
+    let streamInterval = null;
+    let telemetryStreamOn = true;
+    let leafStream = null;
+    let soilStream = null;
+    let mktFilter = 'all';
+    let lastAiReply = '';
 
-    const data = {
+    // Presets for instant fallback + demo
+    const leafPresets = {
       blast: {
-        cropBn: 'ধান (ব্রি ধান৫১)',
-        cropEn: 'Rice (BRRI dhan51)',
-        nameBn: 'ধানের ব্লাস্ট রোগ (ছত্রাকজনিত)',
-        nameEn: 'Rice Blast (Magnaporthe oryzae)',
-        conf: '৯৬.৪%',
-        confEn: '96.4%',
-        sevBn: 'তীব্র আক্রমণ',
-        sevEn: 'Severe',
-        symptomsBn: 'পাতায় চোখের বা মাকু আকৃতির দাগ, যার কেন্দ্র সাদাটে-ধূসর এবং কিনারা বাদামি। দাগগুলো দ্রুত একত্রিত হয়ে পুরো পাতা শুকিয়ে ফেলে।',
-        symptomsEn: 'Spindle-shaped lesions with grayish-white centers and brownish margins. Lesions coalesce rapidly desiccating foliage.',
-        chemBn: 'ট্রাইসাইক্লাজোল ৭৫ ডব্লিউপি (যেমন ট্রপার বা অটোজল) প্রতি লিটার পানিতে ১ গ্রাম হারে শেষ বিকেলে স্প্রে করুন।',
-        chemEn: 'Spray Tricyclazole 75 WP (Trooper) @ 1.0 g/L of water during late afternoon.',
-        orgBn: 'নিম বীজের নির্যাস (৫%) স্প্রে করুন এবং খেতের অতিরিক্ত ইউরিয়া ব্যবহার স্থগিত রাখুন।',
-        orgEn: 'Apply neem seed kernel extract (5%) and maintain continuous shallow standing water in field.',
-        prevBn: 'সুষম পটাশ ও জিপসাম সার প্রয়োগ করুন এবং প্রতিরোধী জাতের বীজ ব্যবহার করুন।',
-        prevEn: 'Use balanced potassium top-dressing and certified blast-resistant seeds.'
+        cropBn: 'ধান (ব্রি ধান৫১)', cropEn: 'Rice (BRRI dhan51)',
+        nameBn: 'ধানের ব্লাস্ট রোগ (ছত্রাকজনিত)', nameEn: 'Rice Blast (Magnaporthe oryzae)',
+        conf: 96.4, sevBn: 'তীব্র আক্রমণ', sevEn: 'Severe', sevLvl: 'critical',
+        remedies: {
+          symptomsBn: 'পাতায় চোখের বা মাকু আকৃতির দাগ, কেন্দ্র সাদাটে-ধূসর এবং কিনারা বাদামি।',
+          symptomsEn: 'Spindle-shaped lesions with grayish-white centers and brown margins.',
+          chemBn: 'ট্রাইসাইক্লাজোল ৭৫ ডব্লিউপি (১ গ্রাম/লিটার) শেষ বিকেলে স্প্রে করুন।',
+          chemEn: 'Spray Tricyclazole 75 WP @ 1.0 g/L during late afternoon.',
+          orgBn: 'নিম বীজের নির্যাস (৫%) স্প্রে করুন ও অতিরিক্ত ইউরিয়া বন্ধ রাখুন।',
+          orgEn: 'Apply 5% neem extract and suspend urea top-dressing.',
+          prevBn: 'সুষম পটাশ ও প্রতিরোধী জাতের বীজ ব্যবহার করুন।',
+          prevEn: 'Use balanced potash and blast-resistant certified seeds.'
+        }
       },
       lblight: {
-        cropBn: 'আলু (ডায়মন্ড জাত)',
-        cropEn: 'Potato (Diamant)',
-        nameBn: 'আলুর নাবি ধসা রোগ (লেইট ব্লাইট)',
-        nameEn: 'Potato Late Blight (Phytophthora infestans)',
-        conf: '৯৪.৮%',
-        confEn: '94.8%',
-        sevBn: 'তীব্র আক্রমণ',
-        sevEn: 'Severe',
-        symptomsBn: 'পাতার কিনারায় ভিজে কালচে বাদামি দাগ এবং পাতার নিচে সাদা পাউডারের মতো ছত্রাকের উপস্থিতি দেখা যায়। পুরো খেত দ্রুত পুড়ে যাওয়ার মতো কালো হয়ে যায়।',
-        symptomsEn: 'Water-soaked dark green to purplish lesions expanding rapidly from leaf edges with white mold underneath.',
-        chemBn: 'কুয়াশার শুরুতে ম্যানকোজেব ২.৫ গ্রাম/লিটার; রোগ দেখা দিলে রিডোমিল গোল্ড ২ গ্রাম/লিটার স্প্রে করুন।',
-        chemEn: 'Spray Mancozeb @ 2.5 g/L preventatively, or Ridomil Gold @ 2.0 g/L upon visible infection.',
-        orgBn: 'বোর্দো মিক্সচার (১%) স্প্রে করুন এবং আক্রান্ত গাছ তুলে মাটিতে পুঁতে ফেলুন।',
-        orgEn: 'Spray 1% Bordeaux mixture and rogue out diseased tubers immediately.',
-        prevBn: 'সুস্থ প্রত্যয়িত বীজ রোপণ করুন এবং কুয়াশাচ্ছন্ন আবহাওয়ায় সেচ প্রদান পরিহার করুন।',
-        prevEn: 'Plant certified disease-free tubers; monitor fog alerts diligently.'
+        cropBn: 'আলু (ডায়মন্ড জাত)', cropEn: 'Potato (Diamant)',
+        nameBn: 'আলুর নাবি ধসা রোগ (লেইট ব্লাইট)', nameEn: 'Potato Late Blight (Phytophthora)',
+        conf: 94.8, sevBn: 'তীব্র আক্রমণ', sevEn: 'Severe', sevLvl: 'critical',
+        remedies: {
+          symptomsBn: 'পাতার কিনারায় ভিজে কালচে দাগ ও নিচে সাদা ছত্রাকের আবরণ।',
+          symptomsEn: 'Water-soaked dark margins with white fungal growth underneath.',
+          chemBn: 'ম্যানকোজেব ২.৫ গ্রাম/লিটার বা রিডোমিল গোল্ড ২ গ্রাম/লিটার স্প্রে করুন।',
+          chemEn: 'Spray Mancozeb @ 2.5 g/L or Ridomil Gold @ 2.0 g/L.',
+          orgBn: 'বোর্দো মিক্সচার (১%) স্প্রে করুন ও আক্রান্ত গাছ সরান।',
+          orgEn: 'Spray 1% Bordeaux mixture and rogue out infected foliage.',
+          prevBn: 'কুয়াশা সতর্কতা মেনে চলুন এবং ভারী সেচ পরিহার করুন।',
+          prevEn: 'Monitor fog alerts and avoid excessive overhead irrigation.'
+        }
+      },
+      blb: {
+        cropBn: 'ধান (ব্রি ধান২৮)', cropEn: 'Rice (BRRI dhan28)',
+        nameBn: 'ব্যাকটেরিয়াল লিফ ব্লাইট (বিএলবি)', nameEn: 'Bacterial Leaf Blight (BLB)',
+        conf: 92.5, sevBn: 'মাঝারি ঝুঁকি', sevEn: 'Moderate', sevLvl: 'warn',
+        remedies: {
+          symptomsBn: 'পাতার ডগা থেকে কিনারা বরাবর হলুদ-সাদা দাগ শুকিয়ে ঝরে পড়ে।',
+          symptomsEn: 'Water-soaked yellow stripes starting from leaf tips and margins.',
+          chemBn: 'সুষম এমওপি (পটাশ) ও জিংক দিন; ইউরিয়া সাময়িক বন্ধ রাখুন।',
+          chemEn: 'Apply balanced MoP & Zinc; hold urea immediately.',
+          orgBn: 'জমির জলাবদ্ধ পানি নিষ্কাশন করে জমি বাতাসযুক্ত রাখুন।',
+          orgEn: 'Drain stagnant standing water and dry field intermittently.',
+          prevBn: 'রোপণের আগে শোধিত বীজ ব্যবহার করুন।',
+          prevEn: 'Treat seeds before transplanting and avoid excess N.'
+        }
+      },
+      healthy: {
+        cropBn: 'ধান (সুস্থ জমি)', cropEn: 'Rice (Healthy)',
+        nameBn: 'সুস্থ ও সবুজ পাতা', nameEn: 'Healthy Green Foliage',
+        conf: 98.1, sevBn: 'সুস্থ', sevEn: 'Healthy', sevLvl: 'ok',
+        remedies: {
+          symptomsBn: 'পাতায় কোনো রোগ বা ক্ষতিকর দাগের চিহ্ন নেই। ক্লোরোফিল স্বাভাবিক।',
+          symptomsEn: 'No visible lesions or chlorosis; healthy green canopy.',
+          chemBn: 'কোনো রাসায়নিক স্প্রের প্রয়োজন নেই।',
+          chemEn: 'No chemical treatment needed.',
+          orgBn: 'স্বাভাবিক জৈব সার ও সেচ বজায় রাখুন।',
+          orgEn: 'Maintain standard moisture and organic matter.',
+          prevBn: 'সপ্তাহে একবার পাতা ও আবহাওয়া পর্যবেক্ষণ করুন।',
+          prevEn: 'Continue weekly crop scouting and weather checks.'
+        }
+      }
+    };
+    let currentDiagnosisObj = leafPresets.blast;
+    let activeRemedyTab = 0;
+
+    let soilSample = 'rice';
+    let soilDepth = 15;
+    let customSoilResult = null;
+    const soilData = {
+      rice: {
+        plotBn: 'ধানক্ষেত • দিনাজপুর • ১৫ সেমি', plotEn: 'Rice field • Dinajpur • 15 cm',
+        typeBn: 'এঁটেল দোআঁশ মাটি', typeEn: 'Clay Loam', conf: 93.1, sand: 32, silt: 38, clay: 30,
+        moist: '38%', moistBn: 'পরিমিত — সেচের দরকার নেই', moistEn: 'Optimal — no irrigation needed', moistLvl: 'ok',
+        swatch: '#5B4636', omV: '1.6%', omBn: 'গাঢ় ধূসর-বাদামি • জৈব পদার্থ কম', omEn: 'Dark greyish brown • Low OM',
+        rootsBn: 'সুস্থ', rootsEn: 'Healthy', rootsSBn: '১৪টি সাদা শিকড় • পোকা নেই', rootsSEn: '14 white roots • No pests',
+        compBn: '২২ সেমি', compEn: 'At 22 cm', compSBn: 'হালকা শক্ত স্তর', compSEn: 'Mild plow pan',
+        fertTitleBn: 'আমন ধানের প্রস্তাবিত সার (প্রতি বিঘা)', fertTitleEn: 'Aman Rice Doses (per bigha)',
+        fert: [['Urea', '8 kg'], ['TSP', '14 kg'], ['MoP', '10 kg'], ['Gypsum', '9 kg'], ['Zinc', '1.5 kg'], ['Compost', '270 kg']],
+        fertNoteBn: 'জৈব পদার্থ কম, তাই জৈব সার যোগ করা হয়েছে।', fertNoteEn: 'Compost added due to low OM.',
+        grain: [[92,72,54],[74,58,44],[110,88,66],[60,47,36]], roots: 14, larvae: 0, mottles: false
+      },
+      potato: {
+        plotBn: 'আলুক্ষেত • বগুড়া • ১৫ সেমি', plotEn: 'Potato plot • Bogura • 15 cm',
+        typeBn: 'বেলে দোআঁশ মাটি', typeEn: 'Sandy Loam', conf: 91.4, sand: 62, silt: 26, clay: 12,
+        moist: '19%', moistBn: 'কম — ২৪ ঘণ্টায় সেচ দিন', moistEn: 'Low — irrigate within 24h', moistLvl: 'warn',
+        swatch: '#8A6A4A', omV: '0.9%', omBn: 'বাদামি • জৈব পদার্থ খুব কম', omEn: 'Brown • Very low OM',
+        rootsBn: '৩টি কাটুই পোকা', rootsEn: '3 cutworm larvae', rootsSBn: 'পোকা দমন প্রয়োজন', rootsSEn: 'Pest control needed',
+        compBn: 'নেই', compEn: 'None', compSBn: '৩০ সেমি পর্যন্ত নরম', compSEn: 'Loose soil to 30 cm',
+        fertTitleBn: 'আলুর প্রস্তাবিত সার (প্রতি বিঘা)', fertTitleEn: 'Potato Doses (per bigha)',
+        fert: [['Urea', '35 kg'], ['TSP', '28 kg'], ['MoP', '32 kg'], ['Gypsum', '14 kg'], ['Zinc', '2.5 kg'], ['Compost', '400 kg']],
+        fertNoteBn: 'ইউরিয়া দুই কিস্তিতে দিন।', fertNoteEn: 'Split urea into two applications.',
+        grain: [[150,118,86],[128,100,72],[170,138,104],[108,84,60]], roots: 7, larvae: 3, mottles: false
+      },
+      hardpan: {
+        plotBn: 'সমস্যাযুক্ত প্লট • রংপুর • ১৫ সেমি', plotEn: 'Problem plot • Rangpur • 15 cm',
+        typeBn: 'পলি এঁটেল মাটি', typeEn: 'Silty Clay', conf: 88.7, sand: 12, silt: 44, clay: 44,
+        moist: '52%', moistBn: 'জলাবদ্ধ — নিষ্কাশন দরকার', moistEn: 'Waterlogged — improve drainage', moistLvl: 'warn',
+        swatch: '#4A4A44', omV: '2.1%', omBn: 'মরিচা দাগ • নিষ্কাশন দুর্বল', omEn: 'Rust mottles • Poor drainage',
+        rootsBn: 'দুর্বল', rootsEn: 'Weak', rootsSBn: 'অগভীর বাদামি শিকড়', rootsSEn: 'Shallow brown-tipped roots',
+        compBn: '১২ সেমি', compEn: 'At 12 cm', compSBn: 'শক্ত স্তর — গভীর চাষ দিন', compSEn: 'Hardpan — deep plow advised',
+        fertTitleBn: 'মাটি সংশোধন (প্রতি বিঘা)', fertTitleEn: 'Soil Amendment (per bigha)',
+        fert: [['Gypsum', '20 kg'], ['Compost', '300 kg'], ['Urea', 'Hold']],
+        fertNoteBn: 'জলাবদ্ধ মাটিতে ইউরিয়া বন্ধ রাখুন।', fertNoteEn: 'Hold Urea until drainage improves.',
+        grain: [[78,78,72],[64,64,60],[96,94,86],[54,54,50]], roots: 4, larvae: 0, mottles: true
       }
     };
 
-    let activeSample = 'blast';
-    let activeRemedyTab = 0;
+    function t(bn, en) { return currentLang === 'bn' ? bn : en; }
+    function bnNum(s) { return currentLang === 'bn' ? String(s).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]) : String(s); }
+    function showToast(msg) {
+      const el = document.getElementById('app-toast');
+      el.innerText = msg; el.classList.add('active');
+      setTimeout(() => el.classList.remove('active'), 2400);
+    }
+
+    function applyBilingualLabels() {
+      document.querySelectorAll('[data-bn][data-en]').forEach(el => {
+        el.innerText = currentLang === 'bn' ? el.dataset.bn : el.dataset.en;
+      });
+      document.getElementById('txt-lang-code').innerText = currentLang === 'bn' ? 'English' : 'বাংলা';
+    }
+
+    function toggleWideMode() { document.body.classList.toggle('wide-mode'); }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'bn' ? 'en' : 'bn';
+      applyBilingualLabels();
+      renderAllState();
+      updateDiagnosisUI();
+      renderSoil();
+      renderListings();
+      enumerateCameras();
+    }
 
     function switchTab(screenId, navIndex) {
       document.querySelectorAll('.screen-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-      
       const target = document.getElementById(screenId);
       if (target) target.classList.add('active');
-      
       const navBtn = document.getElementById('nav-btn-' + navIndex);
       if (navBtn) navBtn.classList.add('active');
     }
 
-    function openScreen(screenKey) {
-      if (screenKey === 'soil') { switchTab('screen-soil', 1); renderSoil(); return; }
-      if (screenKey === 'weather') {
-        document.getElementById('modal-weather').classList.add('active');
-      } else if (screenKey === 'irrigation') {
-        document.getElementById('modal-irrigation').classList.add('active');
+    function openModal(id) { const m = document.getElementById(id); if (m) m.classList.add('active'); }
+    function closeModal(id) { const m = document.getElementById(id); if (m) m.classList.remove('active'); }
+
+    function openScreen(key) {
+      if (key === 'soil') { switchTab('screen-soil', 1); enumerateCameras(); renderSoil(); return; }
+      if (key === 'weather') openModal('modal-weather');
+      else if (key === 'irrigation') openModal('modal-irrigation');
+      else if (key === 'advisor') { openModal('modal-advisor'); }
+      else if (key === 'fertilizer') { openModal('modal-fertilizer'); }
+      else if (key === 'profile') { renderProfileModal(); openModal('modal-profile'); }
+    }
+
+    async function apiJson(url, method = 'GET', payload = null) {
+      const opts = { method, headers: { 'Content-Type': 'application/json' } };
+      if (payload !== null) opts.body = JSON.stringify(payload);
+      const res = await fetch(url, opts);
+      if (!res.ok) throw new Error(await res.text());
+      return await res.json();
+    }
+
+    async function persistState(partial = null) {
+      if (!appState) return;
+      if (partial) Object.assign(appState, partial);
+      try { localStorage.setItem('agrismart_state_v2', JSON.stringify(appState)); } catch (_) {}
+      if (serverOnline) {
+        try { await apiJson('/api/state', 'POST', appState); } catch (_) {}
       }
     }
 
-    function closeModal(modalId) {
-      const el = document.getElementById(modalId);
-      if (el) el.classList.remove('active');
+    function getActivePlot() {
+      const pid = appState.activePlotId;
+      return appState.plots[pid] || Object.values(appState.plots)[0];
     }
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'bn' ? 'en' : 'bn';
-      const isBn = currentLang === 'bn';
-      
-      document.getElementById('txt-lang-code').innerText = isBn ? 'English' : 'বাংলা';
-      document.getElementById('txt-greeting').innerText = isBn ? 'শুভ দিন, সম্মানিত কৃষক' : 'Good day, Farmer';
-      document.getElementById('txt-farmer').innerText = isBn ? 'মোঃ রফিকুল ইসলাম' : 'Md. Rafiqul Islam';
-      document.getElementById('txt-active-crop').innerText = isBn ? 'আমন ধান (ব্রি ধান৫১)' : 'Aman Paddy (BRRI dhan51)';
-      document.getElementById('txt-crop-stage').innerText = isBn ? '৪৮তম দিন • থোর পর্যায়' : 'Day 48 • Panicle Initiation Stage';
-      document.getElementById('txt-telemetry-heading').innerText = isBn ? 'মাঠের সরাসরি সেন্সর অবস্থা' : 'Live Field Telemetry Snapshot';
-      document.getElementById('txt-services-title').innerText = isBn ? 'স্মার্ট কৃষি সেবাসমূহ' : 'Smart Farming Services';
-      
-      document.getElementById('nav-lbl-0').innerText = isBn ? 'হোম' : 'Home';
-      document.getElementById('nav-lbl-1').innerText = isBn ? 'রোগ নির্ণয়' : 'AI Doctor';
-      document.getElementById('nav-lbl-2').innerText = isBn ? 'স্মার্ট ফার্ম' : 'Smart Farm';
-      document.getElementById('nav-lbl-3').innerText = isBn ? 'কৃষি বাজার' : 'Market';
-      document.getElementById('nav-lbl-4').innerText = isBn ? 'কৃষি এআই' : 'Krishi AI';
-      
-      updateDiagnosisUI();
-      renderSoil();
+    function renderAllState() {
+      if (!appState) return;
+      const plot = getActivePlot();
+      const f = appState.farmer;
+
+      document.getElementById('txt-farmer').innerText = currentLang === 'bn' ? f.nameBn : f.nameEn;
+      document.getElementById('txt-active-crop').innerText = currentLang === 'bn' ? plot.cropBn : plot.cropEn;
+      document.getElementById('txt-crop-stage').innerText = currentLang === 'bn' ? plot.stageBn : plot.stageEn;
+      document.getElementById('txt-weather-sub').innerText = `${f.district} • ${t('আর্দ্রতা', 'Humidity')} ${plot.humidity}%`;
+      document.getElementById('mkt-district-lbl').innerText = f.district;
+
+      // Telemetry across Dashboard + Smart Farm
+      const mStr = plot.moisture.toFixed(1) + '%';
+      const phStr = Number(plot.ph).toFixed(1);
+      const tStr = Number(plot.temp).toFixed(1) + '°C';
+      ['val-moisture', 'val-moisture-2', 'val-irr-moist'].forEach(id => { const el = document.getElementById(id); if (el) el.innerText = mStr; });
+      ['val-ph', 'val-ph-2'].forEach(id => { const el = document.getElementById(id); if (el) el.innerText = phStr; });
+      document.getElementById('val-temp').innerText = tStr;
+      document.getElementById('home-temp-val').innerText = tStr;
+
+      document.getElementById('ctrl-moist').value = plot.moisture;
+      document.getElementById('ctrl-moist-lbl').innerText = mStr;
+      document.getElementById('ctrl-ph').value = plot.ph;
+      document.getElementById('ctrl-ph-lbl').innerText = phStr;
+      document.getElementById('ctrl-temp').value = plot.temp;
+      document.getElementById('ctrl-temp-lbl').innerText = tStr;
+
+      document.getElementById('val-n').innerText = `${plot.nitrogen} mg/kg`;
+      document.getElementById('val-p').innerText = `${plot.phosphorus} mg/kg`;
+      document.getElementById('val-k').innerText = `${plot.potassium} mg/kg`;
+      document.getElementById('bar-n').style.width = Math.min(100, plot.nitrogen / 2.2) + '%';
+      document.getElementById('bar-p').style.width = Math.min(100, plot.phosphorus * 1.4) + '%';
+      document.getElementById('bar-k').style.width = Math.min(100, plot.potassium / 2.4) + '%';
+
+      const mBadge = document.getElementById('status-moist');
+      const mBadgeLg = document.getElementById('badge-moist-lg');
+      if (plot.moisture < appState.irrigation.minThreshold) {
+        [mBadge, mBadgeLg].forEach(b => { b.className = 'badge badge-warning'; b.innerText = t('কম', 'Low'); });
+      } else if (plot.moisture > appState.irrigation.maxThreshold) {
+        [mBadge, mBadgeLg].forEach(b => { b.className = 'badge badge-critical'; b.innerText = t('বেশি', 'High'); });
+      } else {
+        [mBadge, mBadgeLg].forEach(b => { b.className = 'badge badge-optimal'; b.innerText = t('পরিমিত', 'Optimal'); });
+      }
+
+      const phOk = plot.ph >= 5.5 && plot.ph <= 7.5;
+      [document.getElementById('status-ph'), document.getElementById('badge-ph-lg')].forEach(b => {
+        if (!b) return;
+        b.className = 'badge ' + (phOk ? 'badge-optimal' : 'badge-warning');
+        b.innerText = phOk ? t('আদর্শ', 'Ideal') : t('সংশোধন', 'Adjust');
+      });
+      const tEl = document.getElementById('status-temp');
+      if (tEl) {
+        const tOk = plot.temp >= 18 && plot.temp <= 34;
+        tEl.className = 'badge ' + (tOk ? 'badge-optimal' : 'badge-warning');
+        tEl.innerText = tOk ? t('অনুকূল', 'Good') : t('সতর্কতা', 'Alert');
+      }
+
+      // Plot tabs
+      const plotTabs = document.getElementById('iot-plot-tabs');
+      plotTabs.innerHTML = Object.values(appState.plots).map(p => `
+        <button class="sample-chip ${p.id === plot.id ? 'active' : ''}" onclick="selectActivePlot('${p.id}')">
+          <span class="mat-icon" style="font-size:16px;">grass</span>
+          <span>${currentLang === 'bn' ? p.nameBn : p.nameEn}</span>
+        </button>
+      `).join('');
+
+      renderIrrigationUI();
+    }
+
+    function selectActivePlot(pid) {
+      appState.activePlotId = pid;
+      appState.irrigation.targetPlotId = pid;
+      renderAllState();
+      persistState();
+    }
+
+    function onManualSensorChange() {
+      const plot = getActivePlot();
+      plot.moisture = parseFloat(document.getElementById('ctrl-moist').value);
+      plot.ph = parseFloat(document.getElementById('ctrl-ph').value);
+      plot.temp = parseFloat(document.getElementById('ctrl-temp').value);
+      evaluateAutoIrrigation(plot);
+      renderAllState();
+      persistState();
+    }
+
+    function evaluateAutoIrrigation(plot) {
+      const irr = appState.irrigation;
+      if (!irr.autoMode) return;
+      if (plot.moisture < irr.minThreshold && !irr.pumpOn) {
+        irr.pumpOn = true;
+        showToast(t('অটো-সেচ: মোটর চালু হয়েছে', 'Auto-Irrigation: Pump Started'));
+      } else if (plot.moisture > irr.maxThreshold && irr.pumpOn) {
+        irr.pumpOn = false;
+        showToast(t('অটো-সেচ: লক্ষ্যমাত্রা পূর্ণ, মোটর বন্ধ', 'Auto-Irrigation: Target Reached, Pump OFF'));
+      }
+    }
+
+    function toggleTelemetryStream() {
+      telemetryStreamOn = !telemetryStreamOn;
+      const btn = document.getElementById('btn-stream-toggle');
+      btn.classList.toggle('on', telemetryStreamOn);
+      btn.innerText = telemetryStreamOn ? 'ON' : 'PAUSED';
+    }
+
+    function startTelemetryLoop() {
+      if (streamInterval) clearInterval(streamInterval);
+      streamInterval = setInterval(() => {
+        if (!appState || !telemetryStreamOn) return;
+        const plot = getActivePlot();
+        const irr = appState.irrigation;
+        if (irr.pumpOn) {
+          plot.moisture = Math.min(82, plot.moisture + 0.7);
+          irr.waterSavedLiters = Math.round(irr.waterSavedLiters + 3);
+        } else {
+          plot.moisture = Math.max(14, plot.moisture - 0.15);
+        }
+        evaluateAutoIrrigation(plot);
+        renderAllState();
+      }, 2000);
+    }
+
+    function renderIrrigationUI() {
+      const irr = appState.irrigation;
+      const btn = document.getElementById('btn-toggle-pump');
+      const lbl = document.getElementById('txt-pump-status-lbl');
+      const autoBtn = document.getElementById('btn-irr-auto');
+      autoBtn.classList.toggle('on', irr.autoMode);
+      autoBtn.innerText = irr.autoMode ? 'AUTO ON' : 'MANUAL';
+      document.getElementById('irr-min-slider').value = irr.minThreshold;
+      document.getElementById('lbl-irr-min').innerText = irr.minThreshold + '%';
+      document.getElementById('irr-max-slider').value = irr.maxThreshold;
+      document.getElementById('lbl-irr-max').innerText = irr.maxThreshold + '%';
+      document.getElementById('val-water-saved').innerText = `${irr.waterSavedLiters.toLocaleString()} Liters`;
+
+      if (irr.pumpOn) {
+        btn.className = 'btn btn-danger';
+        btn.innerText = t('মোটর বন্ধ করুন', 'Turn OFF Pump');
+        lbl.innerText = t('মোটর চালু রয়েছে (পানি প্রবাহিত হচ্ছে)', 'Pump ACTIVE (Water Flowing)');
+        document.getElementById('home-pump-sub').innerText = t('মোটর চালু আছে', 'Pump Active');
+      } else {
+        btn.className = 'btn btn-primary';
+        btn.innerText = t('মোটর চালু করুন', 'Turn ON Pump');
+        lbl.innerText = t('মোটর বন্ধ রয়েছে', 'Pump Standby');
+        document.getElementById('home-pump-sub').innerText = irr.autoMode ? t('অটো সেচ সক্রিয়', 'Auto Mode Ready') : t('অটো ও ম্যানুয়াল পাম্প', 'Auto & manual pump');
+      }
+    }
+
+    function toggleIrrAuto() {
+      appState.irrigation.autoMode = !appState.irrigation.autoMode;
+      evaluateAutoIrrigation(getActivePlot());
+      renderAllState();
+      persistState();
+    }
+
+    function updateIrrThresholds() {
+      let minV = parseFloat(document.getElementById('irr-min-slider').value);
+      let maxV = parseFloat(document.getElementById('irr-max-slider').value);
+      if (maxV <= minV + 5) maxV = minV + 5;
+      appState.irrigation.minThreshold = minV;
+      appState.irrigation.maxThreshold = maxV;
+      evaluateAutoIrrigation(getActivePlot());
+      renderAllState();
+      persistState();
+    }
+
+    function togglePump() {
+      appState.irrigation.pumpOn = !appState.irrigation.pumpOn;
+      renderAllState();
+      persistState();
+    }
+
+    // ===== Real Camera Enumeration & Controls (Leaf + Soil Endoscope) =====
+    async function enumerateCameras() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const cams = devices.filter(d => d.kind === 'videoinput');
+        const leafSel = document.getElementById('leaf-cam-select');
+        const soilSel = document.getElementById('soil-cam-select');
+
+        const prevLeaf = leafSel.value;
+        const prevSoil = soilSel.value;
+        leafSel.innerHTML = `<option value="">${t('ডিফল্ট ক্যামেরা', 'Default Camera')}</option>`;
+        soilSel.innerHTML = `<option value="">${t('সিমুলেটেড এন্ডোস্কোপ (ডেমো)', 'Simulated Endoscope (Demo)')}</option>`;
+        cams.forEach((c, idx) => {
+          const label = c.label || `Camera ${idx + 1}`;
+          leafSel.insertAdjacentHTML('beforeend', `<option value="${c.deviceId}">${label}</option>`);
+          soilSel.insertAdjacentHTML('beforeend', `<option value="${c.deviceId}">${label}</option>`);
+        });
+        if (prevLeaf) leafSel.value = prevLeaf;
+        if (prevSoil) soilSel.value = prevSoil;
+      } catch (_) {}
+    }
+
+    async function toggleLeafCamera() {
+      const box = document.getElementById('leaf-camera-box');
+      const vid = document.getElementById('leaf-video');
+      const preview = document.getElementById('leaf-preview-img');
+      const btn = document.getElementById('btn-leaf-cam-toggle');
+      const capLbl = document.getElementById('txt-leaf-cap-lbl');
+      const chip = document.getElementById('leaf-cam-chip');
+
+      if (leafStream) {
+        leafStream.getTracks().forEach(tr => tr.stop());
+        leafStream = null;
+        vid.classList.remove('active');
+        box.classList.remove('streaming');
+        chip.classList.remove('live');
+        chip.querySelector('span').innerText = t('স্ট্যান্ডবাই', 'Standby');
+        btn.innerHTML = `<span class="mat-icon" style="font-size:18px;">videocam</span><span>${t('লাইভ ক্যামেরা', 'Start Camera')}</span>`;
+        capLbl.innerText = t('ছবি আপলোড', 'Upload Photo');
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast(t('ব্রাউজারে ক্যামেরা সমর্থিত নয়; ছবি আপলোড ব্যবহার করুন', 'Live camera unavailable; use Upload Photo'));
+        return;
+      }
+      try {
+        const devId = document.getElementById('leaf-cam-select').value;
+        const constraints = devId ? { video: { deviceId: { exact: devId } } } : { video: { facingMode: 'environment' } };
+        leafStream = await navigator.mediaDevices.getUserMedia(constraints);
+        vid.srcObject = leafStream;
+        preview.classList.remove('active');
+        vid.classList.add('active');
+        box.classList.add('streaming');
+        chip.classList.add('live');
+        chip.querySelector('span').innerText = t('লাইভ ক্যামেরা', 'LIVE CAMERA');
+        btn.innerHTML = `<span class="mat-icon" style="font-size:18px;">videocam_off</span><span>${t('বন্ধ করুন', 'Stop Camera')}</span>`;
+        capLbl.innerText = t('ছবি তুলে বিশ্লেষণ', 'Capture & Diagnose');
+        enumerateCameras();
+      } catch (err) {
+        showToast(t('ক্যামেরা অনুমতি পাওয়া যায়নি — ছবি আপলোড ব্যবহার করুন', 'Camera permission denied — upload a photo instead'));
+      }
+    }
+
+    function captureOrUploadLeaf() {
+      const vid = document.getElementById('leaf-video');
+      if (leafStream && vid.videoWidth > 0) {
+        const canvas = document.getElementById('leaf-capture-canvas');
+        canvas.width = vid.videoWidth; canvas.height = vid.videoHeight;
+        canvas.getContext('2d').drawImage(vid, 0, 0);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+        runRealLeafAnalysis(dataUrl);
+      } else {
+        triggerLeafUpload();
+      }
+    }
+
+    function triggerLeafUpload() { document.getElementById('leaf-file-input').click(); }
+
+    function handleLeafFileUpload(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => runRealLeafAnalysis(reader.result);
+      reader.readAsDataURL(file);
+      ev.target.value = '';
+    }
+
+    function rgbToHsvOpenCv(r, g, b) {
+      const rn = r / 255, gn = g / 255, bn = b / 255;
+      const mx = Math.max(rn, gn, bn), mn = Math.min(rn, gn, bn), d = mx - mn;
+      let h = 0;
+      if (d > 0) {
+        if (mx === rn) h = ((gn - bn) / d) % 6;
+        else if (mx === gn) h = (bn - rn) / d + 2;
+        else h = (rn - gn) / d + 4;
+        h = (h * 30 + 180) % 180; // OpenCV H range 0..179
+      }
+      const s = mx === 0 ? 0 : (d / mx) * 255;
+      const v = mx * 255;
+      return [h, s, v];
+    }
+
+    function analyzeLeafClientSide(dataUrl, cropHint) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const W = 320, H = 320;
+          const c = document.createElement('canvas'); c.width = W; c.height = H;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, W, H);
+          const idata = ctx.getImageData(0, 0, W, H);
+          const d = idata.data;
+          let plantPx = 0, greenPx = 0, yellowPx = 0, brownPx = 0;
+          let minX = W, minY = H, maxX = 0, maxY = 0;
+
+          for (let y = 0; y < H; y++) {
+            for (let x = 0; x < W; x++) {
+              const i = (y * W + x) * 4;
+              const [h, s, v] = rgbToHsvOpenCv(d[i], d[i + 1], d[i + 2]);
+              if (s > 28 && v > 35 && v < 245) {
+                plantPx++;
+                if (h >= 36 && h <= 88 && v >= 55) greenPx++;
+                else if (h >= 19 && h < 36 && v >= 65) { yellowPx++; minX = Math.min(minX, x); minY = Math.min(minY, y); maxX = Math.max(maxX, x); maxY = Math.max(maxY, y); }
+                else if (h < 19 || h >= 165 || (h >= 18 && h <= 35 && v < 110)) { brownPx++; minX = Math.min(minX, x); minY = Math.min(minY, y); maxX = Math.max(maxX, x); maxY = Math.max(maxY, y); }
+              }
+            }
+          }
+          if (plantPx < W * H * 0.04) plantPx = W * H;
+          const greenPct = +(greenPx / plantPx * 100).toFixed(1);
+          const yellowPct = +(yellowPx / plantPx * 100).toFixed(1);
+          const brownPct = +(brownPx / plantPx * 100).toFixed(1);
+          const infectedPct = +Math.min(100, yellowPct * 0.6 + brownPct * 1.15).toFixed(1);
+          if (maxX > minX && (brownPct + yellowPct) >= 5) {
+            ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 3;
+            ctx.strokeRect(minX, minY, maxX - minX, maxY - minY);
+          }
+
+          let res;
+          if (brownPct >= 18 && (cropHint === 'potato' || brownPct > yellowPct * 1.4)) {
+            res = Object.assign({}, cropHint === 'potato' ? leafPresets.lblight : leafPresets.blast);
+            res.confidence = +Math.min(96.8, 79 + Math.min(brownPct, 40) * 0.42).toFixed(1);
+          } else if (yellowPct >= 16) {
+            res = Object.assign({}, leafPresets.blb);
+            res.confidence = +Math.min(94.5, 77 + Math.min(yellowPct, 38) * 0.44).toFixed(1);
+          } else if (brownPct >= 7 || yellowPct >= 8) {
+            res = Object.assign({}, leafPresets.blast, { nameBn: 'প্রাথমিক পাতার দাগ / হালকা চাপ', nameEn: 'Early Leaf Spot / Mild Stress', sevBn: 'মাঝারি ঝুঁকি', sevEn: 'Moderate', sevLvl: 'warn' });
+            res.confidence = +Math.min(91.2, 74 + infectedPct * 0.5).toFixed(1);
+          } else {
+            res = Object.assign({}, leafPresets.healthy);
+            res.confidence = +Math.min(97.5, 82 + greenPct * 0.14).toFixed(1);
+          }
+          res.severityPct = infectedPct;
+          res.metrics = { healthyGreenPct: greenPct, chlorosisYellowPct: yellowPct, necrosisBrownPct: brownPct };
+          res.remedies = Object.assign({}, res.remedies, {
+            symptomsBn: `ভিশন বিশ্লেষণ: সুস্থ সবুজ ${greenPct}%, হলদে ভাব ${yellowPct}%, বাদামি দাগ ${brownPct}%।`,
+            symptomsEn: `Vision breakdown: Healthy green ${greenPct}%, chlorosis ${yellowPct}%, brown lesions ${brownPct}%.`
+          });
+          res.annotatedImage = c.toDataURL('image/jpeg', 0.88);
+          resolve(res);
+        };
+        img.onerror = reject;
+        img.src = dataUrl;
+      });
+    }
+
+    function analyzeSoilClientSide(dataUrl, depthCm, dist) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const W = 200, H = 200;
+          const c = document.createElement('canvas'); c.width = W; c.height = H;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, W, H);
+          const d = ctx.getImageData(0, 0, W, H).data;
+          let sumR = 0, sumG = 0, sumB = 0, sumV = 0, edgeSum = 0, whitePx = 0, wetPx = 0, n = 0;
+          for (let y = 1; y < H - 1; y++) {
+            for (let x = 1; x < W - 1; x++) {
+              if ((x - 100) ** 2 + (y - 100) ** 2 > 85 ** 2) continue;
+              const i = (y * W + x) * 4;
+              const r = d[i], g = d[i + 1], b = d[i + 2];
+              const [, s, v] = rgbToHsvOpenCv(r, g, b);
+              sumR += r; sumG += g; sumB += b; sumV += v; n++;
+              const ir = ((y * W + x + 1) * 4), idn = (((y + 1) * W + x) * 4);
+              edgeSum += Math.abs(r - d[ir]) + Math.abs(r - d[idn]);
+              if (v > 175 && s < 52) whitePx++;
+              if (v > 215 && s < 45) wetPx++;
+            }
+          }
+          const mr = Math.round(sumR / n), mg = Math.round(sumG / n), mb = Math.round(sumB / n);
+          const mv = sumV / n, tex = edgeSum / n;
+          const [sand, silt, clay, tBn, tEn] = tex > 26
+            ? [58, 28, 14, 'বেলে দোআঁশ মাটি (ভিশন)', 'Sandy Loam (Vision)']
+            : tex > 14
+            ? [34, 38, 28, 'এঁটেল দোআঁশ মাটি (ভিশন)', 'Clay Loam (Vision)']
+            : [18, 42, 40, 'পলি এঁটেল মাটি (ভিশন)', 'Silty Clay (Vision)'];
+          const om = Math.min(3.6, Math.max(0.7, 3.2 - (mv / 255) * 2.4)).toFixed(1);
+          const moist = Math.round(Math.min(62, Math.max(14, 52 - (mv / 255) * 28 + (wetPx / n) * 220)));
+          const roots = Math.min(22, Math.max(2, Math.round((whitePx / n) * 350)));
+          const hex = '#' + [mr, mg, mb].map(x => x.toString(16).padStart(2, '0')).join('');
+          resolve({
+            plotBn: `${dist} • ${depthCm} সেমি (লাইভ ভিশন)`, plotEn: `${dist} • ${depthCm} cm (Live Vision)`,
+            typeBn: tBn, typeEn: tEn, conf: +(Math.min(95.5, 84 + tex * 0.35)).toFixed(1),
+            sand, silt, clay, moist: `${moist}%`, moistLvl: moist < 24 || moist > 48 ? 'warn' : 'ok',
+            moistBn: moist < 24 ? 'কম — দ্রুত সেচ দিন' : 'পরিমিত আর্দ্রতা',
+            moistEn: moist < 24 ? 'Low — irrigate soon' : 'Optimal moisture',
+            swatch: hex, omV: `${om}%`, omBn: `উজ্জ্বলতা ${Math.round(mv)}/255 • জৈব ${om}%`, omEn: `Brightness ${Math.round(mv)}/255 • OM ${om}%`,
+            rootsBn: `~${roots}টি আঁশ`, rootsEn: `~${roots} root fibers`,
+            rootsSBn: `RGB(${mr},${mg},${mb}) • টেক্সচার ${tex.toFixed(1)}`, rootsSEn: `RGB(${mr},${mg},${mb}) • Texture ${tex.toFixed(1)}`,
+            compBn: `${depthCm} সেমি বিশ্লেষিত`, compEn: `At ${depthCm} cm`,
+            compSBn: clay >= 35 ? 'গভীর চাষ ও জৈব সার সহায়ক' : 'মাটির ছিদ্রতা স্বাভাবিক',
+            compSEn: clay >= 35 ? 'Dense subsoil; add organic matter' : 'Balanced soil structure',
+            fertTitleBn: 'মাটির ছবি অনুযায়ী সার (প্রতি বিঘা)', fertTitleEn: 'Vision Nutrient Doses (per bigha)',
+            fert: [['Urea', parseFloat(om) < 1.8 ? '10 kg' : '8 kg'], ['TSP', '14 kg'], ['MoP', sand > 45 ? '11 kg' : '9 kg'], ['Gypsum', '9 kg'], ['Zinc', '1.5 kg'], ['Compost', parseFloat(om) < 1.8 ? '320 kg' : '200 kg']],
+            fertNoteBn: 'সরাসরি ক্যামেরার ছবি থেকে রং ও টেক্সচার বিশ্লেষণ করে হিসাবকৃত।',
+            fertNoteEn: 'Computed directly from image color darkness, grain texture, and moisture reflectance.'
+          });
+        };
+        img.onerror = reject;
+        img.src = dataUrl;
+      });
+    }
+
+    async function runRealLeafAnalysis(dataUrl) {
+      const busy = document.getElementById('leaf-busy');
+      const box = document.getElementById('leaf-camera-box');
+      const vid = document.getElementById('leaf-video');
+      const prev = document.getElementById('leaf-preview-img');
+      const cropHint = document.getElementById('leaf-crop-hint').value;
+      busy.classList.add('active');
+
+      try {
+        const res = serverOnline
+          ? await apiJson('/api/analyze/leaf', 'POST', { image: dataUrl, cropHint })
+          : await analyzeLeafClientSide(dataUrl, cropHint);
+        prev.src = res.annotatedImage || dataUrl;
+        prev.classList.add('active');
+        vid.classList.remove('active');
+        box.classList.add('streaming');
+        currentDiagnosisObj = res;
+        if (res.metrics) {
+          document.getElementById('vision-breakdown-row').style.display = 'grid';
+          document.getElementById('vb-green').innerText = res.metrics.healthyGreenPct + '%';
+          document.getElementById('vb-yellow').innerText = res.metrics.chlorosisYellowPct + '%';
+          document.getElementById('vb-brown').innerText = res.metrics.necrosisBrownPct + '%';
+        }
+        updateDiagnosisUI();
+        showToast(t('এআই ক্যামেরা বিশ্লেষণ সম্পন্ন', 'Vision diagnosis complete'));
+      } catch (err) {
+        showToast('Vision error: ' + err.message);
+      } finally {
+        busy.classList.remove('active');
+      }
     }
 
     function simulateLeafScan(sampleKey) {
-      activeSample = sampleKey;
-      document.querySelectorAll('.sample-chip').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('#screen-disease .sample-chip').forEach(el => el.classList.remove('active'));
       const chip = document.getElementById('chip-' + sampleKey);
       if (chip) chip.classList.add('active');
-      
+      document.getElementById('leaf-preview-img').classList.remove('active');
+      document.getElementById('vision-breakdown-row').style.display = 'none';
+      if (!leafStream) document.getElementById('leaf-camera-box').classList.remove('streaming');
+      currentDiagnosisObj = leafPresets[sampleKey] || leafPresets.blast;
       updateDiagnosisUI();
     }
 
     function updateDiagnosisUI() {
+      const d = currentDiagnosisObj;
       const isBn = currentLang === 'bn';
-      const d = data[activeSample] || data['blast'];
-      
       document.getElementById('diag-crop').innerText = isBn ? d.cropBn : d.cropEn;
       document.getElementById('diag-name').innerText = isBn ? d.nameBn : d.nameEn;
-      document.getElementById('diag-conf').innerText = isBn ? d.conf : d.confEn;
-      document.getElementById('diag-severity').innerText = isBn ? d.sevBn : d.sevEn;
-      
+      const sevText = isBn ? (d.severityBn || d.sevBn) : (d.severityEn || d.sevEn);
+      const sevBadge = document.getElementById('diag-severity');
+      sevBadge.innerText = sevText;
+      sevBadge.className = 'badge ' + (d.severityLevel === 'ok' || d.sevLvl === 'ok' ? 'badge-optimal' : (d.severityLevel === 'warn' || d.sevLvl === 'warn' ? 'badge-warning' : 'badge-critical'));
+      const confNum = d.confidence ? d.confidence.toFixed(1) : '96.4';
+      const sevPctStr = d.severityPct !== undefined ? ` • ${t('ক্ষতি', 'Lesion')} ${bnNum(d.severityPct)}%` : '';
+      document.getElementById('diag-conf').innerText = bnNum(confNum) + '%' + sevPctStr;
       switchRemedyTab(activeRemedyTab);
     }
 
     function switchRemedyTab(idx) {
       activeRemedyTab = idx;
-      document.querySelectorAll('.tab-pill').forEach(el => el.classList.remove('active'));
-      const tab = document.getElementById('rtab-' + idx);
-      if (tab) tab.classList.add('active');
-      
+      document.querySelectorAll('.tab-pill').forEach((el, i) => el.classList.toggle('active', i === idx));
+      const r = currentDiagnosisObj.remedies;
       const isBn = currentLang === 'bn';
-      const d = data[activeSample] || data['blast'];
       const body = document.getElementById('diag-tab-body');
-      
-      if (idx === 0) body.innerText = isBn ? d.symptomsBn : d.symptomsEn;
-      else if (idx === 1) body.innerText = isBn ? d.chemBn : d.chemEn;
-      else if (idx === 2) body.innerText = isBn ? d.orgBn : d.orgEn;
-      else body.innerText = isBn ? d.prevBn : d.prevEn;
+      if (idx === 0) body.innerText = isBn ? r.symptomsBn : r.symptomsEn;
+      else if (idx === 1) body.innerText = isBn ? r.chemBn : r.chemEn;
+      else if (idx === 2) body.innerText = isBn ? r.orgBn : r.orgEn;
+      else body.innerText = isBn ? r.prevBn : r.prevEn;
     }
 
-    function togglePump() {
-      isPumpOn = !isPumpOn;
-      const isBn = currentLang === 'bn';
-      const btn = document.getElementById('btn-toggle-pump');
-      const lbl = document.getElementById('txt-pump-status-lbl');
-      
-      if (isPumpOn) {
-        btn.innerText = isBn ? 'মোটর বন্ধ করুন' : 'Turn OFF Pump';
-        btn.className = 'btn btn-danger';
-        lbl.innerText = isBn ? 'মোটর চালু রয়েছে (পানি প্রবাহিত হচ্ছে)' : 'Pump is Active (Flowing)';
-        
-        pumpInterval = setInterval(() => {
-          soilMoisture = Math.min(80, soilMoisture + 0.8);
-          document.getElementById('val-moisture').innerText = soilMoisture.toFixed(1) + '%';
-          document.getElementById('val-moisture-2').innerText = soilMoisture.toFixed(1) + '%';
-          document.getElementById('val-irr-moist').innerText = soilMoisture.toFixed(1) + '%';
-        }, 1500);
+    // ===== Endoscope Soil Camera + OpenCV Analysis =====
+    async function toggleSoilCamera() {
+      const vid = document.getElementById('soil-video');
+      const img = document.getElementById('soil-preview-img');
+      const btn = document.getElementById('btn-soil-cam-toggle');
+      const hud = document.getElementById('soil-hud-lbl');
+
+      if (soilStream) {
+        soilStream.getTracks().forEach(tr => tr.stop());
+        soilStream = null;
+        vid.classList.remove('active');
+        btn.innerHTML = `<span class="mat-icon" style="font-size:18px;">videocam</span><span>${t('লাইভ ফিড', 'Live Cam')}</span>`;
+        hud.innerText = t('সিমুলেটেড ফিড', 'Simulated feed');
+        return;
+      }
+      try {
+        const sel = document.getElementById('soil-cam-select').value;
+        const constraints = sel ? { video: { deviceId: { exact: sel } } } : { video: true };
+        soilStream = await navigator.mediaDevices.getUserMedia(constraints);
+        vid.srcObject = soilStream;
+        img.classList.remove('active');
+        vid.classList.add('active');
+        btn.innerHTML = `<span class="mat-icon" style="font-size:18px;">videocam_off</span><span>${t('বন্ধ', 'Stop')}</span>`;
+        hud.innerText = t('লাইভ ইউএসবি/ওয়েবক্যাম', 'LIVE ENDOSCOPE');
+        enumerateCameras();
+      } catch (err) {
+        showToast(t('লাইভ ক্যামেরা পাওয়া যায়নি — সিমুলেটেড মোড চালু', 'No live camera found — using simulated endoscope'));
+      }
+    }
+
+    function captureOrAnalyzeSoil() {
+      const vid = document.getElementById('soil-video');
+      if (soilStream && vid.videoWidth > 0) {
+        const canvas = document.getElementById('soil-capture-canvas');
+        canvas.width = vid.videoWidth; canvas.height = vid.videoHeight;
+        canvas.getContext('2d').drawImage(vid, 0, 0);
+        runRealSoilAnalysis(canvas.toDataURL('image/jpeg', 0.9));
       } else {
-        btn.innerText = isBn ? 'মোটর চালু করুন' : 'Turn ON Pump';
-        btn.className = 'btn btn-primary';
-        lbl.innerText = isBn ? 'মোটর বন্ধ রয়েছে' : 'Pump is Standby';
-        if (pumpInterval) clearInterval(pumpInterval);
+        customSoilResult = null;
+        analyzeSoil();
       }
     }
 
-    function askChat(query) {
-      document.getElementById('chat-input').value = query;
-      submitChat();
+    function handleSoilFileUpload(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => runRealSoilAnalysis(reader.result);
+      reader.readAsDataURL(file);
+      ev.target.value = '';
     }
 
-    function submitChat() {
-      const input = document.getElementById('chat-input');
-      const text = input.value.trim();
-      if (!text) return;
-      
-      const stream = document.getElementById('chat-stream');
-      const userBubble = document.createElement('div');
-      userBubble.className = 'chat-bubble chat-user';
-      userBubble.innerText = text;
-      stream.appendChild(userBubble);
-      input.value = '';
-      
-      setTimeout(() => {
-        const aiBubble = document.createElement('div');
-        aiBubble.className = 'chat-bubble chat-ai';
-        aiBubble.innerText = (currentLang === 'bn')
-          ? 'আপনার সমস্যার বিবরণ গ্রহণ করা হয়েছে। আক্রান্ত জমিতে অতিরিক্ত ইউরিয়া সার বন্ধ রাখুন এবং প্রতি লিটার পানিতে ১ গ্রাম ট্রাইসাইক্লাজোল মিশিয়ে শেষ বিকেলে স্প্রে করুন।'
-          : 'Thank you for your inquiry. Temporarily suspend urea application and apply Tricyclazole @ 1g/liter during late afternoon.';
-        stream.appendChild(aiBubble);
-        stream.scrollTop = stream.scrollHeight;
-      }, 700);
-    }
-    // Auto handle URL query params for visual QA
-    window.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-      const tab = params.get('tab');
-      const lang = params.get('lang');
-      if (lang === 'en' && currentLang === 'bn') {
-        toggleLanguage();
+    async function runRealSoilAnalysis(dataUrl) {
+      const busy = document.getElementById('endo-busy');
+      const vid = document.getElementById('soil-video');
+      const img = document.getElementById('soil-preview-img');
+      busy.classList.add('active');
+      try {
+        const dist = appState ? appState.farmer.district : 'Dinajpur';
+        customSoilResult = serverOnline
+          ? await apiJson('/api/analyze/soil', 'POST', { image: dataUrl, depthCm: soilDepth, plotHint: dist })
+          : await analyzeSoilClientSide(dataUrl, soilDepth, dist);
+        img.src = dataUrl;
+        img.classList.add('active');
+        vid.classList.remove('active');
+        renderSoil();
+        showToast(t('মাটির ছবি বিশ্লেষণ সম্পন্ন', 'Soil vision analysis complete'));
+      } catch (err) {
+        showToast('Soil vision error: ' + err.message);
+      } finally {
+        busy.classList.remove('active');
       }
-      if (tab === '1') {
-        switchTab('screen-disease', 1);
-      } else if (tab === '2') {
-        switchTab('screen-iot', 2);
-      } else if (tab === '3') {
-        switchTab('screen-market', 3);
-      } else if (tab === '4') {
-        switchTab('screen-chat', 4);
-      }
-      const modal = params.get('modal');
-      if (modal) {
-        openScreen(modal);
-      }
-    });
-
-    // ===== Endoscope Soil Scan =====
-    let soilSample = 'rice';
-    let soilDepth = 15;
-    const soilData = {
-      rice: {
-        plotBn: 'ধানক্ষেত • দিনাজপুর • ১৫ সেমি', plotEn: 'Rice field • Dinajpur • 15 cm',
-        typeBn: 'এঁটেল দোআঁশ মাটি', typeEn: 'Clay Loam',
-        conf: 93.1, sand: 32, silt: 38, clay: 30,
-        moist: '38%', moistBn: 'পরিমিত — সেচের দরকার নেই', moistEn: 'Optimal — no irrigation needed', moistLvl: 'ok',
-        swatch: '#5B4636', omV: '1.6%', omBn: 'গাঢ় ধূসর-বাদামি (10YR 4/2) • জৈব পদার্থ কম', omEn: 'Dark greyish brown (10YR 4/2) • Low OM',
-        rootsBn: 'সুস্থ', rootsEn: 'Healthy', rootsSBn: 'প্রতি ফ্রেমে ১৪টি সাদা শিকড় • পোকা নেই', rootsSEn: '14 white roots per frame • No pests',
-        compBn: '২২ সেমি', compEn: 'At 22 cm', compSBn: 'চাষের নিচে হালকা শক্ত স্তর', compSEn: 'Mild plow pan below tillage',
-        fertTitleBn: 'আমন ধানের জন্য প্রস্তাবিত সার (প্রতি বিঘা)', fertTitleEn: 'Recommended for Aman rice (per bigha)',
-        fert: [['Urea', '8 kg'], ['TSP', '14 kg'], ['MoP', '10 kg'], ['Gypsum', '9 kg'], ['Zinc', '1.5 kg'], ['Compost', '270 kg']],
-        fertNoteBn: 'জৈব পদার্থ কম, তাই জৈব সার যোগ করা হয়েছে। চূড়ান্ত মাত্রার জন্য স্থানীয় কৃষি অফিসের মাটি পরীক্ষার সাথে মিলিয়ে নিন।',
-        fertNoteEn: 'Compost added because organic matter is low. Confirm final doses with a lab soil test from your local DAE office.',
-        grain: [[92,72,54],[74,58,44],[110,88,66],[60,47,36]], roots: 14, larvae: 0, mottles: false
-      },
-      potato: {
-        plotBn: 'আলুক্ষেত • বগুড়া • ১৫ সেমি', plotEn: 'Potato plot • Bogura • 15 cm',
-        typeBn: 'বেলে দোআঁশ মাটি', typeEn: 'Sandy Loam',
-        conf: 91.4, sand: 62, silt: 26, clay: 12,
-        moist: '19%', moistBn: 'কম — ২৪ ঘণ্টার মধ্যে সেচ দিন', moistEn: 'Low — irrigate within 24 h', moistLvl: 'warn',
-        swatch: '#8A6A4A', omV: '0.9%', omBn: 'বাদামি (10YR 5/3) • জৈব পদার্থ খুব কম', omEn: 'Brown (10YR 5/3) • Very low OM',
-        rootsBn: '৩টি কাটুই পোকা', rootsEn: '3 cutworm larvae', rootsSBn: 'শিকড় মাঝারি • পোকা দমন প্রয়োজন', rootsSEn: 'Moderate roots • Pest control needed',
-        compBn: 'নেই', compEn: 'None', compSBn: '৩০ সেমি পর্যন্ত মাটি নরম', compSEn: 'Loose soil down to 30 cm',
-        fertTitleBn: 'আলুর জন্য প্রস্তাবিত সার (প্রতি বিঘা)', fertTitleEn: 'Recommended for potato (per bigha)',
-        fert: [['Urea', '35 kg'], ['TSP', '28 kg'], ['MoP', '32 kg'], ['Gypsum', '14 kg'], ['Zinc', '2.5 kg'], ['Compost', '400 kg']],
-        fertNoteBn: 'বেলে মাটিতে পুষ্টি দ্রুত চুইয়ে যায় — ইউরিয়া দুই কিস্তিতে দিন। কাটুই পোকার জন্য এআই সহকারীর পরামর্শ নিন।',
-        fertNoteEn: 'Sandy soil leaches fast — split urea into two doses. Ask Krishi AI for cutworm control.',
-        grain: [[150,118,86],[128,100,72],[170,138,104],[108,84,60]], roots: 7, larvae: 3, mottles: false
-      },
-      hardpan: {
-        plotBn: 'সমস্যাযুক্ত প্লট • রংপুর • ১৫ সেমি', plotEn: 'Problem plot • Rangpur • 15 cm',
-        typeBn: 'পলি এঁটেল মাটি', typeEn: 'Silty Clay',
-        conf: 88.7, sand: 12, silt: 44, clay: 44,
-        moist: '52%', moistBn: 'জলাবদ্ধ — নিষ্কাশন দরকার', moistEn: 'Waterlogged — improve drainage', moistLvl: 'warn',
-        swatch: '#4A4A44', omV: '2.1%', omBn: 'গাঢ় ধূসর, মরিচা দাগ (2.5Y 4/1) • নিষ্কাশন দুর্বল', omEn: 'Dark grey with rust mottles (2.5Y 4/1) • Poor drainage',
-        rootsBn: 'দুর্বল', rootsEn: 'Weak', rootsSBn: 'অগভীর, বাদামি ডগার শিকড়', rootsSEn: 'Shallow roots with brown tips',
-        compBn: '১২ সেমি', compEn: 'At 12 cm', compSBn: 'শক্ত স্তর — গভীর চাষ দিন', compSEn: 'Hardpan — deep-plow before sowing',
-        fertTitleBn: 'মাটি সংশোধন (প্রতি বিঘা)', fertTitleEn: 'Soil amendment (per bigha)',
-        fert: [['Gypsum', '20 kg'], ['Compost', '300 kg'], ['Urea', 'Hold']],
-        fertNoteBn: 'জলাবদ্ধ মাটিতে ইউরিয়া নষ্ট হয় — নিষ্কাশন ও গভীর চাষের পর সার দিন।',
-        fertNoteEn: 'Urea is lost in waterlogged soil — fertilize only after drainage and deep plowing.',
-        grain: [[78,78,72],[64,64,60],[96,94,86],[54,54,50]], roots: 4, larvae: 0, mottles: true
-      }
-    };
-
-    function soilT(bn, en) { return currentLang === 'bn' ? bn : en; }
-    function bnNum(s) { return currentLang === 'bn' ? String(s).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]) : String(s); }
-
-    function applySoilLang() {
-      document.querySelectorAll('[data-bn][data-en]').forEach(el => { el.innerHTML = currentLang === 'bn' ? el.dataset.bn : el.dataset.en; });
     }
 
     function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
-
     function drawEndoscope() {
       const c = document.getElementById('endo-canvas'); if (!c) return;
       const g = c.getContext('2d'); const W = c.width, H = c.height;
@@ -1389,87 +1890,419 @@
       g.fillStyle = '#0B1120'; g.fillRect(0, 0, W, H);
       const cx = W / 2 - 20, cy = H / 2 + 6, R = H * 0.46;
       g.save(); g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.clip();
-      const base = d.grain[1]; g.fillStyle = `rgb(${base})`; g.fillRect(0, 0, W, H);
-      for (let i = 0; i < 2600; i++) {
+      g.fillStyle = `rgb(${d.grain[1]})`; g.fillRect(0, 0, W, H);
+      for (let i = 0; i < 2400; i++) {
         const col = d.grain[Math.floor(r() * d.grain.length)];
         const x = cx + (r() * 2 - 1) * R, y = cy + (r() * 2 - 1) * R;
-        const sz = (soilSample === 'potato' ? 2.2 : 1.4) + r() * (soilSample === 'potato' ? 5 : 3.4);
+        const sz = (soilSample === 'potato' ? 2.2 : 1.4) + r() * 3.8;
         g.fillStyle = `rgba(${col},${0.55 + r() * 0.45})`;
         g.beginPath(); g.ellipse(x, y, sz, sz * (0.6 + r() * 0.5), r() * 3, 0, Math.PI * 2); g.fill();
       }
-      if (d.mottles) for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(176,96,40,0.45)'; g.beginPath(); g.ellipse(cx + (r() * 2 - 1) * R * .8, cy + (r() * 2 - 1) * R * .8, 8 + r() * 14, 5 + r() * 8, r() * 3, 0, Math.PI * 2); g.fill(); }
-      const boxes = [];
       for (let i = 0; i < d.roots; i++) {
-        let x = cx + (r() * 2 - 1) * R * .9, y = cy - R; const tipBrown = d.mottles;
-        g.strokeStyle = tipBrown ? 'rgba(200,170,120,0.85)' : 'rgba(240,228,200,0.9)'; g.lineWidth = 1.2 + r() * 2.2; g.lineCap = 'round';
-        g.beginPath(); g.moveTo(x, y); const len = (d.mottles ? 0.5 : 1) * (R * (0.8 + r()));
-        for (let s = 0; s < 12; s++) { x += (r() - 0.5) * 22; y += len / 12; g.lineTo(x, y); } g.stroke();
+        let x = cx + (r() * 2 - 1) * R * .9, y = cy - R;
+        g.strokeStyle = d.mottles ? 'rgba(200,170,120,0.85)' : 'rgba(240,228,200,0.9)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y);
+        const len = (d.mottles ? 0.5 : 1) * R * (0.8 + r());
+        for (let s = 0; s < 12; s++) { x += (r() - 0.5) * 20; y += len / 12; g.lineTo(x, y); } g.stroke();
       }
-      for (let i = 0; i < d.larvae; i++) {
-        const x = cx + (r() * 1.2 - 0.6) * R, y = cy + (r() * 1.2 - 0.6) * R;
-        g.strokeStyle = '#D8CBB0'; g.lineWidth = 11; g.lineCap = 'round';
-        g.beginPath(); g.arc(x, y, 16, 0.4, Math.PI * 1.65); g.stroke();
-        g.strokeStyle = '#5C4A36'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 16, 0.4, Math.PI * 1.65); g.stroke();
-        boxes.push([x - 30, y - 30, 60, 60, soilT('কাটুই পোকা', 'Cutworm') + ' 0.9' + (i + 2)]);
-      }
-      if (d.roots > 0 && boxes.length < 2) boxes.push([cx - R * .55, cy - R * .5, 90, 70, soilT('শিকড়', 'Root') + ' 0.94']);
-      const vg = g.createRadialGradient(cx, cy, R * 0.55, cx, cy, R); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.65)');
-      g.fillStyle = vg; g.fillRect(0, 0, W, H);
-      g.font = '600 18px Inter, sans-serif';
-      boxes.forEach(([x, y, w, h, lbl]) => {
-        g.strokeStyle = '#10B981'; g.lineWidth = 3; g.strokeRect(x, y, w, h);
-        const tw = g.measureText(lbl).width + 14; g.fillStyle = '#10B981'; g.fillRect(x, y - 26, tw, 24);
-        g.fillStyle = '#0F172A'; g.fillText(lbl, x + 7, y - 8);
-      });
       g.restore();
       g.strokeStyle = 'rgba(255,255,255,0.22)'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, R + 2, 0, Math.PI * 2); g.stroke();
-      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 - Math.PI / 2; g.fillStyle = 'rgba(253,230,138,0.9)'; g.beginPath(); g.arc(cx + Math.cos(a) * (R + 14), cy + Math.sin(a) * (R + 14), 4, 0, Math.PI * 2); g.fill(); }
     }
 
     function renderSoil() {
-      const d = soilData[soilSample];
-      applySoilLang();
-      document.getElementById('soil-plot').innerText = soilT(d.plotBn, d.plotEn).replace(/15|১৫/, bnNum(soilDepth));
-      document.getElementById('soil-conf').innerText = soilT('এআই নির্ভুলতা ', 'AI confidence ') + bnNum(d.conf.toFixed(1)) + '%';
-      document.getElementById('soil-type').innerText = soilT(d.typeBn, d.typeEn);
+      const d = customSoilResult || soilData[soilSample];
+      document.getElementById('soil-plot').innerText = t(d.plotBn, d.plotEn).replace(/15|১৫/, bnNum(soilDepth));
+      document.getElementById('soil-conf').innerText = t('এআই নির্ভুলতা ', 'AI confidence ') + bnNum(d.conf.toFixed(1)) + '%';
+      document.getElementById('soil-type').innerText = t(d.typeBn, d.typeEn);
       document.getElementById('soil-texture-bar').innerHTML = `<span style="width:${d.sand}%;background:#F59E0B"></span><span style="width:${d.silt}%;background:#78350F"></span><span style="width:${d.clay}%;background:#475569"></span>`;
-      document.getElementById('soil-texture-legend').innerHTML = `<span><i style="background:#F59E0B"></i>${soilT('বালি', 'Sand')} ${bnNum(d.sand)}%</span><span><i style="background:#78350F"></i>${soilT('পলি', 'Silt')} ${bnNum(d.silt)}%</span><span><i style="background:#475569"></i>${soilT('কাদা', 'Clay')} ${bnNum(d.clay)}%</span>`;
-      const mo = document.getElementById('soil-moist'); mo.innerText = bnNum(d.moist); mo.style.color = d.moistLvl === 'ok' ? 'var(--status-optimal)' : 'var(--status-warning)';
-      document.getElementById('soil-moist-s').innerText = soilT(d.moistBn, d.moistEn);
-      document.getElementById('soil-om').innerHTML = `<span class="swatch" style="background:${d.swatch}"></span>${soilT('জৈব পদার্থ ', 'OM ')}${bnNum(d.omV)}`;
-      document.getElementById('soil-om-s').innerText = soilT(d.omBn, d.omEn);
-      const ro = document.getElementById('soil-roots'); ro.innerText = soilT(d.rootsBn, d.rootsEn); ro.style.color = d.larvae ? 'var(--status-warning)' : (d.mottles ? 'var(--status-critical)' : 'var(--status-optimal)');
-      document.getElementById('soil-roots-s').innerText = soilT(d.rootsSBn, d.rootsSEn);
-      const co = document.getElementById('soil-comp'); co.innerText = soilT(d.compBn, d.compEn); co.style.color = d.mottles ? 'var(--status-critical)' : 'var(--text-primary)';
-      document.getElementById('soil-comp-s').innerText = soilT(d.compSBn, d.compSEn);
-      document.getElementById('soil-fert-title').innerText = soilT(d.fertTitleBn, d.fertTitleEn);
-      document.getElementById('soil-fert-grid').innerHTML = d.fert.map(([n, v]) => `<div>${n}<b>${v === 'Hold' ? soilT('স্থগিত', 'Hold') : bnNum(v)}</b></div>`).join('');
-      document.getElementById('soil-fert-note').innerText = soilT(d.fertNoteBn, d.fertNoteEn);
-      document.getElementById('endo-foot').innerText = soilT('গভীরতা ', 'Depth ') + bnNum(soilDepth) + ' cm • ' + soilT('লাইভ', 'Live');
-      document.getElementById('endo-depth-fill').style.height = (soilDepth / 30 * 100) + '%';
+      document.getElementById('soil-texture-legend').innerHTML = `<span><i style="background:#F59E0B"></i>${t('বালি', 'Sand')} ${bnNum(d.sand)}%</span><span><i style="background:#78350F"></i>${t('পলি', 'Silt')} ${bnNum(d.silt)}%</span><span><i style="background:#475569"></i>${t('কাদা', 'Clay')} ${bnNum(d.clay)}%</span>`;
+      document.getElementById('soil-moist').innerText = bnNum(d.moist);
+      document.getElementById('soil-moist-s').innerText = t(d.moistBn, d.moistEn);
+      document.getElementById('soil-om').innerHTML = `<span class="swatch" style="background:${d.swatch}"></span>${t('জৈব ', 'OM ')}${bnNum(d.omV)}`;
+      document.getElementById('soil-om-s').innerText = t(d.omBn, d.omEn);
+      document.getElementById('soil-roots').innerText = t(d.rootsBn, d.rootsEn);
+      document.getElementById('soil-roots-s').innerText = t(d.rootsSBn, d.rootsSEn);
+      document.getElementById('soil-comp').innerText = t(d.compBn, d.compEn);
+      document.getElementById('soil-comp-s').innerText = t(d.compSBn, d.compSEn);
+      document.getElementById('soil-fert-title').innerText = t(d.fertTitleBn, d.fertTitleEn);
+      document.getElementById('soil-fert-grid').innerHTML = d.fert.map(([n, v]) => `<div>${n}<b>${v === 'Hold' ? t('স্থগিত', 'Hold') : bnNum(v)}</b></div>`).join('');
+      document.getElementById('soil-fert-note').innerText = t(d.fertNoteBn, d.fertNoteEn);
+      document.getElementById('endo-foot').innerText = t('গভীরতা ', 'Depth ') + bnNum(soilDepth) + ' cm';
+      document.getElementById('endo-depth-fill').style.height = (soilDepth / 45 * 100) + '%';
       drawEndoscope();
     }
 
     function selectSoilSample(key) {
       soilSample = key;
+      customSoilResult = null;
+      document.getElementById('soil-preview-img').classList.remove('active');
       document.querySelectorAll('[id^="soilchip-"]').forEach(el => el.classList.remove('active'));
       document.getElementById('soilchip-' + key).classList.add('active');
       analyzeSoil();
     }
-
     function setSoilDepth(cm) {
       soilDepth = cm;
-      [5, 15, 30].forEach(v => document.getElementById('depth-' + v).classList.toggle('active', v === cm));
+      [5, 15, 30, 45].forEach(v => document.getElementById('depth-' + v).classList.toggle('active', v === cm));
       renderSoil();
     }
-
     function analyzeSoil() {
-      const busy = document.getElementById('endo-busy'), res = document.getElementById('soil-result'), btn = document.getElementById('btn-soil-analyze');
-      busy.classList.add('active'); res.classList.add('loading'); btn.disabled = true;
-      setTimeout(() => { renderSoil(); busy.classList.remove('active'); res.classList.remove('loading'); btn.disabled = false; }, 1400);
+      const busy = document.getElementById('endo-busy');
+      busy.classList.add('active');
+      setTimeout(() => { renderSoil(); busy.classList.remove('active'); }, 900);
     }
 
-    document.addEventListener("DOMContentLoaded", renderSoil);
+    // ===== SPAS ML Yield Predictor =====
+    async function loadSpasMetadata() {
+      try {
+        spasMeta = serverOnline
+          ? await apiJson('/api/spas/metadata')
+          : await apiJson('./spas_data.json');
+        const distSel = document.getElementById('spas-district');
+        const profDistSel = document.getElementById('prof-district');
+        const cropSel = document.getElementById('spas-crop');
+        distSel.innerHTML = spasMeta.districts.map(d => `<option value="${d}">${d}</option>`).join('');
+        profDistSel.innerHTML = distSel.innerHTML;
+        cropSel.innerHTML = spasMeta.crops.map(c => `<option value="${c}">${c}</option>`).join('');
+        distSel.value = appState ? appState.farmer.district : 'Dinajpur';
+        profDistSel.value = distSel.value;
+        cropSel.value = spasMeta.crops.includes('Boro') ? 'Boro' : spasMeta.crops[0];
+        onSpasCropChange();
+      } catch (_) {}
+    }
+
+    function onSpasCropChange() {
+      if (!spasMeta) return;
+      const crop = document.getElementById('spas-crop').value;
+      const prof = spasMeta.cropProfiles[crop];
+      if (!prof) return;
+      document.getElementById('spas-season').value = prof.Season;
+      document.getElementById('spas-temp').value = prof['Avg Temp'];
+      document.getElementById('spas-hum').value = prof['Avg Humidity'];
+    }
+
+    function predictSpasClientSide(payload) {
+      const prof = (spasMeta && spasMeta.cropProfiles[payload.cropName]) || { Transplant: 'Nov', Harvest: 'April', 'Avg Temp': 26, 'Avg Humidity': 72.5, median_ap_ratio: 2.0 };
+      const distYield = spasMeta && spasMeta.yields && spasMeta.yields[payload.cropName] && spasMeta.yields[payload.cropName][payload.district];
+      const baseYield = distYield !== undefined ? distYield : (prof.median_ap_ratio || 2.0);
+      const tDelta = Math.abs((payload.avgTemp || prof['Avg Temp']) - prof['Avg Temp']);
+      const hDelta = Math.abs((payload.avgHumidity || prof['Avg Humidity']) - prof['Avg Humidity']);
+      const climateAdj = Math.max(0.7, 1.0 - tDelta * 0.015 - hDelta * 0.005);
+      const ypa = +(baseYield * climateAdj).toFixed(3);
+      return {
+        predictedProductionTons: +(payload.areaAcres * ypa).toFixed(2),
+        predictedYieldPerAcre: ypa,
+        cropCalendar: { transplant: prof.Transplant, harvest: prof.Harvest },
+        historicalRecord: distYield !== undefined ? { ap_ratio: distYield } : null,
+      };
+    }
+
+    async function runSpasPrediction() {
+      const btn = document.getElementById('btn-run-spas');
+      btn.disabled = true;
+      try {
+        const payload = {
+          district: document.getElementById('spas-district').value || 'Dinajpur',
+          cropName: document.getElementById('spas-crop').value || 'Boro',
+          season: document.getElementById('spas-season').value,
+          areaAcres: parseFloat(document.getElementById('spas-area').value) || 1.0,
+          avgTemp: parseFloat(document.getElementById('spas-temp').value),
+          avgHumidity: parseFloat(document.getElementById('spas-hum').value),
+        };
+        const res = serverOnline
+          ? await apiJson('/api/spas/predict', 'POST', payload)
+          : predictSpasClientSide(payload);
+        document.getElementById('spas-result-card').style.display = 'block';
+        document.getElementById('spas-out-prod').innerText = `${res.predictedProductionTons.toLocaleString()} t`;
+        document.getElementById('spas-out-yield').innerText = `${res.predictedYieldPerAcre} t/ac`;
+        document.getElementById('spas-out-cal').innerText = `${t('রোপণ:', 'Transplant:')} ${res.cropCalendar.transplant} • ${t('সংগ্রহ:', 'Harvest:')} ${res.cropCalendar.harvest}`;
+        document.getElementById('spas-out-hist').innerText = res.historicalRecord
+          ? `${t('ঐতিহাসিক গড় ফলন:', 'Historical SPAS yield:')} ${res.historicalRecord.ap_ratio.toFixed(2)} t/ac`
+          : t('উন্নত Yield-Offset RandomForest দ্বারা হিসাবকৃত', 'Predicted by Yield-Offset RandomForest');
+      } catch (err) {
+        showToast('Prediction error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function computeFertilizerClientSide(crop, fertility, bigha) {
+      const table = {
+        Aman: { Urea: 22, TSP: 12, MoP: 14, Gypsum: 9, Zinc: 1.5, Compost: 250 },
+        Boro: { Urea: 36, TSP: 16, MoP: 20, Gypsum: 14, Zinc: 2.0, Compost: 300 },
+        Potato: { Urea: 35, TSP: 28, MoP: 32, Gypsum: 14, Zinc: 2.5, Compost: 400 },
+        Maize: { Urea: 42, TSP: 24, MoP: 22, Gypsum: 15, Zinc: 2.0, Compost: 350 },
+        Wheat: { Urea: 28, TSP: 18, MoP: 14, Gypsum: 12, Zinc: 1.5, Compost: 250 },
+        Jute: { Urea: 20, TSP: 10, MoP: 12, Gypsum: 8, Zinc: 1.0, Compost: 200 },
+      }[crop] || { Urea: 24, TSP: 14, MoP: 14, Gypsum: 10, Zinc: 1.5, Compost: 250 };
+      const mult = fertility === 'low' ? 1.2 : (fertility === 'high' ? 0.78 : 1.0);
+      const prices = { Urea: 27, TSP: 27, MoP: 20, Gypsum: 15, Zinc: 240, Compost: 8 };
+      const dosesKg = {};
+      let cost = 0;
+      for (const [k, v] of Object.entries(table)) {
+        const qty = +(v * mult * Math.max(0.1, bigha)).toFixed(1);
+        dosesKg[k] = qty;
+        cost += qty * prices[k];
+      }
+      return {
+        dosesKg,
+        estimatedCostBdt: Math.round(cost),
+        scheduleBn: 'বেসাল: সব টিএসপি, জিপসাম, জিংক ও ৫০% এমওপি দিন। ইউরিয়া ৩ কিস্তিতে (১৫, ৩০, ৪৫ দিনে) দিন।',
+        scheduleEn: 'Basal: 100% TSP, Gypsum, Zinc + 50% MoP. Split Urea into 3 top-dressings (Days 15, 30, 45).'
+      };
+    }
+
+    // ===== Fertilizer Calculator =====
+    async function runFertilizerCalc() {
+      const payload = {
+        crop: document.getElementById('fert-crop').value,
+        fertility: document.getElementById('fert-level').value,
+        areaBigha: parseFloat(document.getElementById('fert-bigha').value) || 1.0,
+      };
+      const res = serverOnline
+        ? await apiJson('/api/fertilizer', 'POST', payload)
+        : computeFertilizerClientSide(payload.crop, payload.fertility, payload.areaBigha);
+      document.getElementById('fert-output').style.display = 'block';
+      document.getElementById('fert-cost-badge').innerText = `~৳${res.estimatedCostBdt.toLocaleString()}`;
+      document.getElementById('fert-calc-grid').innerHTML = Object.entries(res.dosesKg).map(([k, v]) => `<div>${k}<b>${v} kg</b></div>`).join('');
+      document.getElementById('fert-schedule-txt').innerText = currentLang === 'bn' ? res.scheduleBn : res.scheduleEn;
+    }
+
+    // ===== Marketplace & Plots =====
+    function setMarketFilter(cat, el) {
+      mktFilter = cat;
+      document.querySelectorAll('#mkt-filter-chips .sample-chip').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderListings();
+    }
+
+    function renderListings() {
+      if (!appState) return;
+      const q = (document.getElementById('mkt-search').value || '').toLowerCase();
+      const items = appState.listings.filter(item => {
+        if (mktFilter !== 'all' && item.type !== mktFilter) return false;
+        const text = `${item.titleBn} ${item.titleEn} ${item.locationBn} ${item.locationEn}`.toLowerCase();
+        return !q || text.includes(q);
+      });
+      const container = document.getElementById('market-listings-container');
+      container.innerHTML = items.map(it => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge badge-optimal">${currentLang === 'bn' ? it.badgeBn : it.badgeEn}</span>
+            <span style="font-size:11px; color:var(--text-muted);">${currentLang === 'bn' ? it.timeBn : it.timeEn}</span>
+          </div>
+          <h4 style="font-size:14px; margin:6px 0;">${currentLang === 'bn' ? it.titleBn : it.titleEn}</h4>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">${currentLang === 'bn' ? it.locationBn : it.locationEn}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div><span style="font-size:18px; font-weight:800; color:var(--primary-forest);">৳${Number(it.price).toLocaleString()}</span> <span style="font-size:12px; color:var(--text-muted);">${currentLang === 'bn' ? it.unitBn : it.unitEn}</span></div>
+            <button class="btn btn-outline" style="min-height:40px; width:auto;" onclick="showToast('${t('বিক্রেতা:', 'Seller:')} ${it.phone}')">${t('যোগাযোগ', 'Call Seller')}</button>
+          </div>
+        </div>
+      `).join('') || `<div class="card" style="text-align:center; color:var(--text-muted);">${t('কোনো বিজ্ঞাপন পাওয়া যায়নি', 'No matching listings')}</div>`;
+    }
+
+    function submitNewListing() {
+      const title = document.getElementById('lst-title').value.trim();
+      if (!title) return showToast(t('পণ্যের নাম লিখুন', 'Enter product title'));
+      const type = document.getElementById('lst-type').value;
+      const badgeMap = { crop: ['তাজা ফসল', 'Fresh Harvest'], seed: ['উন্নত বীজ', 'Certified Seed'], equipment: ['যন্ত্রপাতি', 'Equipment'] };
+      appState.listings.unshift({
+        id: 'lst-' + Date.now(), type,
+        badgeBn: badgeMap[type][0], badgeEn: badgeMap[type][1],
+        titleBn: title, titleEn: title,
+        locationBn: document.getElementById('lst-loc').value, locationEn: document.getElementById('lst-loc').value,
+        price: parseFloat(document.getElementById('lst-price').value) || 1000,
+        unitBn: document.getElementById('lst-unit').value, unitEn: document.getElementById('lst-unit').value,
+        phone: document.getElementById('lst-phone').value, timeBn: 'এইমাত্র', timeEn: 'Just now',
+      });
+      document.getElementById('lst-title').value = '';
+      closeModal('modal-listing');
+      renderListings();
+      persistState();
+      showToast(t('বিজ্ঞাপন প্রকাশিত হয়েছে', 'Listing published'));
+    }
+
+    function submitNewPlot() {
+      const name = document.getElementById('new-plot-name').value.trim();
+      const crop = document.getElementById('new-plot-crop').value.trim() || 'Aman';
+      const bigha = parseFloat(document.getElementById('new-plot-bigha').value) || 1.5;
+      if (!name) return showToast(t('প্লটের নাম লিখুন', 'Enter plot name'));
+      const pid = 'plot-' + Date.now();
+      appState.plots[pid] = {
+        id: pid, nameBn: `${name} (${bigha} বিঘা)`, nameEn: `${name} (${bigha} Bigha)`,
+        cropBn: crop, cropEn: crop, spasCrop: crop, areaBigha: bigha, stageDay: 15,
+        stageBn: '১৫তম দিন • চারা পর্যায়', stageEn: 'Day 15 • Vegetative Stage',
+        moisture: 42.0, ph: 6.5, temp: 25.0, humidity: 75, nitrogen: 130, phosphorus: 35, potassium: 175
+      };
+      appState.activePlotId = pid;
+      document.getElementById('new-plot-name').value = '';
+      closeModal('modal-add-plot');
+      renderAllState();
+      persistState();
+      showToast(t('নতুন প্লট যুক্ত হয়েছে', 'New plot added'));
+    }
+
+    function renderProfileModal() {
+      if (!appState) return;
+      document.getElementById('prof-name').value = currentLang === 'bn' ? appState.farmer.nameBn : appState.farmer.nameEn;
+      document.getElementById('prof-district').value = appState.farmer.district;
+      document.getElementById('prof-phone').value = appState.farmer.phone;
+      const hist = appState.scanHistory || [];
+      document.getElementById('profile-scan-history').innerHTML = hist.length
+        ? hist.slice(0, 4).map(h => `<div>• [${h.type.toUpperCase()}] ${currentLang === 'bn' ? h.nameBn : h.nameEn} (${h.confidence}%)</div>`).join('')
+        : t('এখনো কোনো ক্যামেরা স্ক্যান সংরক্ষিত নেই', 'No live camera scans recorded yet');
+    }
+
+    function saveProfileSettings() {
+      const nameVal = document.getElementById('prof-name').value.trim();
+      if (nameVal) {
+        if (currentLang === 'bn') appState.farmer.nameBn = nameVal;
+        else appState.farmer.nameEn = nameVal;
+      }
+      appState.farmer.district = document.getElementById('prof-district').value || appState.farmer.district;
+      appState.farmer.phone = document.getElementById('prof-phone').value.trim() || appState.farmer.phone;
+      closeModal('modal-profile');
+      renderAllState();
+      persistState();
+      showToast(t('প্রোফাইল আপডেট হয়েছে', 'Profile saved'));
+    }
+
+    // ===== Krishi AI Chat + Web Speech =====
+    function askChat(query) { document.getElementById('chat-input').value = query; submitChat(); }
+
+    function answerChatClientSide(text) {
+      const q = text.toLowerCase();
+      const plot = getActivePlot();
+      const irr = appState.irrigation;
+      if (q.includes('হলুদ') || q.includes('yellow') || q.includes('urea')) {
+        return t(
+          `আপনার '${plot.nameBn}' জমিতে নাইট্রোজেন ${plot.nitrogen} mg/kg। পাতা হলুদ হলে ব্লাস্ট পরীক্ষা করে প্রয়োজনে এমওপি ও ইউরিয়া ব্যালেন্স করুন।`,
+          `Plot ${plot.nameEn} has N = ${plot.nitrogen} mg/kg. Check for blast spots before adding Urea; balance MoP if chlorosis persists.`
+        );
+      }
+      if (q.includes('নাবি') || q.includes('আলু') || q.includes('potato') || q.includes('blight')) {
+        return t(
+          'আলুর নাবি ধসা প্রতিরোধে ম্যানকোজেব ২.৫ গ্রাম/লিটার এবং রোগ দেখা দিলে রিডোমিল গোল্ড ২ গ্রাম/লিটার স্প্রে করুন।',
+          'Prevent Potato Late Blight with Mancozeb (2.5 g/L) or Ridomil Gold (2.0 g/L) on active lesions.'
+        );
+      }
+      if (q.includes('সেচ') || q.includes('পাম্প') || q.includes('irrigat') || q.includes('pump')) {
+        return t(
+          `বর্তমান আর্দ্রতা ${plot.moisture.toFixed(1)}% এবং পাম্প ${irr.pumpOn ? 'চালু' : 'বন্ধ'}। অটো সীমা ${irr.minThreshold}%–${irr.maxThreshold}%।`,
+          `Moisture is ${plot.moisture.toFixed(1)}% and pump is ${irr.pumpOn ? 'ON' : 'OFF'}. Auto trigger range: ${irr.minThreshold}%–${irr.maxThreshold}%.`
+        );
+      }
+      if (q.includes('ফলন') || q.includes('yield') || q.includes('spas')) {
+        const res = predictSpasClientSide({ district: appState.farmer.district, cropName: plot.spasCrop || 'Aman', areaAcres: (plot.areaBigha || 3) * 0.33 });
+        return t(
+          `SPAS মডেল অনুযায়ী ${appState.farmer.district} জেলায় সম্ভাব্য উৎপাদন ${res.predictedProductionTons} টন (${res.predictedYieldPerAcre} টন/একর)।`,
+          `SPAS forecast for ${appState.farmer.district}: ${res.predictedProductionTons} tons (${res.predictedYieldPerAcre} t/acre).`
+        );
+      }
+      return t(
+        `বর্তমান প্লট: ${plot.nameBn} • আর্দ্রতা ${plot.moisture.toFixed(1)}% • pH ${plot.ph}। রোগ, সেচ, সার বা ফলন নিয়ে প্রশ্ন করুন।`,
+        `Active plot: ${plot.nameEn} • Moisture ${plot.moisture.toFixed(1)}% • pH ${plot.ph}. Ask about leaf scan, irrigation, fertilizer, or yield.`
+      );
+    }
+
+    async function submitChat() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const stream = document.getElementById('chat-stream');
+      const u = document.createElement('div'); u.className = 'chat-bubble chat-user'; u.innerText = text;
+      stream.appendChild(u); input.value = ''; stream.scrollTop = stream.scrollHeight;
+
+      const ai = document.createElement('div'); ai.className = 'chat-bubble chat-ai'; ai.innerText = t('ভাবছি...', 'Thinking...');
+      stream.appendChild(ai); stream.scrollTop = stream.scrollHeight;
+
+      try {
+        let replyText;
+        if (serverOnline) {
+          const res = await apiJson('/api/chat', 'POST', { query: text, lang: currentLang });
+          replyText = res.reply;
+        } else {
+          replyText = answerChatClientSide(text);
+        }
+        ai.innerText = replyText;
+        lastAiReply = replyText;
+      } catch (err) {
+        ai.innerText = answerChatClientSide(text);
+      }
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function speakLastReply() {
+      const txt = lastAiReply || document.getElementById('chat-welcome').innerText;
+      if (!('speechSynthesis' in window)) return showToast(t('ভয়েস সমর্থিত নয়', 'Speech synthesis unsupported'));
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = currentLang === 'bn' ? 'bn-BD' : 'en-US';
+      window.speechSynthesis.speak(u);
+    }
+
+    function startVoiceInput() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast(t('ভয়েস ইনপুট এই ব্রাউজারে সমর্থিত নয়', 'Voice mic unsupported in this browser'));
+      const rec = new SR();
+      rec.lang = currentLang === 'bn' ? 'bn-BD' : 'en-US';
+      rec.onresult = e => { document.getElementById('chat-input').value = e.results[0][0].transcript; submitChat(); };
+      rec.start();
+    }
+
+    // ===== App Bootstrap =====
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const h = await apiJson('/api/health');
+        serverOnline = Boolean(h.ok);
+      } catch (_) { serverOnline = false; }
+
+      const pill = document.getElementById('server-status-pill');
+      if (!serverOnline) {
+        pill.querySelector('span').dataset.bn = 'লাইভ ওয়েব অ্যাপ (ভিশন + SPAS)';
+        pill.querySelector('span').dataset.en = 'Live Web App (Vision + SPAS)';
+      }
+
+      if (serverOnline) {
+        appState = await apiJson('/api/state');
+      } else {
+        const cached = localStorage.getItem('agrismart_state_v2');
+        appState = cached ? JSON.parse(cached) : {
+          farmer: { nameBn: 'মোঃ রফিকুল ইসলাম', nameEn: 'Md. Rafiqul Islam', district: 'Dinajpur', phone: '01711-000111' },
+          activePlotId: 'plot-a',
+          plots: {
+            'plot-a': { id: 'plot-a', nameBn: 'প্লট ক: ধান খেত (৩.৫ বিঘা)', nameEn: 'Plot A: Rice Field (3.5 Bigha)', cropBn: 'আমন ধান (ব্রি ধান৫১)', cropEn: 'Aman Paddy (BRRI dhan51)', spasCrop: 'Aman', stageBn: '৪৮তম দিন • থোর পর্যায়', stageEn: 'Day 48 • Panicle Initiation', moisture: 44.5, ph: 6.4, temp: 24.2, humidity: 78, nitrogen: 145, phosphorus: 38, potassium: 190, areaBigha: 3.5 },
+            'plot-b': { id: 'plot-b', nameBn: 'প্লট খ: আলুর জমি (২.০ বিঘা)', nameEn: 'Plot B: Potato Plot (2.0 Bigha)', cropBn: 'আলু (ডায়মন্ড জাত)', cropEn: 'Potato (Diamant)', spasCrop: 'Sweet Potato', stageBn: '৩৪তম দিন • কন্দ বৃদ্ধি', stageEn: 'Day 34 • Tuber Bulking', moisture: 26.0, ph: 5.9, temp: 21.8, humidity: 71, nitrogen: 112, phosphorus: 44, potassium: 165, areaBigha: 2.0 }
+          },
+          irrigation: { pumpOn: false, autoMode: true, minThreshold: 35, maxThreshold: 60, waterSavedLiters: 42500 },
+          listings: [
+            { id: 'lst-1', type: 'seed', badgeBn: 'উন্নত প্রত্যয়িত বীজ', badgeEn: 'Certified Seed', titleBn: 'ব্রি ধান-২৮ উন্নত বীজ (BADC)', titleEn: 'BRRI dhan28 Certified Seed', locationBn: 'দিনাজপুর সদর • নজরুল ইসলাম', locationEn: 'Dinajpur Sadar • Nazrul Islam', price: 110, unitBn: '/ কেজি', unitEn: '/ kg', phone: '01712-345678', timeBn: '২ ঘণ্টা আগে', timeEn: '2h ago' },
+            { id: 'lst-2', type: 'crop', badgeBn: 'তাজা ফসল', badgeEn: 'Fresh Harvest', titleBn: 'তাজা আমন ধান - ৫০ মণ', titleEn: 'Fresh Aman Paddy - 50 Maund', locationBn: 'রানীরবন্দর • ফারুক হোসেন', locationEn: 'Ranirbandar • Faruk Hossain', price: 1320, unitBn: '/ মণ', unitEn: '/ maund', phone: '01823-987654', timeBn: '৪ ঘণ্টা আগে', timeEn: '4h ago' },
+            { id: 'lst-3', type: 'equipment', badgeBn: 'যন্ত্রপাতি ভাড়া', badgeEn: 'Equipment Rental', titleBn: 'পাওয়ার টিলার ও স্প্রে মেশিন', titleEn: 'Power Tiller & Sprayer', locationBn: 'বিরল কৃষি সমবায়', locationEn: 'Birol Agri Co-op', price: 950, unitBn: '/ দিন', unitEn: '/ day', phone: '01914-556677', timeBn: 'আজ', timeEn: 'Today' }
+          ],
+          scanHistory: []
+        };
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('lang') === 'en') currentLang = 'en';
+      if (params.get('wide') === '1') document.body.classList.add('wide-mode');
+
+      applyBilingualLabels();
+      renderAllState();
+      updateDiagnosisUI();
+      renderSoil();
+      renderListings();
+      loadSpasMetadata();
+      enumerateCameras();
+      startTelemetryLoop();
+
+      const tab = params.get('tab');
+      if (tab === '1') switchTab('screen-disease', 1);
+      else if (tab === '2') switchTab('screen-iot', 2);
+      else if (tab === '3') switchTab('screen-market', 3);
+      else if (tab === '4') switchTab('screen-chat', 4);
+      const modal = params.get('modal');
+      if (modal) openScreen(modal);
+    });
   </script>
 </body>
 </html>
